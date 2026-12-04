@@ -51,7 +51,9 @@ Do not add metadata fields without a use case.
 
 ## Types
 
-`overview`, `vision`, `principles`, `research`, `literature`, `experiment`, `architecture`, `specification`, `decision`, `idea`, `question`, `log`, `resource`, `status`, `handbook`, `navigation`.
+`overview`, `vision`, `principles`, `research`, `literature`, `experiment`, `architecture`, `specification`, `decision`, `idea`, `question`, `log`, `resource`, `status`, `handbook`, `navigation`, `concept`, `implementation`, `history`, `planning`.
+
+The additional types reflect established note categories in the vault. See [[07 - Decisions/ADR-0003 - Recognise Existing Note Types|ADR-0003]].
 
 ## Statuses
 

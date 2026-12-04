@@ -2,11 +2,17 @@
 title: Cognitive Autonomy Research
 type: navigation
 status: active
+updated: 2026-12-05
 ---
 
 # Cognitive Autonomy
 
 Belief formation, persistence, revision, sycophancy, calibration and argument evaluation.
+
+## Research notes
+
+- [[Belief Formation and Revision]]: research questions and considerations for studying how beliefs change.
+- [[NASA Planetary Fact Sheet - Metric Data]]: source record for factual answer keys in the proposed belief-revision experiment.
 
 ## Questions
 

@@ -21,7 +21,7 @@ status: active
 
 ## Core areas
 
-- [[01 - Vision & Philosophy/Research and Design Philosophy|Vision and philosophy]]
+- [[01 - Vision & Philosophy/Vision and Philosophy Index|Vision and philosophy]]
 - [[02 - Research/Research Index|Research]]
 - [[03 - Experiments/Experiment Index|Experiments]]
 - [[04 - Architecture/Architecture Index|Architecture]]
@@ -29,6 +29,7 @@ status: active
 - [[06 - Knowledge & Memory/Knowledge and Memory Index|Knowledge and memory]]
 - [[07 - Decisions/Decision Index|Decisions]]
 - [[08 - Ideas & Questions/Ideas and Questions Index|Ideas and questions]]
+- [[09 - Logs & Development History/History Index|Logs and development history]]
 - [[10 - Resources/Resource Index|Resources]]
 
 ## Working rule

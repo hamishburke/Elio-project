@@ -41,7 +41,8 @@ NON_NOTE_FILES = {"README.md", "AGENTS.md", "CLAUDE.md", "SECURITY.md"}
 KNOWN_TYPES = {
     "overview", "vision", "principles", "research", "literature", "experiment",
     "architecture", "specification", "decision", "idea", "question", "log",
-    "resource", "status", "handbook", "navigation",
+    "resource", "status", "handbook", "navigation", "concept",
+    "implementation", "history", "planning",
 }
 KNOWN_STATUSES = {
     "seed", "proposed", "investigating", "validated", "accepted",
