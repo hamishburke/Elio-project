@@ -51,7 +51,9 @@ Do not add metadata fields without a use case.
 
 ## Types
 
-`overview`, `vision`, `principles`, `research`, `literature`, `experiment`, `architecture`, `specification`, `decision`, `idea`, `question`, `log`, `resource`, `status`, `handbook`, `navigation`.
+`overview`, `vision`, `principles`, `research`, `literature`, `experiment`, `architecture`, `specification`, `decision`, `idea`, `question`, `log`, `resource`, `status`, `handbook`, `navigation`, `concept`, `implementation`, `history`, `planning`.
+
+The additional types reflect established note categories in the vault. See [[07 - Decisions/ADR-0003 - Recognise Existing Note Types|ADR-0003]].
 
 ## Statuses
 
@@ -93,7 +95,3 @@ When a canonical fact changes, update its owning note first, then fix stale refe
 ## Obsidian
 
 The vault uses standard Markdown and wiki-links. Core Obsidian Templates is configured to use `00 - Start Here/Templates`. No community plugin is required.
-
-## Open proposals
-
-- [[07 - Decisions/ADR-0003 - Proposal - Recognise Existing Note Types|Proposal to register the existing `concept`, `implementation`, `history` and `planning` note types]].

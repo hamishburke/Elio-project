@@ -1,7 +1,7 @@
 ---
-title: ADR-0003 - Proposal - Recognise Existing Note Types
+title: ADR-0003 - Recognise Existing Note Types
 type: decision
-status: proposed
+status: accepted
 created: 2026-12-05
 updated: 2026-12-05
 decision_id: ADR-0003
@@ -12,11 +12,11 @@ related:
   - "[[ADR-0002 - Shared Agent Skills and Repository Checks]]"
 ---
 
-# ADR-0003: Proposal — Recognise Existing Note Types
+# ADR-0003: Recognise Existing Note Types
 
 ## Status
 
-Proposed. No change to the convention or checker has been accepted or applied.
+Accepted on 2026-12-05.
 
 ## Context
 
@@ -32,6 +32,7 @@ Add `concept`, `implementation`, `history` and `planning` to the documented type
 
 ## Decision
 
+Register `concept`, `implementation`, `history` and `planning` as recognised note types in [[00 - Start Here/Vault Conventions#Types]] and `scripts/vault_check.py`.
 
 ## Options considered
 
@@ -41,7 +42,7 @@ Add `concept`, `implementation`, `history` and `planning` to the documented type
 
 ## Rationale
 
-**Observed facts:** `python3 scripts/vault_check.py` reports 20 type warnings. The four warning values already appear in notes whose subjects match those categories. ADR-0002 records this exact choice as open.
+**Observed facts:** `python3 scripts/vault_check.py` reported 20 type warnings. The four warning values already appear in notes whose subjects match those categories. ADR-0002 records this exact choice as open.
 
 **Interpretation:** Adding the four categories is the least disruptive way to make the documented vocabulary, existing notes and mechanical check agree. The categories are descriptive metadata, not new project principles.
 
@@ -49,9 +50,15 @@ Add `concept`, `implementation`, `history` and `planning` to the documented type
 
 Adding categories can make the vocabulary harder to maintain and encourage overlapping type labels. Retyping may be preferable if some of these categories are redundant with existing ones. The proposal should therefore be revisited if their use becomes inconsistent or unclear.
 
+## Evidence
+
+- The user explicitly accepted the proposal in conversation on 2026-12-05 (“yes i axcept”).
+- The pre-change checker reported 20 unknown-type warnings for these four values.
+- [[ADR-0002 - Shared Agent Skills and Repository Checks]] left the choice open.
+
 ## Consequences
 
-If accepted, the type list and checker must be updated together. The 20 existing warnings should then disappear without changing the affected notes. The unrelated missing-frontmatter warning in Vault Inventory is addressed separately.
+The type list and checker are updated together. Existing notes keep their current classifications. The separate missing-frontmatter warning in Vault Inventory was fixed earlier.
 
 ## Review conditions
 
