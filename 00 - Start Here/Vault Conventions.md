@@ -93,3 +93,7 @@ When a canonical fact changes, update its owning note first, then fix stale refe
 ## Obsidian
 
 The vault uses standard Markdown and wiki-links. Core Obsidian Templates is configured to use `00 - Start Here/Templates`. No community plugin is required.
+
+## Open proposals
+
+- [[07 - Decisions/ADR-0003 - Proposal - Recognise Existing Note Types|Proposal to register the existing `concept`, `implementation`, `history` and `planning` note types]].

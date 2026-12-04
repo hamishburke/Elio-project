@@ -24,3 +24,4 @@ Chronological record of meaningful work sessions and project progress. Keep entr
 - Recorded ADR-0001 and ADR-0002 in the Decision Index. Before this change, the index said no decisions had been accepted.
 - Refined the proposed belief-revision experiment with a fixed comparison, sampling plan, scoring rubric and preregistered criteria. See [[03 - Experiments/Cognitive Autonomy/Experiment - Reason-Responsive Belief Revision]].
 - Added a candidate 30-item planetary fact bank and recorded NASA's reference table as its source. The items still need independent review and are not frozen for a run.
+- Added frontmatter and refreshed the folder counts in [[Vault Inventory]]. Proposed aligning the documented note types and checker with four classifications already in use; see [[07 - Decisions/ADR-0003 - Proposal - Recognise Existing Note Types]].
