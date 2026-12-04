@@ -101,7 +101,7 @@ function ringsSvg(rings, cx, cy, { stroke, hist, nowStroke, rot = -Math.PI / 2 }
 }
 
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=block" rel="stylesheet">`;
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400&display=block" rel="stylesheet">`;
 
 // ---------- Social preview (1280 x 640) ----------
 function social() {
@@ -127,7 +127,7 @@ ${ringsSvg(rings, cx, cy, { hist: 1.05, nowStroke: 2.6, rot })}
 </g>
 <circle cx="${ix.toFixed(1)}" cy="${iy.toFixed(1)}" r="3" fill="${C.ink}"/>
 <circle cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" r="3.5" fill="${C.accent}"/>
-<g font-family="IBM Plex Mono" font-size="15" fill="${C.inkSoft}">
+<g font-family="Literata" font-size="17" fill="${C.inkSoft}">
   <text x="${(tx - 8).toFixed(1)}" y="${(ty + 5).toFixed(1)}" text-anchor="end">t₀</text>
   <text x="${(ox + 72).toFixed(1)}" y="${(oy - 41).toFixed(1)}">now</text>
 </g>
@@ -136,21 +136,17 @@ ${ringsSvg(rings, cx, cy, { hist: 1.05, nowStroke: 2.6, rot })}
 html,body{margin:0;background:${C.paper}}
 .f{position:relative;width:${W}px;height:${H}px;overflow:hidden}
 .f>svg{position:absolute;inset:0}
-.t{position:absolute;left:84px;top:0;height:${H}px;width:560px;display:flex;flex-direction:column;justify-content:center;color:${C.ink}}
-.k{font:500 15px/1 'IBM Plex Mono';letter-spacing:.16em;text-transform:uppercase;color:${C.inkSoft};margin-bottom:40px}
-.k b{color:${C.accent};font-weight:500}
-h1{font:300 168px/0.86 'Newsreader';font-variation-settings:'opsz' 72;letter-spacing:-.035em;margin:0 0 0 -8px}
-.s{font:italic 300 34px/1.22 'Newsreader';font-variation-settings:'opsz' 36;margin:34px 0 0;white-space:nowrap}
-hr{border:0;border-top:1px solid ${C.ink};opacity:.35;width:64px;margin:38px 0 26px}
-.l{font:400 16px/1.7 'IBM Plex Mono';color:${C.inkSoft};letter-spacing:.02em}
-.cap{position:absolute;left:84px;bottom:46px;font:400 13px/1 'IBM Plex Mono';color:${C.inkSoft};letter-spacing:.04em;opacity:.85}
+.t{position:absolute;left:84px;top:0;height:${H}px;width:560px;display:flex;flex-direction:column;justify-content:center;color:${C.ink};font-family:'Literata'}
+.k{font:400 21px/1.3 'Literata';color:${C.inkSoft};margin-bottom:22px}
+h1{font:400 150px/0.9 'Literata';font-variation-settings:'opsz' 72;letter-spacing:-.02em;margin:0 0 0 -6px}
+.s{font:400 32px/1.25 'Literata';font-variation-settings:'opsz' 24;margin:30px 0 0;white-space:nowrap}
+.l{font:400 19px/1.55 'Literata';color:${C.inkSoft};margin-top:22px}
 </style></head><body><div class="f">${svg}
 <div class="t">
-  <div class="k"><b>&#9632;</b>&ensp;A long-term research project</div>
+  <div class="k">A long-term research project</div>
   <h1>Elio</h1>
   <p class="s">Investigating persistent artificial agency</p>
-  <hr>
-  <div class="l">identity · memory · belief · value<br>motivation · development over time</div>
+  <div class="l">Identity, memory, belief, value, motivation<br>and how an agent develops over time</div>
 </div>
 </div></body></html>`;
   return { W, H, svg, html };

@@ -40,10 +40,9 @@ The resemblance to tree rings or contour lines is intended to be read as *a reco
 | Secondary ink | `#5B5E62` |
 | Accent (present state only) | `#B0452C` |
 
-- Display and prose: **Newsreader** (light and light italic).
-- Labels and annotations: **IBM Plex Mono**.
+One typeface throughout: **Literata**, regular weight, roman only. The single family, plain weight and absence of decorative labels (tracked capitals, bullet marks, monospace captions) are deliberate. The type should read like a text, not a launch page.
 
-Both are open-source (SIL Open Font Licence) and loaded from Google Fonts at render time; no font files are committed.
+Literata is open-source (SIL Open Font Licence) and loaded from Google Fonts at render time; no font files are committed.
 
 ## Deliberate exclusions
 
