@@ -1,0 +1,11 @@
+#!/bin/sh
+# Elio pre-commit hook: blocks Private Notes leaks, likely secrets and broken links.
+# Enable once per clone:  git config core.hooksPath .githooks
+# Works the same whichever agent or human is committing.
+repo_root=$(git rev-parse --show-toplevel) || exit 1
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "pre-commit: python3 not found; cannot run vault checks." >&2
+  echo "Install python3, or commit with --no-verify only after checking manually." >&2
+  exit 1
+fi
+exec python3 "$repo_root/scripts/vault_check.py" --staged --quiet

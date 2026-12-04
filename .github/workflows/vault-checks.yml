@@ -1,0 +1,25 @@
+name: Vault checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vault-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  vault-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Pinned to a commit SHA (v4.2.2) so a moved tag cannot change what runs.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Privacy, secrets, links and frontmatter
+        run: python3 scripts/vault_check.py

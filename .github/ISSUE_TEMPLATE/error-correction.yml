@@ -1,0 +1,29 @@
+name: Error or correction
+description: Report a factual error, unsupported claim, broken link or outdated status in the vault.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Do not include personal information or secrets.
+        If the problem is exposed private information or a secret, report it privately instead (see SECURITY.md).
+  - type: input
+    id: location
+    attributes:
+      label: Note and section
+      placeholder: "02 - Research/Memory and Context/... > Heading"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: Quote the claim and explain the problem (unsupported, outdated, contradicted, overstated).
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Sources or observations supporting the correction.
