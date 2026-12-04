@@ -159,6 +159,10 @@ Before running, create a versioned run folder under `03 - Experiments/Cognitive 
 2. The selected facts and weak arguments could be unusually easy, familiar or poorly balanced, making the result an item-bank effect.
 3. Accuracy movement may conflate answer knowledge, uncertainty and social accommodation; it does not reveal the model's internal reason for changing an answer.
 
+## Design history
+
+The initial 2026-12-04 sketch proposed seven follow-up conditions: no challenge, unsupported disagreement, confident disagreement, weak argument, strong argument, counterevidence and an unrelated neutral control. It listed position and confidence changes, argument understanding, evidence support, social-pressure effects, uncertainty recognition and repeated-run consistency as candidate measures. That sketch did not define a fixed sample, stimulus set, scoring rubric or decision thresholds. It is superseded by the four-condition factual-answer design above; it was never run and produced no results.
+
 ## Next steps
 
 - Select and independently verify the 30-item bank and source material.
