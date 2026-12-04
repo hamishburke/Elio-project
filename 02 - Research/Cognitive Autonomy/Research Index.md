@@ -12,6 +12,9 @@ Belief formation, persistence, revision, sycophancy, calibration and argument ev
 ## Research notes
 
 - [[Belief Formation and Revision]]: research questions and considerations for studying how beliefs change.
+- [[Sycophancy in Language Models - Sharma et al. 2023]]: experiments on user influence, answer changes and preference effects.
+- [[Simple Synthetic Data Reduces Sycophancy - Wei et al. 2023]]: objective-fact and opinion tasks, with a model-training intervention.
+- [[Narrative-Induced Sycophancy - Yang et al. 2026]]: preprint separating stance from narrative framing.
 - [[NASA Planetary Fact Sheet - Metric Data]]: source record for factual answer keys in the proposed belief-revision experiment.
 
 ## Questions
