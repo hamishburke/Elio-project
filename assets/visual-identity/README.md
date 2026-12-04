@@ -27,7 +27,7 @@ The mark is a set of closed contours. Each contour is computed from the one befo
 - **Path dependence.** Early irregularities propagate outward and shape everything after them, as exposure order may shape later interpretation.
 - **Preserved history.** Earlier states remain visible rather than being overwritten ("Preserve intellectual history" in [[01 - Vision & Philosophy/Core Principles]]).
 - **Activity and inactivity.** Rings arrive in clusters separated by wider intervals: periods of activity, and continuity across the gaps between them.
-- **The present state.** Only the outermost contour carries the accent colour; in the social preview it is annotated `now`, and the origin `t₀`, in the manner of a figure plate.
+- **The present state.** Only the outermost contour carries the accent colour; in the social preview it is annotated `tₙ`, and the origin `t₀`, in the manner of a figure plate.
 
 The resemblance to tree rings or contour lines is intended to be read as *a record that accumulates*, not as a biological or geographical claim.
 

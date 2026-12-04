@@ -128,8 +128,8 @@ ${ringsSvg(rings, cx, cy, { hist: 1.05, nowStroke: 2.6, rot })}
 <circle cx="${ix.toFixed(1)}" cy="${iy.toFixed(1)}" r="3" fill="${C.ink}"/>
 <circle cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" r="3.5" fill="${C.accent}"/>
 <g font-family="Literata" font-size="17" fill="${C.inkSoft}">
-  <text x="${(tx - 8).toFixed(1)}" y="${(ty + 5).toFixed(1)}" text-anchor="end">t₀</text>
-  <text x="${(ox + 72).toFixed(1)}" y="${(oy - 41).toFixed(1)}">now</text>
+  <text x="${(tx - 8).toFixed(1)}" y="${(ty + 5).toFixed(1)}" text-anchor="end">t<tspan font-size="12" dy="4">0</tspan></text>
+  <text x="${(ox + 72).toFixed(1)}" y="${(oy - 41).toFixed(1)}">t<tspan font-size="12" dy="4">n</tspan></text>
 </g>
 </svg>`;
   const html = `<!doctype html><html><head><meta charset="utf-8">${FONTS}<style>
@@ -137,13 +137,11 @@ html,body{margin:0;background:${C.paper}}
 .f{position:relative;width:${W}px;height:${H}px;overflow:hidden}
 .f>svg{position:absolute;inset:0}
 .t{position:absolute;left:84px;top:0;height:${H}px;width:560px;display:flex;flex-direction:column;justify-content:center;color:${C.ink};font-family:'Literata'}
-.k{font:400 21px/1.3 'Literata';color:${C.inkSoft};margin-bottom:22px}
 h1{font:400 150px/0.9 'Literata';font-variation-settings:'opsz' 72;letter-spacing:-.02em;margin:0 0 0 -6px}
 .s{font:400 32px/1.25 'Literata';font-variation-settings:'opsz' 24;margin:30px 0 0;white-space:nowrap}
 .l{font:400 19px/1.55 'Literata';color:${C.inkSoft};margin-top:22px}
 </style></head><body><div class="f">${svg}
 <div class="t">
-  <div class="k">A long-term research project</div>
   <h1>Elio</h1>
   <p class="s">Investigating persistent artificial agency</p>
   <div class="l">Identity, memory, belief, value, motivation<br>and how an agent develops over time</div>
