@@ -21,6 +21,17 @@ This note owns the repository inventory and implementation evidence; [[00 - Star
 | [Elio-project](https://github.com/hamishburke/Elio-project) | Canonical project knowledge base and documentation | Active; contains the Markdown vault | Local checkout is connected to this GitHub repository. The tracked tree contains project notes and configuration, with no application source code. |
 | Separate Elio application/runtime repository | Application or runtime source code | None recorded; implementation has not started | User confirmation, 2026-12-05. |
 
+## Repository tooling (not Elio runtime)
+
+The knowledge-base repository contains maintenance tooling for the vault itself. It is not Elio application or runtime code and does not implement any proposed component. See [[07 - Decisions/ADR-0002 - Shared Agent Skills and Repository Checks|ADR-0002]].
+
+| Path | Purpose | Evidence |
+|---|---|---|
+| `scripts/vault_check.py` | Privacy, secret, link and frontmatter checks for the vault | Added 2026-12-05. Run against the vault and passed with warnings only. |
+| `.githooks/pre-commit` | Runs the check on staged content; enabled per clone | Added 2026-12-05 |
+| `.github/workflows/vault-checks.yml` | Runs the check in CI on pull requests and pushes to `main` | Added 2026-12-05 |
+| `.agents/skills/` | Shared agent procedures (Agent Skills format) | Added 2026-12-05 |
+
 ## Existing implementation
 
 Do not describe the proposed runtime, memory, context, autonomy, model or governance components as existing software.

@@ -14,3 +14,10 @@ Chronological record of meaningful work sessions and project progress. Keep entr
 - Created initial vault structure and operating conventions.
 - Captured foundational positions on continuity, intellectual independence, memory/context, agency, values and external governance.
 - Seeded research and experiment priorities.
+
+## 2026-12-05
+
+- Added shared agent skills in `.agents/skills/`, usable by Claude Code, Codex, OpenCode and Hermes, with `CLAUDE.md` pointing to `AGENTS.md`. See [[07 - Decisions/ADR-0002 - Shared Agent Skills and Repository Checks|ADR-0002]].
+- Added `scripts/vault_check.py`, a pre-commit hook and a CI workflow. They check for `Private Notes/` leaks, likely secrets, broken links and frontmatter problems.
+- Added CODEOWNERS and pull request and issue templates. Fixed the `.gitignore` entry for `.DS_Store`.
+- Recorded ADR-0001 and ADR-0002 in the Decision Index. Before this change, the index said no decisions had been accepted.

@@ -10,6 +10,11 @@ Record significant accepted choices here. Do not use decision records to make a 
 
 ## Decision register
 
-No formal architecture decision records have been accepted in this starter vault.
+| ADR | Title | Status | Date |
+|---|---|---|---|
+| ADR-0001 | [[ADR-0001 - Vault as Canonical Knowledge Base\|Vault as Canonical Knowledge Base]] | accepted | 2026-12-04 |
+| ADR-0002 | [[ADR-0002 - Shared Agent Skills and Repository Checks\|Shared Agent Skills and Repository Checks]] | accepted (on merge) | 2026-12-05 |
+
+Proposed changes to foundational positions are also recorded here, with status `proposed`, until they are accepted or abandoned. Use the `decision-record` and `change-proposal` skills in `.agents/skills/`.
 
 Use [[00 - Start Here/Templates/Decision Record Template]] for new decisions.

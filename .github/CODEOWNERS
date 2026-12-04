@@ -1,0 +1,15 @@
+# Changes to these paths request review from the maintainer.
+# Foundational positions, agent instructions and automation change only through reviewed PRs.
+# See AGENTS.md ("Editing rules") and the change-proposal skill.
+
+/AGENTS.md                      @hamishburke
+/CLAUDE.md                      @hamishburke
+/SECURITY.md                    @hamishburke
+/01 - Vision & Philosophy/      @hamishburke
+/07 - Decisions/                @hamishburke
+/00 - Start Here/Vault Conventions.md  @hamishburke
+/.agents/                       @hamishburke
+/.claude/                       @hamishburke
+/.githooks/                     @hamishburke
+/.github/                       @hamishburke
+/scripts/                       @hamishburke
