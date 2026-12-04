@@ -2,6 +2,7 @@
 title: Development Log
 type: log
 status: active
+updated: 2026-12-05
 ---
 
 # Development Log
@@ -21,3 +22,4 @@ Chronological record of meaningful work sessions and project progress. Keep entr
 - Added `scripts/vault_check.py`, a pre-commit hook and a CI workflow. They check for `Private Notes/` leaks, likely secrets, broken links and frontmatter problems.
 - Added CODEOWNERS and pull request and issue templates. Fixed the `.gitignore` entry for `.DS_Store`.
 - Recorded ADR-0001 and ADR-0002 in the Decision Index. Before this change, the index said no decisions had been accepted.
+- Refined the proposed belief-revision experiment with a fixed comparison, sampling plan, scoring rubric and preregistered criteria. See [[03 - Experiments/Cognitive Autonomy/Experiment - Reason-Responsive Belief Revision]].
