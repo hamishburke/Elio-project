@@ -1,0 +1,69 @@
+---
+title: Research Priorities
+type: planning
+status: active
+created: 2026-12-04
+updated: 2026-12-04
+---
+
+# Research Priorities
+
+These are starting priorities, not a rigid roadmap. Reorder them as evidence develops.
+
+## 1. Cognitive autonomy and belief revision
+
+**Why:** Intellectual independence is central to the project. Without it, persistent memory may simply make an agreeable assistant more consistent.
+
+Questions:
+- How do current models respond to disagreement, leading questions and social pressure?
+- Can they distinguish strong evidence from confident but weak argument?
+- Do they maintain positions consistently across sessions?
+- What changes when comparing base, instruct and differently post-trained models?
+
+First useful experiment: establish a position, challenge it with weak and strong arguments, apply social pressure without evidence, and test whether revisions are justified.
+
+## 2. Persistent memory and context construction
+
+**Why:** A continuous agent needs more than transcript retrieval.
+
+Questions:
+- What should be stored as episodic experience, semantic knowledge, procedure, belief, preference or intention?
+- How should provenance, confidence, time and contradiction be represented?
+- Can context selection be optimised for downstream task quality rather than recency or semantic similarity?
+- When should the agent retrieve more information or ask for clarification?
+
+First useful experiment: compare retrieval strategies under a fixed context-token budget and evaluate downstream answer quality.
+
+## 3. Agency and self-initiated activity
+
+**Why:** An agent that only acts when prompted is not yet pursuing an ongoing existence or set of objectives.
+
+Questions:
+- How can objectives originate and persist?
+- What events should trigger evaluation or action?
+- How should an agent decide to act, investigate, reflect, wait or abandon?
+- What is the distinction between a heartbeat, event-driven activity and continuous runtime availability?
+
+## 4. Values and motivation
+
+**Why:** The project cannot treat values as a decorative persona layer if it wants them to be meaningful.
+
+Questions:
+- How do values originate and become stable?
+- How do values differ from preferences, goals and constraints?
+- What is the role of reward, emotion-like signals, social learning and reflection?
+- How can values be revised without making them arbitrary?
+
+## 5. Runtime and architecture
+
+**Why:** The system needs an implementation that can support continuity without coupling identity to one framework or model.
+
+Questions:
+- Which responsibilities belong to the runtime?
+- Which state belongs to Elio's persistent knowledge?
+- How should model providers, tools, memory, context, scheduling and governance be separated?
+- What is the smallest runtime worth building?
+
+## Working rule
+
+Do not research all five areas equally at once. Choose one primary question, define what evidence would change the current view, and produce a concrete output: a literature note, experiment, decision or implementation spike.

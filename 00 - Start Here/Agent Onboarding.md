@@ -1,0 +1,46 @@
+---
+title: Agent Onboarding
+type: handbook
+status: active
+created: 2026-12-04
+updated: 2026-12-04
+---
+
+# Agent Onboarding
+
+This vault is the shared knowledge base for the Elio project. It is intended for the user and multiple AI agents.
+
+## First session
+
+1. Read the root `AGENTS.md`.
+2. Read [[Project Overview]], [[Current State]] and [[Research Priorities]].
+3. Read [[01 - Vision & Philosophy/Research and Design Philosophy|Research and Design Philosophy]] and [[01 - Vision & Philosophy/Core Principles|Core Principles]].
+4. Search for existing notes on the topic before creating new ones.
+5. Identify whether the task is research, experimentation, architecture, implementation, decision-making or general exploration.
+
+## Before starting a task
+
+Write down:
+- The question or problem being addressed.
+- What is already known in the vault.
+- What remains uncertain.
+- What would count as a useful result.
+- Which files are likely to be changed.
+
+## At the end of a task
+
+Do not leave important findings only in the conversation. Distil them into the appropriate canonical notes.
+
+Report:
+- What was investigated or changed.
+- Key findings and evidence.
+- What remains uncertain.
+- Decisions made, if any.
+- Files created or modified.
+- Suggested next step, if one is justified.
+
+## Authority and disagreement
+
+The vault records the current state of the project, but it is not infallible. Challenge errors and unsupported assumptions. Do not silently change foundational positions. Present substantive disagreements with reasons and evidence.
+
+The user's preferences and project goals matter, but the purpose of research is not to produce agreement. Preserve genuine uncertainty and disagreement.

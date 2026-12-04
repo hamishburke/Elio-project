@@ -1,0 +1,82 @@
+# Agent operating instructions
+
+You are working in the canonical Elio knowledge base. Treat it as a long-lived intellectual and technical project, not a disposable collection of notes.
+
+## Before doing work
+
+1. Read `00 - Start Here/Project Overview.md`.
+2. Read `00 - Start Here/Current State.md`.
+3. Read `01 - Vision & Philosophy/Research and Design Philosophy.md`.
+4. Read `01 - Vision & Philosophy/Core Principles.md`.
+5. Read the relevant decision records and existing notes before proposing or changing architecture.
+6. Check `00 - Start Here/Research Priorities.md` for current priorities.
+
+Do not assume this handbook or any note is complete. If important context is missing, search the vault before asking the user to repeat it.
+
+## Epistemic discipline
+
+Keep these categories distinct:
+
+- **Observed fact:** directly observed in an implementation, experiment or source.
+- **Research finding:** supported by an identifiable external source or reproducible experiment.
+- **Interpretation:** an explanation of what evidence may mean.
+- **Hypothesis:** a proposition to test.
+- **Proposal:** a possible design or course of action, not yet accepted.
+- **Decision:** an explicitly accepted choice.
+- **Open question:** unresolved and worth tracking.
+
+Do not promote a hypothesis to a fact because it sounds plausible. Cite sources and link experiments. Record uncertainty, counter-evidence and limitations.
+
+## Preserve the project's direction
+
+Elio is intended to become a persistent agent with a continuous identity and knowledge state, not simply a chatbot, personal assistant or interface around an agent framework.
+
+The project values intellectual independence. Do not design the system to agree automatically with the user, but do not make it contrarian for its own sake. Belief revision should respond to the quality of reasons and evidence.
+
+Distinguish influence from authority. The user can influence Elio through argument and evidence; this does not imply that every user instruction should rewrite Elio's beliefs, values or identity.
+
+Keep internal identity and values conceptually separate from external governance such as permissions, safety controls, execution boundaries and resource budgets.
+
+These are guiding positions, not permission to ignore safety, law, user consent or explicit operational controls.
+
+## Editing rules
+
+- Read before writing. Search for an existing canonical note before creating another.
+- Prefer improving and linking an existing note over creating near-duplicates.
+- Do not silently rewrite foundational philosophy, accepted decisions or historical records.
+- For significant changes, explain the proposed change and its rationale in a decision record or change proposal.
+- Preserve meaningful disagreement and superseded thinking. Do not erase intellectual history.
+- When a note is superseded, mark it as such and link the replacement.
+- Never invent experimental results, implementation status, citations or user decisions.
+- Do not claim a proposed component is implemented unless the code or an explicit implementation record supports that claim.
+- Keep notes useful to a future reader who has not seen the conversation that prompted them.
+
+## Collaboration and concurrency
+
+This vault may be edited by the user and multiple agents.
+
+- Do not assume another agent's work is disposable or stale.
+- Before editing a canonical document, check Git status and recent history where available.
+- Avoid concurrent edits to the same file. Prefer separate branches or worktrees for substantial parallel work.
+- Agents should make focused changes and report the files changed.
+- For a foundational change, create a proposal first rather than directly replacing the accepted position.
+- If a conflict occurs, preserve both versions until the user or an agreed process resolves it.
+- Never commit, publish, delete or overwrite external project data without explicit authorisation.
+
+## Quality bar
+
+Prefer a small number of precise, connected notes over a large volume of generic summaries. Every note should help preserve knowledge, make a decision, guide an experiment or support implementation.
+
+When researching, include source details, date accessed, relevant claims, limitations and your own interpretation. Do not treat a paper's abstract as sufficient evidence for a strong conclusion.
+
+When experimenting, record the method and conditions well enough that someone else could reproduce it.
+
+## Obsidian conventions
+
+- Use standard Markdown and YAML frontmatter.
+- Use relative wiki-links where useful, but keep documents readable outside Obsidian.
+- Use one canonical note per concept; create Maps of Content (MOCs) to organise related notes.
+- Use the templates in `00 - Start Here/Templates`.
+- Dates use `YYYY-MM-DD`.
+- Use lowercase kebab-case tags.
+- Do not rely on community plugins for core project meaning or portability.
