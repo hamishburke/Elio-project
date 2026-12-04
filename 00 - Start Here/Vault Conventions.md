@@ -24,6 +24,15 @@ updated: 2026-12-04
 | `09 - Logs & Development History` | Chronological progress and retrospectives |
 | `10 - Resources` | External sources, datasets and reference material |
 | `99 - Archive` | Superseded or abandoned material retained for history |
+| `Private Notes` | Local-only personal context; Git-ignored and not part of the public repository |
+
+## Personal and private context
+
+Use `Private Notes/` for personal, embarrassing, intimate or otherwise sensitive context that helps explain a project note but should not be published with the vault. The folder is excluded by `.gitignore`.
+
+When a public note needs that context, keep its public text appropriately brief and add an Obsidian link to the relevant private note or heading, such as `[[Private Notes/Personal Context#Relevant heading]]`. Write private notes candidly and with enough detail to preserve the user's meaning and relevant circumstances. Clearly distinguish what the user reported, what was directly observed and what is an interpretation; retain uncertainty and update outdated context.
+
+Git-ignore is not encryption: private files may still be captured by local backups or sync services. Do not store credentials or recovery secrets here. Keep any information requiring stronger protection in an appropriate secure store. Never copy private material into tracked notes, commits or public summaries without the user's explicit request.
 
 ## Frontmatter
 

@@ -16,7 +16,8 @@ This vault is the shared knowledge base for the Elio project. It is intended for
 2. Read [[Project Overview]], [[Current State]] and [[Research Priorities]].
 3. Read [[01 - Vision & Philosophy/Research and Design Philosophy|Research and Design Philosophy]] and [[01 - Vision & Philosophy/Core Principles|Core Principles]].
 4. Search for existing notes on the topic before creating new ones.
-5. Identify whether the task is research, experimentation, architecture, implementation, decision-making or general exploration.
+5. Identify whether relevant context is personal or sensitive. If it should not appear in the public repository, consult or add a note under `Private Notes/` and link to it from the relevant public note where useful. Follow the privacy rules in the root `AGENTS.md`.
+6. Identify whether the task is research, experimentation, architecture, implementation, decision-making or general exploration.
 
 ## Before starting a task
 
@@ -30,6 +31,8 @@ Write down:
 ## At the end of a task
 
 Do not leave important findings only in the conversation. Distil them into the appropriate canonical notes.
+
+When a finding depends on personal context, preserve that context in `Private Notes/` and link to it from the public note rather than publishing the personal details. Private records may be more candid and detailed than public notes, while still distinguishing reports, observations, interpretations and uncertainty.
 
 Report:
 - What was investigated or changed.

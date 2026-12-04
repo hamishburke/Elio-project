@@ -51,6 +51,15 @@ These are guiding positions, not permission to ignore safety, law, user consent 
 - Do not claim a proposed component is implemented unless the code or an explicit implementation record supports that claim.
 - Keep notes useful to a future reader who has not seen the conversation that prompted them.
 
+## Personal and private context
+
+- Treat `Private Notes/` as a local, Git-ignored area for personal, embarrassing, intimate or otherwise sensitive context that is useful to Elio or the user but does not belong in the public repository.
+- When relevant personal context materially affects a public project note, put the fuller account in a note under `Private Notes/` and link to it from the public note using an Obsidian link, for example `[[Private Notes/Personal Context#Relevant heading]]`. Keep only the necessary, non-sensitive summary in the public note.
+- Be candid and sufficiently detailed in private notes. Preserve what was said, relevant circumstances, uncertainty and the distinction between direct report, observation and interpretation. Do not soften or distort a record merely to make it more comfortable; do not turn an interpretation into a fact.
+- Use a descriptive filename and heading so the link remains understandable. Prefer one private note per coherent subject and update it when context changes rather than scattering fragments.
+- Do not put credentials, access tokens, recovery codes or other secrets in this folder. Git-ignore is not encryption, and local files may still be included in device backups or sync services. Keep material requiring stronger protection in an appropriate secure store.
+- Before adding personal detail to any tracked note, consider whether a link to a private note can provide the needed context without exposing that detail in the public repository. Do not copy private material into tracked files, commits, logs or agent summaries unless the user explicitly asks.
+
 ## Collaboration and concurrency
 
 This vault may be edited by the user and multiple agents.
