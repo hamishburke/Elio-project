@@ -1,12 +1,12 @@
 ---
-    title: Testing and Evaluation
-    type: implementation
-    status: proposed
-    created: 2026-12-04
-    updated: 2026-12-04
-    ---
+title: Testing and Evaluation
+type: implementation
+status: proposed
+created: 2026-12-04
+updated: 2026-12-04
+---
 
-    # Testing and Evaluation
+# Testing and Evaluation
 
 The project needs both conventional software tests and behavioural evaluations.
 

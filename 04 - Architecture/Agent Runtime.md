@@ -1,12 +1,12 @@
 ---
-    title: Agent Runtime
-    type: architecture
-    status: proposed
-    created: 2026-12-04
-    updated: 2026-12-04
-    ---
+title: Agent Runtime
+type: architecture
+status: proposed
+created: 2026-12-04
+updated: 2026-12-04
+---
 
-    # Agent Runtime
+# Agent Runtime
 
 ## Purpose
 

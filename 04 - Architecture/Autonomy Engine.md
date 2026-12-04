@@ -1,12 +1,12 @@
 ---
-    title: Autonomy Engine
-    type: architecture
-    status: proposed
-    created: 2026-12-04
-    updated: 2026-12-04
-    ---
+title: Autonomy Engine
+type: architecture
+status: proposed
+created: 2026-12-04
+updated: 2026-12-04
+---
 
-    # Autonomy Engine
+# Autonomy Engine
 
 ## Purpose
 

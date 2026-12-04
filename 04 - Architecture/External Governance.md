@@ -1,12 +1,12 @@
 ---
-    title: External Governance
-    type: architecture
-    status: proposed
-    created: 2026-12-04
-    updated: 2026-12-04
-    ---
+title: External Governance
+type: architecture
+status: proposed
+created: 2026-12-04
+updated: 2026-12-04
+---
 
-    # External Governance
+# External Governance
 
 ## Purpose
 

@@ -1,12 +1,12 @@
 ---
-    title: Cognitive Architecture
-    type: architecture
-    status: proposed
-    created: 2026-12-04
-    updated: 2026-12-04
-    ---
+title: Cognitive Architecture
+type: architecture
+status: proposed
+created: 2026-12-04
+updated: 2026-12-04
+---
 
-    # Cognitive Architecture
+# Cognitive Architecture
 
 ## Purpose
 

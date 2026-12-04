@@ -1,12 +1,12 @@
 ---
-    title: Memory Architecture
-    type: architecture
-    status: proposed
-    created: 2026-12-04
-    updated: 2026-12-04
-    ---
+title: Memory Architecture
+type: architecture
+status: proposed
+created: 2026-12-04
+updated: 2026-12-04
+---
 
-    # Memory Architecture
+# Memory Architecture
 
 ## Purpose
 

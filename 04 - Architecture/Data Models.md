@@ -1,12 +1,12 @@
 ---
-    title: Data Models
-    type: architecture
-    status: proposed
-    created: 2026-12-04
-    updated: 2026-12-04
-    ---
+title: Data Models
+type: architecture
+status: proposed
+created: 2026-12-04
+updated: 2026-12-04
+---
 
-    # Data Models
+# Data Models
 
 ## Purpose
 

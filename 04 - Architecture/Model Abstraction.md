@@ -1,12 +1,12 @@
 ---
-    title: Model Abstraction
-    type: architecture
-    status: proposed
-    created: 2026-12-04
-    updated: 2026-12-04
-    ---
+title: Model Abstraction
+type: architecture
+status: proposed
+created: 2026-12-04
+updated: 2026-12-04
+---
 
-    # Model Abstraction
+# Model Abstraction
 
 ## Purpose
 

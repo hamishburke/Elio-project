@@ -1,12 +1,12 @@
 ---
-    title: Tool Execution
-    type: architecture
-    status: proposed
-    created: 2026-12-04
-    updated: 2026-12-04
-    ---
+title: Tool Execution
+type: architecture
+status: proposed
+created: 2026-12-04
+updated: 2026-12-04
+---
 
-    # Tool Execution
+# Tool Execution
 
 ## Purpose
 
