@@ -1,34 +1,33 @@
 ---
-    title: Roadmap
-    type: implementation
-    status: proposed
-    created: 2026-12-04
-    updated: 2026-12-04
-    ---
+title: Roadmap
+type: implementation
+status: proposed
+created: 2026-12-04
+updated: 2026-12-05
+---
 
-    # Roadmap
+# Roadmap
 
-A research-led roadmap, not a commitment to implement every conceptual component.
+A research-led plan, not a commitment to implement every conceptual component. See [[Current Implementation]] for code status and [[00 - Start Here/Current State]] for the overall project stage.
 
 ## Phase 0: Establish the knowledge base
-- [ ] Create and maintain this vault.
-- [ ] Map existing implementation and repositories.
-- [ ] Establish research and experiment conventions.
+- [x] Create the canonical vault and project conventions. (Completed 2026-12-04.)
+- [x] Establish research and experiment conventions. (Completed 2026-12-04.)
 
 ## Phase 1: Establish behavioural baselines
 - [ ] Run belief-revision and sycophancy experiments.
 - [ ] Define an initial evaluation set.
-- [ ] Document current memory and context behaviour.
+- [ ] Establish model-level baseline behaviour for memory and context tasks; this is not a measurement of an Elio implementation.
 
 ## Phase 2: Validate memory and context concepts
 - [ ] Define a small memory representation.
 - [ ] Build a context-selection comparison.
 - [ ] Evaluate provenance and revision handling.
 
-## Phase 3: Runtime exploration
-- [ ] Map current framework boundaries.
-- [ ] Identify the minimum Elio-owned runtime responsibilities.
-- [ ] Prototype one persistent objective lifecycle.
+## Phase 3: Initial implementation exploration
+- [ ] Use research and experiment results to define a narrow implementation question.
+- [ ] Decide whether an existing framework or a small Elio-owned component best tests it.
+- [ ] Prototype one validated capability, such as a persistent objective lifecycle, if justified.
 
 ## Phase 4: Integrate validated capabilities
 - [ ] Integrate only capabilities supported by research and experiments.

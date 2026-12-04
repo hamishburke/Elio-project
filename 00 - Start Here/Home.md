@@ -8,6 +8,8 @@ status: active
 
 > A research and development project exploring what it would mean for an artificial agent to persist, develop and act as a coherent entity over time.
 
+**Current stage:** [[Current State|research and design status]].
+
 ## Start here
 
 - [[Project Overview]]: what the project is and why it exists.

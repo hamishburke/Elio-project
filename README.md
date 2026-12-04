@@ -14,6 +14,6 @@ This vault is designed to be read and edited in Obsidian, but it is not merely a
 
 ## A note about the contents
 
-This is a first-pass foundation based on the project's current direction as of 4 December 2026. It deliberately distinguishes current convictions from hypotheses, research questions and unimplemented proposals. It is not a claim that the architecture described here already exists.
+This vault records the project's current direction and distinguishes accepted principles from hypotheses, research questions and proposals. Architecture notes describe possible future work, not current software. See [[00 - Start Here/Current State]] for the canonical project stage and [[05 - Implementation/Current Implementation]] for the canonical repository and code inventory.
 
 The structure is intentionally broad enough to grow, but you do not need to populate every folder immediately. Add material when it earns a place.

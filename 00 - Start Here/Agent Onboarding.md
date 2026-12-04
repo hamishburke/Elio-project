@@ -19,6 +19,8 @@ This vault is the shared knowledge base for the Elio project. It is intended for
 5. Identify whether relevant context is personal or sensitive. If it should not appear in the public repository, consult or add a note under `Private Notes/` and link to it from the relevant public note where useful. Follow the privacy rules in the root `AGENTS.md`.
 6. Identify whether the task is research, experimentation, architecture, implementation, decision-making or general exploration.
 
+Use [[Vault Conventions#Canonical sources and drift prevention]] to find the owner of changing facts. In particular, [[Current State]] owns the project stage and [[05 - Implementation/Current Implementation]] owns repository and code status. Do not copy those snapshots into other notes.
+
 ## Before starting a task
 
 Write down:

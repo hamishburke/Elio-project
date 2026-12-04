@@ -23,3 +23,9 @@ Key distinctions established:
 - The runtime should support self-initiated activity and long-running objectives.
 
 This is the starting point for the current research and design programme, not a final architecture.
+
+## 2026-12-05: Confirmed project is pre-implementation
+
+The user clarified that no Elio application or runtime code exists yet. Earlier notes incorrectly described a client and agent environment as existing implementation context. Those claims were removed or marked as unverified historical setup discussion. The project is currently in research and design; architecture documents remain proposals and experiments remain unrun.
+
+To prevent future drift, [[Vault Conventions#Canonical sources and drift prevention]] assigns one canonical note to each kind of changing fact. [[Current State]] owns project stage; [[05 - Implementation/Current Implementation]] owns the repository and code inventory.

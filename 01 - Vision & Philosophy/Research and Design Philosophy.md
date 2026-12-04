@@ -114,7 +114,7 @@ The project should investigate:
 
 The runtime should support the project's requirements rather than dictate them.
 
-The current implementation has used an existing agent framework. The possibility of building an Elio-owned runtime is open. If pursued, the runtime should be modular and separate:
+Runtime designs are proposals; the current implementation status is recorded in [[00 - Start Here/Current State]]. An Elio-owned runtime is one possibility, not an accepted decision. If pursued, the runtime should be modular and separate:
 - Model access and provider abstraction.
 - Persistent knowledge and identity state.
 - Memory retrieval and context construction.

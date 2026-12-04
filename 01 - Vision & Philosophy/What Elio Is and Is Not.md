@@ -18,4 +18,4 @@ updated: 2026-12-04
 | A developing system | A fixed persona prompt |
 | Model- and framework-independent in its durable identity | Defined by one vendor or orchestration framework |
 
-This table describes intended properties. It is not a description of what the current implementation has already achieved.
+This table describes intended properties, not implementation status. See [[00 - Start Here/Current State]] and [[05 - Implementation/Current Implementation]] for current status and evidence.

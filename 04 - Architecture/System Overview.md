@@ -45,7 +45,7 @@ flowchart TD
 
 ## Status
 
-This is a conceptual proposal. It is not a verified diagram of the current codebase.
+This is a conceptual proposal, not a diagram of a current implementation. See [[05 - Implementation/Current Implementation]] for the authoritative code inventory.
 
 ## Open architectural questions
 

@@ -3,12 +3,12 @@ title: Current State
 type: status
 status: active
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # Current State
 
-> Snapshot as at 4 December 2026. Update this page when the project's direction or implementation state materially changes.
+> Canonical project-status snapshot. Updated 5 December 2026. Update this page when the project's direction or stage materially changes.
 
 ## Direction
 
@@ -22,13 +22,11 @@ The current conceptual emphasis is on:
 - Values and motivations that can develop rather than being treated as static persona configuration.
 - External governance kept distinct from internal identity and principles.
 
-## Existing implementation context
+## Project stage
 
-Project discussions describe development of an Elio-facing chat client and agent environment. The historical, user-provided setup details are kept in [[Private Notes/Personal Runtime Environment#Known setup context]]. They have not been independently verified and may be out of date.
+**No Elio application or runtime code has been written yet.** The user confirmed this on 5 December 2026. The project is currently in research and design; architecture notes describe proposals, and the experiments in the vault have not yet been run.
 
-The user is considering whether to replace the existing agent framework with an Elio-owned runtime, so that orchestration, memory, context construction, scheduling and tool execution can be designed around the project's requirements.
-
-**Important:** this describes the known working context, not a verified inventory of the current repository. Do not assume every component is still current or implemented exactly as described. Inspect the code before making implementation claims.
+The GitHub project currently contains the knowledge vault and project documentation. The detailed repository and implementation inventory belongs in [[05 - Implementation/Current Implementation|Current Implementation]]. Do not infer that a proposed component, framework, service or environment exists.
 
 ## What is relatively developed conceptually
 
@@ -54,10 +52,19 @@ The user is considering whether to replace the existing agent framework with an 
 1. Establish a rigorous research programme around cognitive autonomy and belief revision.
 2. Investigate memory representations and objective-sensitive context construction.
 3. Define a minimal experiment for measuring sycophancy and reason-responsive belief change.
-4. Map the existing runtime and identify which parts constrain or support the vision.
-5. Define a modular runtime boundary without prematurely rebuilding every agent-framework feature.
+4. Run the first controlled experiment and record its method, outputs and limitations.
+5. Let research and experiments identify the smallest useful implementation spike; avoid designing against an assumed existing runtime.
 
 See [[Research Priorities]] for the active queue.
+
+## Where current facts live
+
+- Overall project stage and active priorities: this page.
+- Code and repository inventory: [[05 - Implementation/Current Implementation]].
+- Intended future work: [[05 - Implementation/Roadmap]].
+- Accepted choices: [[07 - Decisions/Decision Index]].
+
+Other notes should link to these records rather than maintain competing status summaries.
 
 ## Status discipline
 

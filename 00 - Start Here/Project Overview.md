@@ -43,7 +43,7 @@ These are design distinctions, not claims that the project has already solved th
 
 ## Current approach
 
-The project should proceed through research and small, testable experiments, while developing a modular implementation in parallel where useful. The research should shape the architecture; the architecture should make the hypotheses testable.
+The project should proceed through research and small, testable experiments. Implementation has not started; any future implementation should be shaped by research and built in small steps that make hypotheses testable. See [[Current State]] for the authoritative project stage.
 
 Keep the following separate:
 

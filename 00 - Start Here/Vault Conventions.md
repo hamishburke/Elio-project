@@ -3,7 +3,7 @@ title: Vault Conventions
 type: handbook
 status: active
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # Vault Conventions
@@ -75,6 +75,20 @@ A status describes the note's current standing, not its quality.
 - Separate source claims from your interpretation.
 - Prefer concise notes with clear implications.
 - Keep implementation status explicit.
+
+## Canonical sources and drift prevention
+
+Give each changing fact one canonical home. These ownership rules prevent summaries from turning into competing sources of truth:
+
+| Information | Canonical note | Rule for other notes |
+|---|---|---|
+| Overall project stage and active priorities | [[Current State]] | Link here; do not restate a dated status snapshot. |
+| Repositories, code inventory and implementation evidence | [[05 - Implementation/Current Implementation]] | Link here; only claim implementation with source evidence. |
+| Intended future work | [[05 - Implementation/Roadmap]] | Treat as plans, not evidence that work has begun or shipped. |
+| Accepted project choices | [[07 - Decisions/Decision Index]] and linked decision records | Do not infer decisions from proposals or discussion. |
+| Component design | The relevant note in `04 - Architecture` | Keep its proposal/acceptance/implementation status local and link implementation evidence to the canonical inventory. |
+
+When a canonical fact changes, update its owning note first, then fix stale references elsewhere in the same change. Prefer links over copied status text. If two notes conflict, flag the conflict and resolve it in the canonical note; do not silently choose whichever version looks newer.
 
 ## Obsidian
 

@@ -6,7 +6,7 @@ status: active
 
 # Architecture Index
 
-Architecture notes describe how the system could be organised. Mark every component as proposed, accepted or implemented, and verify implementation claims against code.
+Architecture notes describe how the system could be organised. They are proposals unless explicitly marked otherwise. Mark each component's status clearly; implementation claims require source evidence recorded in [[05 - Implementation/Current Implementation]]. See [[00 - Start Here/Current State]] for the overall project stage.
 
 ## Core documents
 
