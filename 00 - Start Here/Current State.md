@@ -24,7 +24,7 @@ The current conceptual emphasis is on:
 
 ## Existing implementation context
 
-The user has been developing an Elio-facing chat client and running a personal agent environment. The current setup has involved a Hermes-based backend, a React/Vite client, a Hono server, TypeScript, Zod, Vitest, Fedora infrastructure and Tailscale.
+Project discussions describe development of an Elio-facing chat client and agent environment. The historical, user-provided setup details are kept in [[Private Notes/Personal Runtime Environment#Known setup context]]. They have not been independently verified and may be out of date.
 
 The user is considering whether to replace the existing agent framework with an Elio-owned runtime, so that orchestration, memory, context construction, scheduling and tool execution can be designed around the project's requirements.
 

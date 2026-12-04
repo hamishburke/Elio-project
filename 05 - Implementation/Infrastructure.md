@@ -8,10 +8,6 @@
 
     # Infrastructure
 
-Known environment context:
-- Fedora headless machine.
-- Tailscale remote connectivity.
-- systemd user services have been used.
-- A local model server has been explored.
+Historical, user-provided environment details are recorded in [[Private Notes/Personal Runtime Environment#Known setup context]]. They have not been independently verified and may be out of date.
 
 Verify current state before relying on these details. Record hostnames, secrets and sensitive credentials outside the vault. Never commit secrets.

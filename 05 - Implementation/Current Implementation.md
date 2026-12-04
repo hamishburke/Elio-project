@@ -10,16 +10,7 @@
 
 ## Known context as at 4 December 2026
 
-The user has been developing an Elio chat client and personal agent environment. Known technologies have included:
-
-- TypeScript with strict settings.
-- React and Vite client.
-- Hono server.
-- Zod for boundary validation.
-- Vitest, ESLint and Prettier.
-- Fedora host and systemd user services.
-- Tailscale for remote access.
-- Hermes as the current/previous agent backend.
+Historical, user-provided details about the development environment and technologies are recorded in [[Private Notes/Personal Runtime Environment#Known setup context]]. They are not a live repository audit; verify the current code and environment before relying on them.
 
 ## Important caveat
 
