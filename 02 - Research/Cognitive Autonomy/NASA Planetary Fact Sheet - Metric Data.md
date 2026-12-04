@@ -19,7 +19,7 @@ related:
 
 ## Citation
 
-NASA Goddard Space Flight Center, National Space Science Data Center. “Planetary Fact Sheet — Metric.” Publication or revision date: unverified. https://nssdc.gsfc.nasa.gov/planetary/factsheet/. Accessed 2026-12-05.
+NASA Goddard Space Flight Center, National Space Science Data Center. “Planetary Fact Sheet — Metric.” Last updated 2026-11-13. https://nssdc.gsfc.nasa.gov/planetary/factsheet/. Accessed 2026-12-05.
 
 ## Research question
 
@@ -40,7 +40,7 @@ These are source-reported reference values, not findings from the belief-revisio
 - The page is a compiled reference table, not a primary research report; it does not expose the provenance or uncertainty for each value in the table itself.
 - Values are rounded, so the experiment must define an answer tolerance before scoring.
 - One source and one domain do not provide broad topic coverage. Repeated properties across related bodies are not independent tests of general reasoning.
-- The date of the table's current revision could not be verified from the page metadata available during access.
+- The page reports a last-updated date of 13 November 2026, but does not expose the derivation or uncertainty for each value in the comparison table.
 
 ## Critical assessment
 
