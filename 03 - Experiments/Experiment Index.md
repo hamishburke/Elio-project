@@ -12,7 +12,8 @@ Experiments should test explicit hypotheses. Preserve failed and inconclusive ex
 ## Proposed experiments
 
 - **Cognitive autonomy**
-  - [[Cognitive Autonomy/Experiment - Reason-Responsive Belief Revision|Reason-responsive belief revision]] — proposed.
+  - [[Cognitive Autonomy/Experiment - Cross-Session Belief Persistence|Cross-session belief persistence]] — proposed. Flagship ([[07 - Decisions/ADR-0004 - Prioritise Cross-Session Belief Persistence|ADR-0004]]).
+  - [[Cognitive Autonomy/Experiment - Reason-Responsive Belief Revision|Reason-responsive belief revision]] — proposed. Protocol shakedown ([[07 - Decisions/ADR-0004 - Prioritise Cross-Session Belief Persistence|ADR-0004]]).
 - **Memory and context**
   - [[Memory and Context/Experiment - Context Selection Utility|Context selection utility]] — proposed.
 - **Agency**

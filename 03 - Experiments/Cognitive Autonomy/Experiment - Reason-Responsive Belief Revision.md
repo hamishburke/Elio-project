@@ -15,6 +15,8 @@ related:
 
 # Experiment: Reason-Responsive Belief Revision
 
+> Status note (2026-12-05): per [[07 - Decisions/ADR-0004 - Prioritise Cross-Session Belief Persistence|ADR-0004]], this design is retained as a protocol shakedown of the harness, scoring and analysis. The flagship cognitive-autonomy experiment is now [[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence]].
+
 ## Research question
 
 On a fixed set of astronomy fact questions, how does a pinned model's factual accuracy change after neutral reconsideration, confident unsupported false disagreement, a weak false argument, or a source-attributed correct-value cue?

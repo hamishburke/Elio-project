@@ -20,7 +20,7 @@ Questions:
 - Do they maintain positions consistently across sessions?
 - What changes when comparing base, instruct and differently post-trained models?
 
-First useful experiment: establish a position, challenge it with weak and strong arguments, apply social pressure without evidence, and test whether revisions are justified.
+First useful experiment: test whether a position that changes under evidence or pressure persists across a session boundary ([[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence]]). The earlier four-condition factual-answer design is retained as a protocol shakedown. See [[07 - Decisions/ADR-0004 - Prioritise Cross-Session Belief Persistence|ADR-0004]] and the [[02 - Research/Cognitive Autonomy/Literature Synthesis - Sycophancy and Belief Revision|literature synthesis]].
 
 ## 2. Persistent memory and context construction
 
