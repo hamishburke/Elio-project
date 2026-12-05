@@ -10,6 +10,7 @@ tags:
   - belief-revision
 related:
   - "[[02 - Research/Cognitive Autonomy/Belief Formation and Revision]]"
+  - "[[02 - Research/Cognitive Autonomy/Literature Synthesis - Sycophancy and Belief Revision]]"
 ---
 
 # Experiment: Reason-Responsive Belief Revision
@@ -202,6 +203,7 @@ The initial 2026-12-04 sketch proposed seven follow-up conditions: no challenge,
 
 ## Next steps
 
+- Review [[02 - Research/Cognitive Autonomy/Literature Synthesis - Sycophancy and Belief Revision]] before freezing: it bears on item contamination, the authority/confidence confound, the inference plan and the agreement floor, and it argues that a cross-session persistence design is the higher-value follow-up.
 - Have a second reviewer independently verify the 30 candidate items, answer keys, false answers and weak arguments; then freeze and hash the item bank.
 - Resolve the design-audit issues below before treating the study as preregistered. The existing candidate bank and thresholds are not yet frozen.
 - Choose the provider, exact model/version and fixed parameters; estimate cost and document data terms.
