@@ -49,10 +49,10 @@ The GitHub project currently contains the knowledge vault and project documentat
 
 ## Immediate working priorities
 
-1. Establish a rigorous research programme around cognitive autonomy and belief revision.
-2. Investigate memory representations and objective-sensitive context construction.
-3. Define a minimal experiment for measuring sycophancy and reason-responsive belief change.
-4. Run the first controlled experiment and record its method, outputs and limitations.
+1. Ground each research priority in the published literature before designing experiments (done for cognitive autonomy on 2026-12-05).
+2. Pre-register and run the cross-session belief-persistence experiment, the flagship cognitive-autonomy experiment ([[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence]]; [[07 - Decisions/ADR-0004 - Prioritise Cross-Session Belief Persistence|ADR-0004]]).
+3. Run the four-condition factual experiment as a protocol shakedown of the harness, scoring and analysis.
+4. Investigate memory representations and objective-sensitive context construction.
 5. Let research and experiments identify the smallest useful implementation spike; avoid designing against an assumed existing runtime.
 
 See [[Research Priorities]] for the active queue.
