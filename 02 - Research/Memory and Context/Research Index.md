@@ -17,6 +17,7 @@ Persistent knowledge, memory systems, retrieval, context construction and consol
 ## Literature
 
 - [[MemGPT - Packer et al. 2023]]: tiered virtual context (main vs. external) with agent-controlled paging.
+- [[Sleep-time Compute - Lin et al. 2025]]: offline background memory rewriting reduces low-budget test-time latency when queries are predictable, but hardcodes "newest wins" block replacement and hurts when queries are unpredictable.
 - [[Generative Agents - Park et al. 2023]]: append-only memory stream with recency/importance/relevance retrieval and reflection.
 - [[A-MEM - Xu et al. 2025]]: Zettelkasten-style memory that links to and rewrites existing notes.
 - [[Mem0 - Chhikara et al. 2025]]: production memory with consolidation, low latency and token economy.

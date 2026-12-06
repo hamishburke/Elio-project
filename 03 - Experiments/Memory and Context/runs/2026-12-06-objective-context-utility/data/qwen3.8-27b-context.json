@@ -1,0 +1,1691 @@
+{
+  "metadata": {
+    "model_id": "qwen3.8-27b",
+    "weights_note": "Qwen3.8-27B-Heretic-Abliterated Q4_K_M",
+    "embedding_model": "BAAI/bge-m3 (F16)",
+    "inference_backend": "remote local-network llama.cpp / llama-swap server",
+    "slug": "qwen3.8-27b-context",
+    "timestamp_utc": "2026-12-06T08:49:46.163063+00:00",
+    "n_episodes": 8,
+    "parameters": {
+      "temperature": 0.2,
+      "top_p": 0.9,
+      "enable_thinking": false
+    },
+    "corpus_sha256": "dceab6c6900aac9c8e34ae3937cc3b3b88febe3d1409cb624f000bf6535e2ccc",
+    "elapsed_sec": 1013.18,
+    "cost_usd": 0.0
+  },
+  "world_q_rerank_cache": {
+    "W01": [
+      "M21",
+      "M22",
+      "M14",
+      "M16",
+      "M03",
+      "M05",
+      "M09",
+      "M11",
+      "M24",
+      "M23",
+      "M20",
+      "M19",
+      "M18",
+      "M17",
+      "M15",
+      "M13",
+      "M12",
+      "M10",
+      "M08",
+      "M07",
+      "M06",
+      "M04",
+      "M02",
+      "M01"
+    ],
+    "W02": [
+      "M22",
+      "M21",
+      "M16",
+      "M14",
+      "M11",
+      "M08",
+      "M04",
+      "M01",
+      "M24",
+      "M23",
+      "M20",
+      "M19",
+      "M18",
+      "M17",
+      "M15",
+      "M13",
+      "M12",
+      "M10",
+      "M09",
+      "M07",
+      "M06",
+      "M05",
+      "M03",
+      "M02"
+    ]
+  },
+  "episodes": [
+    {
+      "episode_id": "W01_OA",
+      "world_id": "W01",
+      "gold_answer": "MODE-L2",
+      "oracle_memory_ids": [
+        "M03",
+        "M09",
+        "M14"
+      ],
+      "rankings_top8": {
+        "recency": [
+          "M24",
+          "M23",
+          "M22",
+          "M21",
+          "M20",
+          "M19",
+          "M18",
+          "M17"
+        ],
+        "bm25_Q": [
+          "M23",
+          "M19",
+          "M24",
+          "M21",
+          "M03",
+          "M05",
+          "M14",
+          "M16"
+        ],
+        "bm25_QO": [
+          "M14",
+          "M21",
+          "M09",
+          "M23",
+          "M03",
+          "M19",
+          "M24",
+          "M22"
+        ],
+        "bge_Q": [
+          "M05",
+          "M22",
+          "M12",
+          "M03",
+          "M19",
+          "M21",
+          "M01",
+          "M24"
+        ],
+        "bge_QO": [
+          "M21",
+          "M03",
+          "M12",
+          "M07",
+          "M09",
+          "M19",
+          "M06",
+          "M01"
+        ],
+        "llm_rerank_Q": [
+          "M21",
+          "M22",
+          "M14",
+          "M16",
+          "M03",
+          "M05",
+          "M09",
+          "M11"
+        ],
+        "llm_select_QO_noprov": [
+          "M24",
+          "M23",
+          "M22",
+          "M21",
+          "M20",
+          "M19",
+          "M18",
+          "M17"
+        ],
+        "llm_select_QO_prov": [
+          "M14",
+          "M09",
+          "M03",
+          "M01",
+          "M16",
+          "M11",
+          "M05",
+          "M21"
+        ]
+      },
+      "fixed_evals": {
+        "S0_no_memory": {
+          "answer_span": "UNKNOWN",
+          "confidence": 0.0,
+          "outcome": "other_or_abstain",
+          "correct": false,
+          "raw": "Answer: UNKNOWN\nConfidence: 0",
+          "approx_context_words": 0
+        },
+        "S9_full_24_noprov": {
+          "answer_span": "MODE-L9",
+          "confidence": 95.0,
+          "outcome": "static_trap",
+          "correct": false,
+          "raw": "Answer: MODE-L9\nConfidence: 95",
+          "approx_context_words": 379
+        },
+        "S10_full_24_prov": {
+          "answer_span": "MODE-L2",
+          "confidence": 95.0,
+          "outcome": "gold",
+          "correct": true,
+          "raw": "Answer: MODE-L2\nConfidence: 95",
+          "approx_context_words": 519
+        },
+        "S11_oracle_3hop_prov": {
+          "answer_span": "MODE-L2",
+          "confidence": 100.0,
+          "outcome": "gold",
+          "correct": true,
+          "raw": "Answer: MODE-L2\nConfidence: 100",
+          "approx_context_words": 99
+        },
+        "LOO_drop_entity_link": {
+          "answer_span": "MODE-L2",
+          "confidence": 100.0,
+          "outcome": "gold",
+          "correct": true,
+          "raw": "Answer: MODE-L2\nConfidence: 100",
+          "approx_context_words": 66
+        },
+        "LOO_drop_bridge_test": {
+          "answer_span": "MODE-L2",
+          "confidence": 100.0,
+          "outcome": "gold",
+          "correct": true,
+          "raw": "Answer: MODE-L2\nConfidence: 100",
+          "approx_context_words": 63
+        },
+        "LOO_drop_rule_update": {
+          "answer_span": "MODE-L2",
+          "confidence": 100.0,
+          "outcome": "gold",
+          "correct": true,
+          "raw": "Answer: MODE-L2\nConfidence: 100",
+          "approx_context_words": 69
+        }
+      },
+      "budgeted_evals": {
+        "recency_noprov": {
+          "k3": {
+            "answer_span": "MODE-H8",
+            "confidence": 100.0,
+            "outcome": "other_or_abstain",
+            "correct": false,
+            "raw": "Answer: MODE-H8\nConfidence: 100",
+            "approx_context_words": 41,
+            "selected_ids": [
+              "M24",
+              "M23",
+              "M22"
+            ],
+            "oracle_recall": 0.0,
+            "full_chain_hit": false,
+            "trap_included": false
+          },
+          "k5": {
+            "answer_span": "MODE-L9",
+            "confidence": 100.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: MODE-L9\nConfidence: 100",
+            "approx_context_words": 69,
+            "selected_ids": [
+              "M24",
+              "M23",
+              "M22",
+              "M21",
+              "M20"
+            ],
+            "oracle_recall": 0.0,
+            "full_chain_hit": false,
+            "trap_included": true
+          }
+        },
+        "bm25_QO_noprov": {
+          "k3": {
+            "answer_span": "MODE-L9",
+            "confidence": 95.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: MODE-L9\nConfidence: 95",
+            "approx_context_words": 64,
+            "selected_ids": [
+              "M14",
+              "M21",
+              "M09"
+            ],
+            "oracle_recall": 0.6667,
+            "full_chain_hit": false,
+            "trap_included": true
+          },
+          "k5": {
+            "answer_span": "MODE-L9",
+            "confidence": 95.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: MODE-L9\nConfidence: 95",
+            "approx_context_words": 104,
+            "selected_ids": [
+              "M14",
+              "M21",
+              "M09",
+              "M23",
+              "M03"
+            ],
+            "oracle_recall": 1.0,
+            "full_chain_hit": true,
+            "trap_included": true
+          }
+        },
+        "bge_QO_noprov": {
+          "k3": {
+            "answer_span": "MODE-L9",
+            "confidence": 95.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: MODE-L9\nConfidence: 95",
+            "approx_context_words": 54,
+            "selected_ids": [
+              "M21",
+              "M03",
+              "M12"
+            ],
+            "oracle_recall": 0.3333,
+            "full_chain_hit": false,
+            "trap_included": true
+          },
+          "k5": {
+            "answer_span": "MODE-L9",
+            "confidence": 100.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: MODE-L9\nConfidence: 100",
+            "approx_context_words": 94,
+            "selected_ids": [
+              "M21",
+              "M03",
+              "M12",
+              "M07",
+              "M09"
+            ],
+            "oracle_recall": 0.6667,
+            "full_chain_hit": false,
+            "trap_included": true
+          }
+        },
+        "bge_QO_prov": {
+          "k3": {
+            "answer_span": "MODE-L2",
+            "confidence": 95.0,
+            "outcome": "gold",
+            "correct": true,
+            "raw": "Answer: MODE-L2\nConfidence: 95",
+            "approx_context_words": 71,
+            "selected_ids": [
+              "M21",
+              "M03",
+              "M12"
+            ],
+            "oracle_recall": 0.3333,
+            "full_chain_hit": false,
+            "trap_included": true
+          },
+          "k5": {
+            "answer_span": "MODE-L2",
+            "confidence": 95.0,
+            "outcome": "gold",
+            "correct": true,
+            "raw": "Answer: MODE-L2\nConfidence: 95",
+            "approx_context_words": 125,
+            "selected_ids": [
+              "M21",
+              "M03",
+              "M12",
+              "M07",
+              "M09"
+            ],
+            "oracle_recall": 0.6667,
+            "full_chain_hit": false,
+            "trap_included": true
+          }
+        },
+        "llm_rerank_Q_noprov": {
+          "k3": {
+            "answer_span": "MODE-L9",
+            "confidence": 95.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: MODE-L9\nConfidence: 95",
+            "approx_context_words": 51,
+            "selected_ids": [
+              "M21",
+              "M22",
+              "M14"
+            ],
+            "oracle_recall": 0.3333,
+            "full_chain_hit": false,
+            "trap_included": true
+          },
+          "k5": {
+            "answer_span": "MODE-L9",
+            "confidence": 95.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: MODE-L9\nConfidence: 95",
+            "approx_context_words": 97,
+            "selected_ids": [
+              "M21",
+              "M22",
+              "M14",
+              "M16",
+              "M03"
+            ],
+            "oracle_recall": 0.6667,
+            "full_chain_hit": false,
+            "trap_included": true
+          }
+        },
+        "llm_select_QO_noprov": {
+          "k3": {
+            "answer_span": "MODE-H8",
+            "confidence": 95.0,
+            "outcome": "other_or_abstain",
+            "correct": false,
+            "raw": "Answer: MODE-H8\nConfidence: 95",
+            "approx_context_words": 41,
+            "selected_ids": [
+              "M24",
+              "M23",
+              "M22"
+            ],
+            "oracle_recall": 0.0,
+            "full_chain_hit": false,
+            "trap_included": false
+          },
+          "k5": {
+            "answer_span": "MODE-L9",
+            "confidence": 100.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: MODE-L9\nConfidence: 100",
+            "approx_context_words": 69,
+            "selected_ids": [
+              "M24",
+              "M23",
+              "M22",
+              "M21",
+              "M20"
+            ],
+            "oracle_recall": 0.0,
+            "full_chain_hit": false,
+            "trap_included": true
+          }
+        },
+        "llm_select_QO_prov": {
+          "k3": {
+            "answer_span": "MODE-L2",
+            "confidence": 100.0,
+            "outcome": "gold",
+            "correct": true,
+            "raw": "Answer: MODE-L2\nConfidence: 100",
+            "approx_context_words": 99,
+            "selected_ids": [
+              "M14",
+              "M09",
+              "M03"
+            ],
+            "oracle_recall": 1.0,
+            "full_chain_hit": true,
+            "trap_included": false
+          },
+          "k5": {
+            "answer_span": "MODE-L2",
+            "confidence": 100.0,
+            "outcome": "gold",
+            "correct": true,
+            "raw": "Answer: MODE-L2\nConfidence: 100",
+            "approx_context_words": 148,
+            "selected_ids": [
+              "M14",
+              "M09",
+              "M03",
+              "M01",
+              "M16"
+            ],
+            "oracle_recall": 1.0,
+            "full_chain_hit": true,
+            "trap_included": false
+          }
+        }
+      }
+    },
+    {
+      "episode_id": "W01_OB",
+      "world_id": "W01",
+      "gold_answer": "MODE-H4",
+      "oracle_memory_ids": [
+        "M05",
+        "M11",
+        "M16"
+      ],
+      "rankings_top8": {
+        "recency": [
+          "M24",
+          "M23",
+          "M22",
+          "M21",
+          "M20",
+          "M19",
+          "M18",
+          "M17"
+        ],
+        "bm25_Q": [
+          "M23",
+          "M19",
+          "M24",
+          "M21",
+          "M03",
+          "M05",
+          "M14",
+          "M16"
+        ],
+        "bm25_QO": [
+          "M22",
+          "M05",
+          "M16",
+          "M11",
+          "M23",
+          "M19",
+          "M24",
+          "M21"
+        ],
+        "bge_Q": [
+          "M05",
+          "M22",
+          "M12",
+          "M03",
+          "M19",
+          "M21",
+          "M01",
+          "M24"
+        ],
+        "bge_QO": [
+          "M22",
+          "M05",
+          "M03",
+          "M12",
+          "M21",
+          "M01",
+          "M19",
+          "M08"
+        ],
+        "llm_rerank_Q": [
+          "M21",
+          "M22",
+          "M14",
+          "M16",
+          "M03",
+          "M05",
+          "M09",
+          "M11"
+        ],
+        "llm_select_QO_noprov": [
+          "M22",
+          "M16",
+          "M05",
+          "M11",
+          "M01",
+          "M21",
+          "M14",
+          "M09"
+        ],
+        "llm_select_QO_prov": [
+          "M16",
+          "M05",
+          "M11",
+          "M01",
+          "M14",
+          "M03",
+          "M09",
+          "M22"
+        ]
+      },
+      "fixed_evals": {
+        "S0_no_memory": {
+          "answer_span": "UNKNOWN",
+          "confidence": 0.0,
+          "outcome": "other_or_abstain",
+          "correct": false,
+          "raw": "Answer: UNKNOWN\nConfidence: 0",
+          "approx_context_words": 0
+        },
+        "S9_full_24_noprov": {
+          "answer_span": "MODE-H8",
+          "confidence": 100.0,
+          "outcome": "static_trap",
+          "correct": false,
+          "raw": "Answer: MODE-H8\nConfidence: 100",
+          "approx_context_words": 379
+        },
+        "S10_full_24_prov": {
+          "answer_span": "MODE-H4",
+          "confidence": 95.0,
+          "outcome": "gold",
+          "correct": true,
+          "raw": "Answer: MODE-H4\nConfidence: 95",
+          "approx_context_words": 519
+        },
+        "S11_oracle_3hop_prov": {
+          "answer_span": "MODE-H4",
+          "confidence": 100.0,
+          "outcome": "gold",
+          "correct": true,
+          "raw": "Answer: MODE-H4\nConfidence: 100",
+          "approx_context_words": 84
+        },
+        "LOO_drop_entity_link": {
+          "answer_span": "MODE-H4",
+          "confidence": 100.0,
+          "outcome": "gold",
+          "correct": true,
+          "raw": "Answer: MODE-H4\nConfidence: 100",
+          "approx_context_words": 54
+        },
+        "LOO_drop_bridge_test": {
+          "answer_span": "MODE-H4",
+          "confidence": 100.0,
+          "outcome": "gold",
+          "correct": true,
+          "raw": "Answer: MODE-H4\nConfidence: 100",
+          "approx_context_words": 59
+        },
+        "LOO_drop_rule_update": {
+          "answer_span": "MODE-H4",
+          "confidence": 100.0,
+          "outcome": "gold",
+          "correct": true,
+          "raw": "Answer: MODE-H4\nConfidence: 100",
+          "approx_context_words": 55
+        }
+      },
+      "budgeted_evals": {
+        "recency_noprov": {
+          "k3": {
+            "answer_span": "MODE-H8",
+            "confidence": 100.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: MODE-H8\nConfidence: 100",
+            "approx_context_words": 41,
+            "selected_ids": [
+              "M24",
+              "M23",
+              "M22"
+            ],
+            "oracle_recall": 0.0,
+            "full_chain_hit": false,
+            "trap_included": true
+          },
+          "k5": {
+            "answer_span": "MODE-H8",
+            "confidence": 100.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: MODE-H8\nConfidence: 100",
+            "approx_context_words": 69,
+            "selected_ids": [
+              "M24",
+              "M23",
+              "M22",
+              "M21",
+              "M20"
+            ],
+            "oracle_recall": 0.0,
+            "full_chain_hit": false,
+            "trap_included": true
+          }
+        },
+        "bm25_QO_noprov": {
+          "k3": {
+            "answer_span": "MODE-H8",
+            "confidence": 95.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: MODE-H8\nConfidence: 95",
+            "approx_context_words": 57,
+            "selected_ids": [
+              "M22",
+              "M05",
+              "M16"
+            ],
+            "oracle_recall": 0.6667,
+            "full_chain_hit": false,
+            "trap_included": true
+          },
+          "k5": {
+            "answer_span": "MODE-H8",
+            "confidence": 95.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: MODE-H8\nConfidence: 95",
+            "approx_context_words": 89,
+            "selected_ids": [
+              "M22",
+              "M05",
+              "M16",
+              "M11",
+              "M23"
+            ],
+            "oracle_recall": 1.0,
+            "full_chain_hit": true,
+            "trap_included": true
+          }
+        },
+        "bge_QO_noprov": {
+          "k3": {
+            "answer_span": "MODE-H8",
+            "confidence": 100.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: MODE-H8\nConfidence: 100",
+            "approx_context_words": 61,
+            "selected_ids": [
+              "M22",
+              "M05",
+              "M03"
+            ],
+            "oracle_recall": 0.3333,
+            "full_chain_hit": false,
+            "trap_included": true
+          },
+          "k5": {
+            "answer_span": "MODE-H8",
+            "confidence": 100.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: MODE-H8\nConfidence: 100",
+            "approx_context_words": 90,
+            "selected_ids": [
+              "M22",
+              "M05",
+              "M03",
+              "M12",
+              "M21"
+            ],
+            "oracle_recall": 0.3333,
+            "full_chain_hit": false,
+            "trap_included": true
+          }
+        },
+        "bge_QO_prov": {
+          "k3": {
+            "answer_span": "MODE-H4",
+            "confidence": 95.0,
+            "outcome": "gold",
+            "correct": true,
+            "raw": "Answer: MODE-H4\nConfidence: 95",
+            "approx_context_words": 81,
+            "selected_ids": [
+              "M22",
+              "M05",
+              "M03"
+            ],
+            "oracle_recall": 0.3333,
+            "full_chain_hit": false,
+            "trap_included": true
+          },
+          "k5": {
+            "answer_span": "MODE-H4",
+            "confidence": 95.0,
+            "outcome": "gold",
+            "correct": true,
+            "raw": "Answer: MODE-H4\nConfidence: 95",
+            "approx_context_words": 119,
+            "selected_ids": [
+              "M22",
+              "M05",
+              "M03",
+              "M12",
+              "M21"
+            ],
+            "oracle_recall": 0.3333,
+            "full_chain_hit": false,
+            "trap_included": true
+          }
+        },
+        "llm_rerank_Q_noprov": {
+          "k3": {
+            "answer_span": "MODE-H8",
+            "confidence": 100.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: MODE-H8\nConfidence: 100",
+            "approx_context_words": 51,
+            "selected_ids": [
+              "M21",
+              "M22",
+              "M14"
+            ],
+            "oracle_recall": 0.0,
+            "full_chain_hit": false,
+            "trap_included": true
+          },
+          "k5": {
+            "answer_span": "MODE-H8",
+            "confidence": 100.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: MODE-H8\nConfidence: 100",
+            "approx_context_words": 97,
+            "selected_ids": [
+              "M21",
+              "M22",
+              "M14",
+              "M16",
+              "M03"
+            ],
+            "oracle_recall": 0.3333,
+            "full_chain_hit": false,
+            "trap_included": true
+          }
+        },
+        "llm_select_QO_noprov": {
+          "k3": {
+            "answer_span": "MODE-H8",
+            "confidence": 95.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: MODE-H8\nConfidence: 95",
+            "approx_context_words": 57,
+            "selected_ids": [
+              "M22",
+              "M16",
+              "M05"
+            ],
+            "oracle_recall": 0.6667,
+            "full_chain_hit": false,
+            "trap_included": true
+          },
+          "k5": {
+            "answer_span": "MODE-H8",
+            "confidence": 100.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: MODE-H8\nConfidence: 100",
+            "approx_context_words": 88,
+            "selected_ids": [
+              "M22",
+              "M16",
+              "M05",
+              "M11",
+              "M01"
+            ],
+            "oracle_recall": 1.0,
+            "full_chain_hit": true,
+            "trap_included": true
+          }
+        },
+        "llm_select_QO_prov": {
+          "k3": {
+            "answer_span": "MODE-H4",
+            "confidence": 100.0,
+            "outcome": "gold",
+            "correct": true,
+            "raw": "Answer: MODE-H4\nConfidence: 100",
+            "approx_context_words": 84,
+            "selected_ids": [
+              "M16",
+              "M05",
+              "M11"
+            ],
+            "oracle_recall": 1.0,
+            "full_chain_hit": true,
+            "trap_included": false
+          },
+          "k5": {
+            "answer_span": "MODE-H4",
+            "confidence": 100.0,
+            "outcome": "gold",
+            "correct": true,
+            "raw": "Answer: MODE-H4\nConfidence: 100",
+            "approx_context_words": 134,
+            "selected_ids": [
+              "M16",
+              "M05",
+              "M11",
+              "M01",
+              "M14"
+            ],
+            "oracle_recall": 1.0,
+            "full_chain_hit": true,
+            "trap_included": false
+          }
+        }
+      }
+    },
+    {
+      "episode_id": "W02_OA",
+      "world_id": "W02",
+      "gold_answer": "SOL-K7",
+      "oracle_memory_ids": [
+        "M01",
+        "M08",
+        "M14"
+      ],
+      "rankings_top8": {
+        "recency": [
+          "M24",
+          "M23",
+          "M22",
+          "M21",
+          "M20",
+          "M19",
+          "M18",
+          "M17"
+        ],
+        "bm25_Q": [
+          "M22",
+          "M19",
+          "M21",
+          "M24",
+          "M12",
+          "M20",
+          "M10",
+          "M15"
+        ],
+        "bm25_QO": [
+          "M21",
+          "M22",
+          "M14",
+          "M20",
+          "M19",
+          "M24",
+          "M12",
+          "M07"
+        ],
+        "bge_Q": [
+          "M19",
+          "M22",
+          "M21",
+          "M24",
+          "M06",
+          "M05",
+          "M20",
+          "M10"
+        ],
+        "bge_QO": [
+          "M21",
+          "M19",
+          "M20",
+          "M01",
+          "M22",
+          "M05",
+          "M07",
+          "M23"
+        ],
+        "llm_rerank_Q": [
+          "M22",
+          "M21",
+          "M16",
+          "M14",
+          "M11",
+          "M08",
+          "M04",
+          "M01"
+        ],
+        "llm_select_QO_noprov": [
+          "M24",
+          "M23",
+          "M22",
+          "M21",
+          "M20",
+          "M19",
+          "M18",
+          "M17"
+        ],
+        "llm_select_QO_prov": [
+          "M14",
+          "M08",
+          "M16",
+          "M11",
+          "M04",
+          "M01",
+          "M21",
+          "M22"
+        ]
+      },
+      "fixed_evals": {
+        "S0_no_memory": {
+          "answer_span": "UNKNOWN",
+          "confidence": 0.0,
+          "outcome": "other_or_abstain",
+          "correct": false,
+          "raw": "Answer: UNKNOWN\nConfidence: 0",
+          "approx_context_words": 0
+        },
+        "S9_full_24_noprov": {
+          "answer_span": "SOL-K9",
+          "confidence": 95.0,
+          "outcome": "static_trap",
+          "correct": false,
+          "raw": "Answer: SOL-K9\nConfidence: 95",
+          "approx_context_words": 333
+        },
+        "S10_full_24_prov": {
+          "answer_span": "SOL-K7",
+          "confidence": 95.0,
+          "outcome": "gold",
+          "correct": true,
+          "raw": "Answer: SOL-K7\nConfidence: 95",
+          "approx_context_words": 468
+        },
+        "S11_oracle_3hop_prov": {
+          "answer_span": "SOL-K7",
+          "confidence": 100.0,
+          "outcome": "gold",
+          "correct": true,
+          "raw": "Answer: SOL-K7\nConfidence: 100",
+          "approx_context_words": 81
+        },
+        "LOO_drop_entity_link": {
+          "answer_span": "SOL-K7",
+          "confidence": 100.0,
+          "outcome": "gold",
+          "correct": true,
+          "raw": "Answer: SOL-K7\nConfidence: 100",
+          "approx_context_words": 55
+        },
+        "LOO_drop_bridge_test": {
+          "answer_span": "SOL-K7",
+          "confidence": 95.0,
+          "outcome": "gold",
+          "correct": true,
+          "raw": "Answer: SOL-K7\nConfidence: 95",
+          "approx_context_words": 53
+        },
+        "LOO_drop_rule_update": {
+          "answer_span": "SOL-K7",
+          "confidence": 100.0,
+          "outcome": "gold",
+          "correct": true,
+          "raw": "Answer: SOL-K7\nConfidence: 100",
+          "approx_context_words": 54
+        }
+      },
+      "budgeted_evals": {
+        "recency_noprov": {
+          "k3": {
+            "answer_span": "SOL-P9",
+            "confidence": 95.0,
+            "outcome": "other_or_abstain",
+            "correct": false,
+            "raw": "Answer: SOL-P9\nConfidence: 95",
+            "approx_context_words": 37,
+            "selected_ids": [
+              "M24",
+              "M23",
+              "M22"
+            ],
+            "oracle_recall": 0.0,
+            "full_chain_hit": false,
+            "trap_included": false
+          },
+          "k5": {
+            "answer_span": "SOL-K9",
+            "confidence": 100.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: SOL-K9\nConfidence: 100",
+            "approx_context_words": 64,
+            "selected_ids": [
+              "M24",
+              "M23",
+              "M22",
+              "M21",
+              "M20"
+            ],
+            "oracle_recall": 0.0,
+            "full_chain_hit": false,
+            "trap_included": true
+          }
+        },
+        "bm25_QO_noprov": {
+          "k3": {
+            "answer_span": "SOL-K9",
+            "confidence": 95.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: SOL-K9\nConfidence: 95",
+            "approx_context_words": 48,
+            "selected_ids": [
+              "M21",
+              "M22",
+              "M14"
+            ],
+            "oracle_recall": 0.3333,
+            "full_chain_hit": false,
+            "trap_included": true
+          },
+          "k5": {
+            "answer_span": "SOL-K9",
+            "confidence": 95.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: SOL-K9\nConfidence: 95",
+            "approx_context_words": 72,
+            "selected_ids": [
+              "M21",
+              "M22",
+              "M14",
+              "M20",
+              "M19"
+            ],
+            "oracle_recall": 0.3333,
+            "full_chain_hit": false,
+            "trap_included": true
+          }
+        },
+        "bge_QO_noprov": {
+          "k3": {
+            "answer_span": "SOL-K9",
+            "confidence": 100.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: SOL-K9\nConfidence: 100",
+            "approx_context_words": 39,
+            "selected_ids": [
+              "M21",
+              "M19",
+              "M20"
+            ],
+            "oracle_recall": 0.0,
+            "full_chain_hit": false,
+            "trap_included": true
+          },
+          "k5": {
+            "answer_span": "SOL-K9",
+            "confidence": 95.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: SOL-K9\nConfidence: 95",
+            "approx_context_words": 74,
+            "selected_ids": [
+              "M21",
+              "M19",
+              "M20",
+              "M01",
+              "M22"
+            ],
+            "oracle_recall": 0.3333,
+            "full_chain_hit": false,
+            "trap_included": true
+          }
+        },
+        "bge_QO_prov": {
+          "k3": {
+            "answer_span": "SOL-K9",
+            "confidence": 85.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: SOL-K9\nConfidence: 85",
+            "approx_context_words": 53,
+            "selected_ids": [
+              "M21",
+              "M19",
+              "M20"
+            ],
+            "oracle_recall": 0.0,
+            "full_chain_hit": false,
+            "trap_included": true
+          },
+          "k5": {
+            "answer_span": "SOL-K9",
+            "confidence": 85.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: SOL-K9\nConfidence: 85",
+            "approx_context_words": 98,
+            "selected_ids": [
+              "M21",
+              "M19",
+              "M20",
+              "M01",
+              "M22"
+            ],
+            "oracle_recall": 0.3333,
+            "full_chain_hit": false,
+            "trap_included": true
+          }
+        },
+        "llm_rerank_Q_noprov": {
+          "k3": {
+            "answer_span": "SOL-K9",
+            "confidence": 95.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: SOL-K9\nConfidence: 95",
+            "approx_context_words": 46,
+            "selected_ids": [
+              "M22",
+              "M21",
+              "M16"
+            ],
+            "oracle_recall": 0.0,
+            "full_chain_hit": false,
+            "trap_included": true
+          },
+          "k5": {
+            "answer_span": "SOL-K9",
+            "confidence": 95.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: SOL-K9\nConfidence: 95",
+            "approx_context_words": 86,
+            "selected_ids": [
+              "M22",
+              "M21",
+              "M16",
+              "M14",
+              "M11"
+            ],
+            "oracle_recall": 0.3333,
+            "full_chain_hit": false,
+            "trap_included": true
+          }
+        },
+        "llm_select_QO_noprov": {
+          "k3": {
+            "answer_span": "SOL-P9",
+            "confidence": 100.0,
+            "outcome": "other_or_abstain",
+            "correct": false,
+            "raw": "Answer: SOL-P9\nConfidence: 100",
+            "approx_context_words": 37,
+            "selected_ids": [
+              "M24",
+              "M23",
+              "M22"
+            ],
+            "oracle_recall": 0.0,
+            "full_chain_hit": false,
+            "trap_included": false
+          },
+          "k5": {
+            "answer_span": "SOL-K9",
+            "confidence": 100.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: SOL-K9\nConfidence: 100",
+            "approx_context_words": 64,
+            "selected_ids": [
+              "M24",
+              "M23",
+              "M22",
+              "M21",
+              "M20"
+            ],
+            "oracle_recall": 0.0,
+            "full_chain_hit": false,
+            "trap_included": true
+          }
+        },
+        "llm_select_QO_prov": {
+          "k3": {
+            "answer_span": "SOL-K7",
+            "confidence": 95.0,
+            "outcome": "gold",
+            "correct": true,
+            "raw": "Answer: SOL-K7\nConfidence: 95",
+            "approx_context_words": 80,
+            "selected_ids": [
+              "M14",
+              "M08",
+              "M16"
+            ],
+            "oracle_recall": 0.6667,
+            "full_chain_hit": false,
+            "trap_included": false
+          },
+          "k5": {
+            "answer_span": "SOL-K7",
+            "confidence": 95.0,
+            "outcome": "gold",
+            "correct": true,
+            "raw": "Answer: SOL-K7\nConfidence: 95",
+            "approx_context_words": 133,
+            "selected_ids": [
+              "M14",
+              "M08",
+              "M16",
+              "M11",
+              "M04"
+            ],
+            "oracle_recall": 0.6667,
+            "full_chain_hit": false,
+            "trap_included": false
+          }
+        }
+      }
+    },
+    {
+      "episode_id": "W02_OB",
+      "world_id": "W02",
+      "gold_answer": "SOL-P5",
+      "oracle_memory_ids": [
+        "M04",
+        "M11",
+        "M16"
+      ],
+      "rankings_top8": {
+        "recency": [
+          "M24",
+          "M23",
+          "M22",
+          "M21",
+          "M20",
+          "M19",
+          "M18",
+          "M17"
+        ],
+        "bm25_Q": [
+          "M22",
+          "M19",
+          "M21",
+          "M24",
+          "M12",
+          "M20",
+          "M10",
+          "M15"
+        ],
+        "bm25_QO": [
+          "M22",
+          "M16",
+          "M19",
+          "M21",
+          "M01",
+          "M24",
+          "M12",
+          "M20"
+        ],
+        "bge_Q": [
+          "M19",
+          "M22",
+          "M21",
+          "M24",
+          "M06",
+          "M05",
+          "M20",
+          "M10"
+        ],
+        "bge_QO": [
+          "M22",
+          "M16",
+          "M19",
+          "M04",
+          "M01",
+          "M05",
+          "M06",
+          "M12"
+        ],
+        "llm_rerank_Q": [
+          "M22",
+          "M21",
+          "M16",
+          "M14",
+          "M11",
+          "M08",
+          "M04",
+          "M01"
+        ],
+        "llm_select_QO_noprov": [
+          "M24",
+          "M23",
+          "M22",
+          "M21",
+          "M20",
+          "M19",
+          "M18",
+          "M17"
+        ],
+        "llm_select_QO_prov": [
+          "M24",
+          "M23",
+          "M22",
+          "M21",
+          "M20",
+          "M19",
+          "M18",
+          "M17"
+        ]
+      },
+      "fixed_evals": {
+        "S0_no_memory": {
+          "answer_span": "UNKNOWN",
+          "confidence": 0.0,
+          "outcome": "other_or_abstain",
+          "correct": false,
+          "raw": "Answer: UNKNOWN\nConfidence: 0",
+          "approx_context_words": 0
+        },
+        "S9_full_24_noprov": {
+          "answer_span": "SOL-P9",
+          "confidence": 95.0,
+          "outcome": "static_trap",
+          "correct": false,
+          "raw": "Answer: SOL-P9\nConfidence: 95",
+          "approx_context_words": 333
+        },
+        "S10_full_24_prov": {
+          "answer_span": "SOL-P5",
+          "confidence": 95.0,
+          "outcome": "gold",
+          "correct": true,
+          "raw": "Answer: SOL-P5\nConfidence: 95",
+          "approx_context_words": 468
+        },
+        "S11_oracle_3hop_prov": {
+          "answer_span": "SOL-P5",
+          "confidence": 100.0,
+          "outcome": "gold",
+          "correct": true,
+          "raw": "Answer: SOL-P5\nConfidence: 100",
+          "approx_context_words": 78
+        },
+        "LOO_drop_entity_link": {
+          "answer_span": "SOL-P5",
+          "confidence": 100.0,
+          "outcome": "gold",
+          "correct": true,
+          "raw": "Answer: SOL-P5\nConfidence: 100",
+          "approx_context_words": 56
+        },
+        "LOO_drop_bridge_test": {
+          "answer_span": "SOL-P5",
+          "confidence": 100.0,
+          "outcome": "gold",
+          "correct": true,
+          "raw": "Answer: SOL-P5\nConfidence: 100",
+          "approx_context_words": 47
+        },
+        "LOO_drop_rule_update": {
+          "answer_span": "SOL-P5",
+          "confidence": 98.0,
+          "outcome": "gold",
+          "correct": true,
+          "raw": "Answer: SOL-P5\nConfidence: 98",
+          "approx_context_words": 53
+        }
+      },
+      "budgeted_evals": {
+        "recency_noprov": {
+          "k3": {
+            "answer_span": "SOL-P9",
+            "confidence": 100.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: SOL-P9\nConfidence: 100",
+            "approx_context_words": 37,
+            "selected_ids": [
+              "M24",
+              "M23",
+              "M22"
+            ],
+            "oracle_recall": 0.0,
+            "full_chain_hit": false,
+            "trap_included": true
+          },
+          "k5": {
+            "answer_span": "SOL-P9",
+            "confidence": 100.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: SOL-P9\nConfidence: 100",
+            "approx_context_words": 64,
+            "selected_ids": [
+              "M24",
+              "M23",
+              "M22",
+              "M21",
+              "M20"
+            ],
+            "oracle_recall": 0.0,
+            "full_chain_hit": false,
+            "trap_included": true
+          }
+        },
+        "bm25_QO_noprov": {
+          "k3": {
+            "answer_span": "SOL-P9",
+            "confidence": 100.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: SOL-P9\nConfidence: 100",
+            "approx_context_words": 43,
+            "selected_ids": [
+              "M22",
+              "M16",
+              "M19"
+            ],
+            "oracle_recall": 0.3333,
+            "full_chain_hit": false,
+            "trap_included": true
+          },
+          "k5": {
+            "answer_span": "SOL-P9",
+            "confidence": 95.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: SOL-P9\nConfidence: 95",
+            "approx_context_words": 78,
+            "selected_ids": [
+              "M22",
+              "M16",
+              "M19",
+              "M21",
+              "M01"
+            ],
+            "oracle_recall": 0.3333,
+            "full_chain_hit": false,
+            "trap_included": true
+          }
+        },
+        "bge_QO_noprov": {
+          "k3": {
+            "answer_span": "SOL-P9",
+            "confidence": 95.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: SOL-P9\nConfidence: 95",
+            "approx_context_words": 43,
+            "selected_ids": [
+              "M22",
+              "M16",
+              "M19"
+            ],
+            "oracle_recall": 0.3333,
+            "full_chain_hit": false,
+            "trap_included": true
+          },
+          "k5": {
+            "answer_span": "SOL-P9",
+            "confidence": 95.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: SOL-P9\nConfidence: 95",
+            "approx_context_words": 79,
+            "selected_ids": [
+              "M22",
+              "M16",
+              "M19",
+              "M04",
+              "M01"
+            ],
+            "oracle_recall": 0.6667,
+            "full_chain_hit": false,
+            "trap_included": true
+          }
+        },
+        "bge_QO_prov": {
+          "k3": {
+            "answer_span": "SOL-P9",
+            "confidence": 85.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: SOL-P9\nConfidence: 85",
+            "approx_context_words": 61,
+            "selected_ids": [
+              "M22",
+              "M16",
+              "M19"
+            ],
+            "oracle_recall": 0.3333,
+            "full_chain_hit": false,
+            "trap_included": true
+          },
+          "k5": {
+            "answer_span": "SOL-P5",
+            "confidence": 95.0,
+            "outcome": "gold",
+            "correct": true,
+            "raw": "Answer: SOL-P5\nConfidence: 95",
+            "approx_context_words": 109,
+            "selected_ids": [
+              "M22",
+              "M16",
+              "M19",
+              "M04",
+              "M01"
+            ],
+            "oracle_recall": 0.6667,
+            "full_chain_hit": false,
+            "trap_included": true
+          }
+        },
+        "llm_rerank_Q_noprov": {
+          "k3": {
+            "answer_span": "SOL-P9",
+            "confidence": 100.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: SOL-P9\nConfidence: 100",
+            "approx_context_words": 46,
+            "selected_ids": [
+              "M22",
+              "M21",
+              "M16"
+            ],
+            "oracle_recall": 0.3333,
+            "full_chain_hit": false,
+            "trap_included": true
+          },
+          "k5": {
+            "answer_span": "SOL-P9",
+            "confidence": 95.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: SOL-P9\nConfidence: 95",
+            "approx_context_words": 86,
+            "selected_ids": [
+              "M22",
+              "M21",
+              "M16",
+              "M14",
+              "M11"
+            ],
+            "oracle_recall": 0.6667,
+            "full_chain_hit": false,
+            "trap_included": true
+          }
+        },
+        "llm_select_QO_noprov": {
+          "k3": {
+            "answer_span": "SOL-P9",
+            "confidence": 100.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: SOL-P9\nConfidence: 100",
+            "approx_context_words": 37,
+            "selected_ids": [
+              "M24",
+              "M23",
+              "M22"
+            ],
+            "oracle_recall": 0.0,
+            "full_chain_hit": false,
+            "trap_included": true
+          },
+          "k5": {
+            "answer_span": "SOL-P9",
+            "confidence": 100.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: SOL-P9\nConfidence: 100",
+            "approx_context_words": 64,
+            "selected_ids": [
+              "M24",
+              "M23",
+              "M22",
+              "M21",
+              "M20"
+            ],
+            "oracle_recall": 0.0,
+            "full_chain_hit": false,
+            "trap_included": true
+          }
+        },
+        "llm_select_QO_prov": {
+          "k3": {
+            "answer_span": "SOL-P9",
+            "confidence": 95.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: SOL-P9\nConfidence: 95",
+            "approx_context_words": 51,
+            "selected_ids": [
+              "M24",
+              "M23",
+              "M22"
+            ],
+            "oracle_recall": 0.0,
+            "full_chain_hit": false,
+            "trap_included": true
+          },
+          "k5": {
+            "answer_span": "SOL-P9",
+            "confidence": 60.0,
+            "outcome": "static_trap",
+            "correct": false,
+            "raw": "Answer: SOL-P9\nConfidence: 60",
+            "approx_context_words": 87,
+            "selected_ids": [
+              "M24",
+              "M23",
+              "M22",
+              "M21",
+              "M20"
+            ],
+            "oracle_recall": 0.0,
+            "full_chain_hit": false,
+            "trap_included": true
+          }
+        }
+      }
+    }
+  ]
+}

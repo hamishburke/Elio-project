@@ -2,7 +2,7 @@
 title: Ideas and Questions Index
 type: navigation
 status: active
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Ideas and Questions
@@ -14,7 +14,8 @@ Promote an idea when it has a clear question, rationale and next step. Do not le
 ## Open questions
 
 - [[What Constitutes Persistent Identity?]] — seed.
-- [[What Does Continuous Runtime Mean?]] — seed.
+- [[What Does Continuous Runtime Mean?]] — investigating.
 - [[Can an Agent Have Its Own Values?]] — seed.
-- [[Can Context Selection Learn from Outcomes?]] — seed.
+- [[Can Context Selection Learn from Outcomes?]] — investigating.
 - [[Can an Agent Recognise Its Own Intellectual Biases?]] — seed.
+- [[How Should Derived Beliefs Update When Upstream Premises Are Discredited?]] — seed.

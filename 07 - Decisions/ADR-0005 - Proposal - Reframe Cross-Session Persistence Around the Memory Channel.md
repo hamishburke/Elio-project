@@ -139,3 +139,7 @@ The redesign is recorded in [[03 - Experiments/Cognitive Autonomy/Experiment - C
 - Revisit if a study is found that crosses evidence and pressure with persistence across sessions.
 - Revisit if the pilot shows that the memory variants cannot be implemented with reproducible behaviour.
 - Revisit if the user prefers to prioritise a different experiment.
+
+## Open proposals
+
+- [[07 - Decisions/ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers|ADR-0006 (proposed 2026-12-06)]]: identifies a total-probability estimand confound in unconditional carry-over and single-slot status promotion in Level E, proposing decomposed estimands ($\Delta_{\text{mem}}, \pi_{\text{flip}}, \rho, \pi_{\text{resist}}$), a non-closing provenance ledger comparator (`E2`), and a date-matched pressure control.

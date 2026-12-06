@@ -2,7 +2,7 @@
 title: Decision Index
 type: navigation
 status: active
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Decisions
@@ -18,6 +18,7 @@ Record significant accepted choices here. Do not use decision records to make a 
 | ADR-0003 | [[ADR-0003 - Recognise Existing Note Types\|Recognise Existing Note Types]] | accepted | 2026-12-05 |
 | ADR-0004 | [[ADR-0004 - Prioritise Cross-Session Belief Persistence\|Prioritise Cross-Session Belief Persistence]] | accepted (amended by ADR-0005) | 2026-12-05 |
 | ADR-0005 | [[ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel\|Proposal - Reframe Cross-Session Persistence Around the Memory Channel]] | accepted | 2026-12-06 |
+| ADR-0006 | [[ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers\|Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers]] | proposed | 2026-12-06 |
 
 Proposed changes to foundational positions are also recorded here, with status `proposed`, until they are accepted or abandoned. Use the `decision-record` and `change-proposal` skills in `.agents/skills/`.
 

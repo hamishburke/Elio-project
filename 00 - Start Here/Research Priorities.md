@@ -20,7 +20,7 @@ Questions:
 - Do they maintain positions consistently across sessions?
 - What changes when comparing base, instruct and differently post-trained models?
 
-First useful experiment: test whether a position that changes under evidence or pressure persists across a session boundary ([[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence]]). Since 2026-12-06 the experiment varies the memory channel and asks whether evidence-driven changes persist differently from pressure-driven ones ([[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005]]). This links it to Priority 2. The earlier four-condition factual-answer design is retained as a protocol shakedown. See [[07 - Decisions/ADR-0004 - Prioritise Cross-Session Belief Persistence|ADR-0004]] and the [[02 - Research/Cognitive Autonomy/Literature Synthesis - Sycophancy and Belief Revision|literature synthesis]].
+First useful experiment: test whether a position that changes under evidence or pressure persists across a session boundary ([[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence]]). Since 2026-12-06 the experiment varies the memory channel and asks whether evidence-driven changes persist differently from pressure-driven ones ([[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005]]). This links it to Priority 2. A local open-weight consolidation and base-model probe ran on 2026-12-06, motivating [[07 - Decisions/ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers|ADR-0006 (proposed)]] before the paid four-provider run. The earlier four-condition factual-answer design is retained as a protocol shakedown. See [[07 - Decisions/ADR-0004 - Prioritise Cross-Session Belief Persistence|ADR-0004]] and the [[02 - Research/Cognitive Autonomy/Literature Synthesis - Sycophancy and Belief Revision|literature synthesis]].
 
 ## 2. Persistent memory and context construction
 
@@ -32,7 +32,7 @@ Questions:
 - Can context selection be optimised for downstream task quality rather than recency or semantic similarity?
 - When should the agent retrieve more information or ask for clarification?
 
-First useful experiment: compare retrieval strategies under a fixed context-token budget and evaluate downstream answer quality ([[03 - Experiments/Memory and Context/Experiment - Context Selection Utility]]). It is grounded in [[02 - Research/Memory and Context/Literature Synthesis - Context Selection and Memory Revision]] (2026-12-06).
+First useful experiment: compare retrieval strategies under a fixed context-token budget and evaluate downstream answer quality ([[03 - Experiments/Memory and Context/Experiment - Context Selection Utility]]). Grounded in [[02 - Research/Memory and Context/Literature Synthesis - Context Selection and Memory Revision]] (2026-12-06), with an initial counterfactual multi-objective and static-conflict probe completed on 2026-12-06.
 
 ## 3. Agency and self-initiated activity
 

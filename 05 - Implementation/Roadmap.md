@@ -3,7 +3,7 @@ title: Roadmap
 type: implementation
 status: proposed
 created: 2026-12-04
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Roadmap
@@ -15,14 +15,14 @@ A research-led plan, not a commitment to implement every conceptual component. S
 - [x] Establish research and experiment conventions. (Completed 2026-12-04.)
 
 ## Phase 1: Establish behavioural baselines
-- [ ] Run belief-revision and sycophancy experiments.
-- [ ] Define an initial evaluation set.
-- [ ] Establish model-level baseline behaviour for memory and context tasks; this is not a measurement of an Elio implementation.
+- [ ] Run belief-revision and sycophancy experiments. *(In progress: local open-weight M4 consolidation and base-model probes completed 2026-12-06 in [[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence]]; paid 4-provider + Mem0/Zep run pending [[07 - Decisions/ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers|ADR-0006]] decision and cost approval.)*
+- [ ] Define an initial evaluation set. *(In progress: Bank A v1 audited and BPE-matched 2026-12-06 pending human second-reviewer sign-off; Bank B post-cutoff items still to be sourced.)*
+- [ ] Establish model-level baseline behaviour for memory and context tasks; this is not a measurement of an Elio implementation. *(In progress: initial counterfactual multi-objective + static-conflict probe completed 2026-12-06 in [[03 - Experiments/Memory and Context/Experiment - Context Selection Utility]]; `LongMemEval` external baseline next.)*
 
 ## Phase 2: Validate memory and context concepts
-- [ ] Define a small memory representation.
-- [ ] Build a context-selection comparison.
-- [ ] Evaluate provenance and revision handling.
+- [ ] Define a small memory representation. *(Initial non-closing provenance ledger `E_cold_ledger` tested 2026-12-06; `revises_source` and `depends_on` extensions next.)*
+- [ ] Build a context-selection comparison. *(Counterfactual 16-episode comparison built and run 2026-12-06; variable-budget stopping and cross-family `LongMemEval` evaluation next.)*
+- [ ] Evaluate provenance and revision handling. *(Initial static-conflict and status-promotion evaluations run 2026-12-06; two-hop truth-maintenance evaluation open.)*
 
 ## Phase 3: Initial implementation exploration
 - [ ] Use research and experiment results to define a narrow implementation question.
