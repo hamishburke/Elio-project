@@ -9,9 +9,8 @@ updated: 2026-12-06
 
 Persistent knowledge, memory systems, retrieval, context construction and consolidation.
 
-## Research notes
+## Syntheses
 
-- [[Objective-Sensitive Context Selection]]: research on selecting context in relation to an agent's current objective.
 - [[Literature Synthesis - Context Selection and Memory Revision]]: literature grounding for Priority 2 (2026-12-06). Covers what utility-based selection, long-term memory benchmarks and contradiction handling establish, and what remains open.
 
 ## Literature
@@ -41,10 +40,6 @@ Temporal validity and forgetting
 - [[Zep - Rasmussen et al. 2025]]: bi-temporal knowledge graph that invalidates the older fact but keeps it.
 - [[MemoryBank - Zhong et al. 2024]]: Ebbinghaus-style decay reset by recall.
 
-## Questions
+## Related
 
-- What is established in the literature?
-- Which findings are robust, and under what conditions?
-- What remains contested or unknown?
-- What does this imply for Elio?
-- What experiment could test the relevant claim?
+Elio's own concept for objective-sensitive context selection is [[06 - Knowledge & Memory/Context Selection|Context Selection]]; the corresponding experiment is [[03 - Experiments/Memory and Context/Experiment - Context Selection Utility|Context Selection Utility]].

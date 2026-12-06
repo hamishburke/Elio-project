@@ -23,17 +23,18 @@ Construct task-specific model context from persistent knowledge and current stat
 7. Allow iterative retrieval when information is insufficient.
 8. Evaluate downstream usefulness.
 
-## Core research question
+## Concept and evidence
 
-Can context selection be optimised for downstream answer quality rather than recency or semantic similarity?
+The question this engine serves, the candidate utility factors and the evidence so far are in [[06 - Knowledge & Memory/Context Selection]]. The figures are in [[03 - Experiments/Memory and Context/Experiment - Context Selection Utility]].
 
 ## Design hypotheses from the first probe (2026-12-06)
 
-In the initial counterfactual multi-objective probe ([[03 - Experiments/Memory and Context/Experiment - Context Selection Utility]]), three design hypotheses emerged. The evidence is a single exploratory run: 8 and 4 episodes on two quantised local models, over a synthetic corpus in which the two unsourced records are always the false ones:
-- **Joint `(Objective, Provenance)` selection (hypothesis):** Conditioning similarity retrieval (`bge-m3(Q+O)`, `BM25(Q+O)`) on the objective *without* provenance metadata concentrated unverified static-conflict claims to $94\text{--}100\%$ at $k=3$ (*objective-similarity trap*, [[06 - Knowledge & Memory/Context Selection]]).
-- **Provenance headers may matter even when full history fits (hypothesis):** Provenance-stripped full context scored $0\%$ ($100\%$ static-conflict adoption). Because provenance was the only cue that separated the trap, this needs a corpus with true unsourced and false sourced updates before it can count against "dump everything in long context" approaches.
-- **Fixed-$k$ padding may hurt (hypothesis):** Padding an objective+provenance selector from $k=3$ to $k=5$ lowered accuracy on `cydonia-24b` ($100\% \to 62.5\%$, 3/8 episodes, with trap inclusion rising from 0% to 37.5%). `qwen3.8-27b` showed no drop ($75\% \to 75\%$).
+The evidence is a single exploratory run on two quantised local models, over a synthetic corpus in which the unsourced records are always the false ones. Each item below is a hypothesis, not a design constraint:
+
+- **Select on objective and provenance jointly.** Conditioning similarity retrieval on the objective without provenance metadata pulled unverified claims into the budget (the *objective-similarity trap*).
+- **Keep provenance headers even when the full history fits.** Provenance-stripped full context adopted the static conflicts. This needs a corpus with true unsourced and false sourced updates before it counts against long-context approaches.
+- **Prefer variable-size selection to fixed-$k$ padding.** Padding the best selector from $k=3$ to $k=5$ lowered accuracy on one model and not the other.
 
 ## Status
 
-Conceptual proposal; no Elio runtime code exists ([[05 - Implementation/Current Implementation]]). Initial benchmark probe completed in [[03 - Experiments/Memory and Context/Experiment - Context Selection Utility]]; external benchmark validation (`LongMemEval`) remains open.
+Conceptual proposal. Implementation status is recorded only in [[05 - Implementation/Current Implementation]], and experimental progress in [[03 - Experiments/Memory and Context/Experiment - Context Selection Utility]].

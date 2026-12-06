@@ -10,7 +10,7 @@ doi: 10.18653/v1/2024.naacl-long.463
 url: https://arxiv.org/abs/2301.12652
 tags: [retrieval-augmented-generation, utility-based-retrieval, retriever-training, context-management]
 related:
-  - "[[Objective-Sensitive Context Selection]]"
+  - "[[06 - Knowledge & Memory/Context Selection]]"
   - "[[Experiment - Context Selection Utility]]"
 ---
 
@@ -42,7 +42,7 @@ Can retrieval improve a frozen, API-only language model, and can the retriever b
 *Interpretation.* REPLUG LSR is the cleanest published operationalisation of "select by expected downstream contribution": the score for a document is how much it helps the reader produce the right output. This is prior art for the vault's central idea, and it shows the idea *works* when a supervision signal exists. Its constraint is the key design problem for Elio: an agent rarely has the gold answer at retrieval time, so "expected contribution" must be estimated from something else (an objective description, a learned predictor, or post-hoc feedback). The experiment should not claim novelty for the general idea of utility-trained retrieval.
 
 ## Relevance to Elio
-- [[Objective-Sensitive Context Selection]]: prior art for "expected contribution to the current objective"; supports the working argument where supervision exists.
+- [[06 - Knowledge & Memory/Context Selection|Context Selection]]: prior art for "expected contribution to the current objective"; supports the working argument where supervision exists.
 - [[Experiment - Context Selection Utility]]: an LM-likelihood utility score (probability of the reference answer given each memory) is a cheap, reproducible way to compute per-memory *oracle utility labels* for a constructed benchmark, as an alternative or complement to human-selected relevant context. It also suggests a non-human oracle condition.
 - [[Context Selection]]: the per-document scoring ignores interaction; a budgeted selector needs redundancy and complementarity terms that REPLUG does not have.
 

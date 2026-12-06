@@ -32,7 +32,7 @@ The record must let someone else reproduce the run and judge whether the conclus
    - Set the note's `status` (e.g. `investigating`, `validated` only if the evidence is sufficient for the stated scope).
    - Update `03 - Experiments/Experiment Index.md`.
    - If results bear on a research note or accepted position, link them; use `change-proposal` rather than editing accepted positions.
-   - Add a Research Log entry.
+   - Add a Development Log entry.
 
 ## Rules
 

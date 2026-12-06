@@ -9,13 +9,7 @@ Get enough context to work safely in the Elio vault without asking the user to r
 
 ## Steps
 
-1. **Read the required notes**, in this order (paths are relative to the repository root):
-   1. `AGENTS.md`
-   2. `00 - Start Here/Project Overview.md`
-   3. `00 - Start Here/Current State.md`
-   4. `01 - Vision & Philosophy/Research and Design Philosophy.md`
-   5. `01 - Vision & Philosophy/Core Principles.md`
-   6. `00 - Start Here/Research Priorities.md`
+1. **Read the required notes:** `AGENTS.md`, then the notes it lists under "Before doing work", in that order. The list is kept only there.
 
    If you have read them earlier in this same session and nothing has changed in Git since, you may skip re-reading.
 

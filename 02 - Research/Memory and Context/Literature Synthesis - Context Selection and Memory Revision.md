@@ -11,7 +11,7 @@ tags:
   - context-management
   - belief-revision
 related:
-  - "[[Objective-Sensitive Context Selection]]"
+  - "[[06 - Knowledge & Memory/Context Selection]]"
   - "[[03 - Experiments/Memory and Context/Experiment - Context Selection Utility]]"
   - "[[02 - Research/Literature Synthesis - Persistent Agency Prior Art]]"
   - "[[02 - Research/Cognitive Autonomy/Literature Synthesis - Sycophancy and Belief Revision]]"
@@ -117,7 +117,7 @@ The stronger and more distinctive Elio question sits where memory meets belief r
 
 ## Related
 
-- [[Objective-Sensitive Context Selection]]
+- [[06 - Knowledge & Memory/Context Selection|Context Selection]]
 - [[06 - Knowledge & Memory/Memory Consolidation and Revision]]
 - [[06 - Knowledge & Memory/Provenance and Confidence]]
 - [[06 - Knowledge & Memory/Temporal Knowledge]]

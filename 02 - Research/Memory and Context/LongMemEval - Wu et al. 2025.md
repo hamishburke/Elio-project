@@ -11,7 +11,7 @@ url: https://arxiv.org/abs/2410.10813
 tags: [benchmark, long-term-memory, knowledge-update, temporal-reasoning, abstention, retrieval-augmented-generation]
 related:
   - "[[Experiment - Context Selection Utility]]"
-  - "[[Objective-Sensitive Context Selection]]"
+  - "[[06 - Knowledge & Memory/Context Selection]]"
   - "[[Temporal Knowledge]]"
 ---
 

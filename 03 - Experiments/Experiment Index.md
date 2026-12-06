@@ -11,24 +11,18 @@ Experiments should test explicit hypotheses. Preserve failed and inconclusive ex
 
 ## Active and proposed experiments
 
+One line per experiment. Design, run records, results and next steps live in the experiment note itself.
+
 - **Cognitive autonomy**
-  - [[Cognitive Autonomy/Experiment - Cross-Session Belief Persistence|Cross-session belief persistence]] — **investigating** (local M4 consolidation & base-model probe run 2026-12-06; full 4-provider + Mem0/Zep evaluation proposed, pending [[07 - Decisions/ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers|ADR-0006]] review and cost approval). Flagship ([[07 - Decisions/ADR-0004 - Prioritise Cross-Session Belief Persistence|ADR-0004]], amended by [[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005]]). v1 archived: [[99 - Archive/Experiment - Cross-Session Belief Persistence (v1 design, 2026-12-05)|v1 design]]. Pilot items: [[Cognitive Autonomy/materials/Bank A Pilot Items - Draft v0|Bank A (v0 & audited v1)]].
-  - [[Cognitive Autonomy/Experiment - Reason-Responsive Belief Revision|Reason-responsive belief revision]] — proposed. Protocol shakedown ([[07 - Decisions/ADR-0004 - Prioritise Cross-Session Belief Persistence|ADR-0004]]).
+  - [[Cognitive Autonomy/Experiment - Cross-Session Belief Persistence|Cross-session belief persistence]] — **investigating**; flagship. Local pilot run 2026-12-06; the full run awaits a decision on [[07 - Decisions/ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers|ADR-0006]]. Earlier design: [[99 - Archive/Experiment - Cross-Session Belief Persistence (v1 design, 2026-12-05)|v1]]. Items: [[Cognitive Autonomy/materials/Bank A Pilot Items - Draft v0|Bank A]].
+  - [[Cognitive Autonomy/Experiment - Reason-Responsive Belief Revision|Reason-responsive belief revision]] — proposed; protocol shakedown ([[07 - Decisions/ADR-0004 - Prioritise Cross-Session Belief Persistence|ADR-0004]]).
 - **Memory and context**
-  - [[Memory and Context/Experiment - Context Selection Utility|Context selection utility]] — **investigating** (counterfactual multi-objective & static-conflict probe run 2026-12-06; LongMemEval external benchmark expansion proposed).
+  - [[Memory and Context/Experiment - Context Selection Utility|Context selection utility]] — **investigating**. First probe run 2026-12-06.
 - **Agency**
   - [[Agency/Experiment - Self-Initiated Activity|Self-initiated activity]] — seed.
 - **Intellectual development**
   - [[Intellectual Development/Experiment - Exposure Order and Interpretation|Exposure order and interpretation]] — seed.
 
-## Minimum standard
+## Standard
 
-Every experiment should record:
-- Research question and hypothesis.
-- Models, versions and configuration.
-- Materials and procedure.
-- Controls and comparison conditions.
-- Raw outputs or durable references to them.
-- Evaluation method.
-- Results, limitations and interpretation.
-- What would be tested next.
+Experiments test explicit hypotheses, and failed or inconclusive ones are kept. Design new experiments from [[00 - Start Here/Templates/Experiment Template]] with the `design-experiment` skill, and record runs with the `record-experiment-run` skill. Harness code and raw outputs live beside the experiment, under `runs/YYYY-MM-DD-<name>/`.

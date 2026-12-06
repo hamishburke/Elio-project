@@ -10,7 +10,7 @@ doi: 10.48550/arXiv.2310.11511
 url: https://arxiv.org/abs/2310.11511
 tags: [adaptive-retrieval, self-reflection, retrieval-augmented-generation, relevance-judgement, citation]
 related:
-  - "[[Objective-Sensitive Context Selection]]"
+  - "[[06 - Knowledge & Memory/Context Selection]]"
   - "[[Experiment - Context Selection Utility]]"
 ---
 
@@ -41,7 +41,7 @@ The LM is trained to emit **reflection tokens** (Section 3): `Retrieve` (whether
 
 ## Relevance to Elio
 - [[Experiment - Context Selection Utility]]: add an LLM-judged relevance (rerank/filter) baseline. If the objective-sensitive condition is itself LLM-scored, it must beat a generic LLM relevance judge to show that the *objective* adds something beyond reranking.
-- [[Objective-Sensitive Context Selection]]: supports step 5 ("allow additional retrieval if the context is insufficient") and retrieval-on-demand.
+- [[06 - Knowledge & Memory/Context Selection|Context Selection]]: supports step 5 ("allow additional retrieval if the context is insufficient") and retrieval-on-demand.
 - Separation of selector and evaluator: Self-RAG's critic is used both to select and to score support; Elio's design should avoid this coupling in evaluation.
 
 ## Useful quotations or passages

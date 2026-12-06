@@ -26,6 +26,6 @@ Research notes should distinguish source claims, evidence, interpretation and im
 - [[Learning and Development/Research Index|Learning and development]]
 - [[Language Models/Research Index|Language models]]
 
-## Literature note standard
+## Standard
 
-For each source, capture the bibliographic details, research question, method, findings, limitations and relevance to Elio. Do not infer more than the paper supports.
+This folder holds what external sources say. Elio's own concepts belong in `06 - Knowledge & Memory` and experiment results in `03 - Experiments`. Write literature notes from [[00 - Start Here/Templates/Literature Note Template]] with the `literature-note` skill, and syntheses with the `research-synthesis` skill.

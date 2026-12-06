@@ -19,9 +19,7 @@ Conversations are not the durable record. Anything that matters beyond this sess
    - Project stage or implementation status: only via `update-current-state`.
    - Personal or sensitive context: `private-context`.
 
-3. **Add a log entry.**
-   - `09 - Logs & Development History/Development Log.md` for project and vault work.
-   - `09 - Logs & Development History/Research Log.md` for research sessions without a standalone output.
+3. **Add a log entry** in `09 - Logs & Development History/Development Log.md`, the single log for project, vault and research work.
    - Use a `## YYYY-MM-DD` heading (append under today's heading if it exists). Keep entries to a few bullets that link to the durable outputs. Do not paste conversation content.
    - If the project's understanding materially changed, also add an entry to `00 - Start Here/Project Evolution.md`.
 
