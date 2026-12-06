@@ -21,5 +21,12 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+        env:
+          # This repository uses the SHA-256 object format. actions/checkout
+          # runs `git init`, which defaults to SHA-1, then fetches this remote;
+          # the fetch is refused and every run dies at checkout with
+          # "couldn't find remote ref <sha>". Forcing the object format matches
+          # the remote (actions/checkout#1843 has no upstream fix).
+          GIT_DEFAULT_HASH: sha256
       - name: Privacy, secrets, links and frontmatter
         run: python3 scripts/vault_check.py
