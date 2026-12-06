@@ -3,7 +3,7 @@ title: Calibration of Modern Neural Networks - Guo et al. 2017
 type: literature
 status: investigating
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-06"
 authors: [Chuan Guo, Geoff Pleiss, Yu Sun, Kilian Q. Weinberger]
 year: 2017
 doi:
@@ -17,7 +17,7 @@ related:
 
 ## Citation
 Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q. (2017). On Calibration of Modern Neural Networks. ICML 2017 (PMLR v70). https://proceedings.mlr.press/v70/guo17a/guo17a.pdf. Accessed: 2026-12-05. Version: published (ICML 2017 proceedings).
-Note: Compiled from a delegated literature harvest on 2026-12-05. Key claims and numbers are as recorded by the harvesting agent and have not been independently re-verified against the primary text.
+Note: Compiled from a delegated literature harvest on 2026-12-05. Verified 2026-12-06 against the PMLR v70 PDF: ECE with M = 15 bins (Table 1 caption), "ECE typically between 4 to 10%" (§5 discussion of results), and ResNet-110 on CIFAR-100 ECE 16.53% uncalibrated vs 1.26% with temperature scaling (Table 1) are all confirmed.
 
 ## Research question
 Are modern neural networks well calibrated (does confidence track correctness), and how should calibration be measured and fixed?

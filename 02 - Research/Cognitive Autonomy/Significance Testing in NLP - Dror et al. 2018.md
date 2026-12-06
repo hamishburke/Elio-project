@@ -3,7 +3,7 @@ title: Significance Testing in NLP - Dror et al. 2018
 type: literature
 status: investigating
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-06"
 authors: [Rotem Dror, Gili Baumer, Segev Shlomov, Roi Reichart]
 year: 2018
 doi:
@@ -17,7 +17,7 @@ related:
 
 ## Citation
 Dror, R., Baumer, G., Shlomov, S., & Reichart, R. (2018). The Hitchhiker's Guide to Testing Statistical Significance in Natural Language Processing. ACL 2018 (Vol. 1: Long Papers), pp. 1383-1392. https://aclanthology.org/P18-1128.pdf. Accessed: 2026-12-05. Version: published (ACL 2018 proceedings). Annex: arXiv:1809.01448.
-Note: Compiled from a delegated literature harvest on 2026-12-05. Key claims and numbers are as recorded by the harvesting agent and have not been independently re-verified against the primary text.
+Note: Compiled from a delegated literature harvest on 2026-12-05. Verified 2026-12-06 against the ACL Anthology PDF: Table 1 gives Accuracy in 67 ACL'17 papers (34.18%) and 13 TACL'17 papers (37.14%); F-scores are the most common measure at ACL (78 papers, 39.8%). The other claims were not individually re-checked and remain as harvested.
 
 ## Research question
 Which significance-testing practices are appropriate for NLP metrics, and how is the field currently (mis)using them?
@@ -27,7 +27,7 @@ Survey of ACL and TACL 2017 papers on their significance-testing practice, plus 
 
 ## Main findings
 - Much of the field ignores or misuses significance testing.
-- Accuracy/F-scores dominate reported measures (Accuracy 34% ACL, 37% TACL).
+- Accuracy/F-scores dominate reported measures (Table 1: F-scores 39.8% ACL / 25.71% TACL; Accuracy 34.18% ACL / 37.14% TACL).
 - Recommends paired tests (paired t, Wilcoxon signed-rank, paired bootstrap) for matched systems.
 - Flags dependency among items (same source/document/author) as an unresolved problem for item-level tests.
 
