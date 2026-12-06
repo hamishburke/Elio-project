@@ -3,12 +3,12 @@ title: Current State
 type: status
 status: active
 created: 2026-12-04
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Current State
 
-> Canonical project-status snapshot. Updated 5 December 2026. Update this page when the project's direction or stage materially changes.
+> Canonical project-status snapshot. Updated 6 December 2026. Update this page when the project's direction or stage materially changes.
 
 ## Direction
 
@@ -49,8 +49,11 @@ The GitHub project currently contains the knowledge vault and project documentat
 
 ## Immediate working priorities
 
-1. Ground each research priority in the published literature before designing experiments (done for cognitive autonomy on 2026-12-05).
+1. Ground each research priority in the published literature before designing experiments. Done for cognitive autonomy on 2026-12-05, and for memory and context on 2026-12-06. All existing literature notes were verified against primary texts on 2026-12-06.
 2. Pre-register and run the cross-session belief-persistence experiment, the flagship cognitive-autonomy experiment ([[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence]]; [[07 - Decisions/ADR-0004 - Prioritise Cross-Session Belief Persistence|ADR-0004]]).
+   - Since 2026-12-06 ([[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005]], accepted by the user), it asks whether *what persists is sensitive to reasons* across memory designs.
+   - It is planned across Claude, OpenAI, DeepSeek and a local open-weight model, with in-house and hosted (Mem0, Zep) memory variants.
+   - The v2 design is proposed and awaits design review and cost approval.
 3. Run the four-condition factual experiment as a protocol shakedown of the harness, scoring and analysis.
 4. Investigate memory representations and objective-sensitive context construction.
 5. Let research and experiments identify the smallest useful implementation spike; avoid designing against an assumed existing runtime.

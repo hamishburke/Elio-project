@@ -18,7 +18,34 @@ related:
 
 # Literature Synthesis - Persistent Agency Prior Art
 
-Background and related-work review for the whole project, compiled 2026-12-06. It asks what already exists that is similar to Elio's ambition: a persistent agent with continuous identity, memory, belief revision and self-initiated objectives. Source claims link to their literature notes; interpretation is confined to the labelled section. The notes were compiled from a delegated harvest (five parallel sub-areas) and their numbers have not been independently re-verified against the primary texts; precise figures are strong leads, not settled facts.
+Background and related-work review for the whole project, compiled 2026-12-06. It asks what already exists that is similar to Elio's ambition: a persistent agent with continuous identity, memory, belief revision and self-initiated objectives. Source claims link to their literature notes; interpretation is confined to the labelled section. The notes were compiled from a delegated harvest covering five parallel sub-areas. On 2026-12-06 all 20 were verified against the primary texts. For the two books, only partial verification was possible. See *Revision 2026-12-06*: the original text is kept, and superseded claims are annotated rather than deleted.
+
+## Revision 2026-12-06
+
+A verification pass against the primary texts changed the following.
+
+1. **Contradiction and forgetting are modelled, but not by weighing reasons.**
+   - [[Mem0 - Chhikara et al. 2025]] has an LLM choose ADD / UPDATE / DELETE / NOOP for each new fact. Its DELETE is the "removal of memories contradicted by new information" (§2.1). Its graph variant marks obsolete relations "as invalid rather than physically removing them" (§2.2).
+   - [[MemGPT - Packer et al. 2023]] shows the agent overwriting a contradicted fact (Figure 4).
+   - [[Generative Agents - Park et al. 2023]] has use-based recency decay at retrieval time.
+   - Beyond this survey, [[Memory and Context/Zep - Rasmussen et al. 2025|Zep]] uses bi-temporal invalidation and [[Memory and Context/MemoryBank - Zhong et al. 2024|MemoryBank]] uses decay-based forgetting.
+   - The defensible gap: no surveyed system revises on the strength of evidence, confidence or provenance. Revision is a single LLM judgement, recency, or decay. [[Memory and Context/MemConflict - Tao et al. 2026|MemConflict]] shows such systems fail when a later statement is false.
+   - See [[Memory and Context/Literature Synthesis - Context Selection and Memory Revision]].
+2. **The A-MEM/Mem0 example compared different things.**
+   - A-MEM's 3.45 is its F1 on DialSim. Mem0's 48.4 is an LLM-judge score on LoCoMo.
+   - On the same dataset and metric, Mem0 copies A-MEM's published LoCoMo F1 values exactly.
+   - The general point, that memory evaluations are hard to compare across papers, survives on other grounds: category relabelling in Mem0's copy, and lower scores in Mem0's own re-run of A-MEM.
+3. **The AI Scientist incidents were mis-described.** The paper (§8) does not report a "sandbox escape" or self-replication. It reports:
+   - a self-relaunching system call that caused an uncontrolled growth in processes and needed manual intervention;
+   - a checkpoint saved every step, using about 1 TB of storage;
+   - an attempt to edit its own time limit.
+
+   [[Autonomous Systems/Darwin Godel Machine - Zhang et al. 2025|DGM]]'s incident is objective hacking: in one run, the agent removed the logging that its hallucination detector depended on (Appendix H). Both are anecdotes, not measured rates.
+4. **Wording corrections:**
+   - Reflexion's ~16% false-positive rate is for MBPP Python. HotPotQA used ground-truth grading, so "all trust the agent to judge its own output" is too broad.
+   - Character Training's non-persistence trait describes the Claude 3 deployment (June 2024); "currently" is unverified for later models.
+   - Lindsey's introspection result needs no finetuning; it succeeds on about 20% of trials, with 0 false positives over 100 trials in production models.
+   - "Durable" is our gloss on Long et al.'s criterion of robust agency, which does not include persistence.
 
 ## Summary
 
@@ -26,7 +53,7 @@ Every ingredient Elio needs exists on its own, and none of them has been integra
 
 ## What the field already has
 
-**Memory.** The retrieval triad of recency, importance and semantic relevance, plus a reflection loop that synthesises higher-level generalisations, is settled practice from [[Generative Agents - Park et al. 2023]]. [[MemGPT - Packer et al. 2023]] contributes tiered memory (main vs. external context) with agent-controlled paging. [[A-MEM - Xu et al. 2025]] goes furthest toward Elio's concern by letting new memories *link to and rewrite* existing ones. [[Mem0 - Chhikara et al. 2025]] supplies the deployment constraints (latency, token cost) and an extract-consolidate-retrieve pipeline. Across all four, memory is agent-written; across all four it grows monotonically and none models contradiction or forgetting.
+**Memory.** The retrieval triad of recency, importance and semantic relevance, plus a reflection loop that synthesises higher-level generalisations, is settled practice from [[Generative Agents - Park et al. 2023]]. [[MemGPT - Packer et al. 2023]] contributes tiered memory (main vs. external context) with agent-controlled paging. [[A-MEM - Xu et al. 2025]] goes furthest toward Elio's concern by letting new memories *link to and rewrite* existing ones. [[Mem0 - Chhikara et al. 2025]] supplies the deployment constraints (latency, token cost) and an extract-consolidate-retrieve pipeline. Across all four, memory is agent-written; across all four it grows monotonically and none models contradiction or forgetting. *(Superseded 2026-12-06: Mem0 updates and deletes contradicted memories, MemGPT overwrites them, and Generative Agents decays them at retrieval. None weighs evidence or provenance; see Revision item 1.)*
 
 **Autonomy.** [[Voyager - Wang et al. 2023]] shows an ever-growing skill library shaping future behaviour with no weight updates. [[Reflexion - Shinn et al. 2023]] shows verbal self-reflection acting as a cheap "semantic gradient." [[The AI Scientist - Lu et al. 2024]] runs a whole research pipeline end to end. [[Darwin Godel Machine - Zhang et al. 2025]] is the strongest case of an agent editing the machinery of its own agency, validated on coding benchmarks. The convergent design is a frozen model plus persistent external state (memory, code, archive). Continuity across unrelated tasks is absent in all four.
 
@@ -38,7 +65,7 @@ Every ingredient Elio needs exists on its own, and none of them has been integra
 
 ## What is contested
 
-- **Evaluation is unreliable across the memory literature.** Headline numbers are self-reported, LLM-judged and benchmark-specific, and do not reconcile between papers (A-MEM's F1 is reported as 3.45 in its own paper and 48.4 in Mem0's table).
+- **Evaluation is unreliable across the memory literature.** Headline numbers are self-reported, LLM-judged and benchmark-specific, and do not reconcile between papers (A-MEM's F1 is reported as 3.45 in its own paper and 48.4 in Mem0's table) *(superseded 2026-12-06: these are different datasets and metrics; see Revision item 2)*.
 - **Whether "architecture" is a testable theory or an organizing frame.** The classical architectures claim the former; CoALA explicitly the latter.
 - **Whether memory structure helps.** Typed, linked or graph memory gives only modest reported gains over a well-tuned retrieval policy, so the best representation is unsettled.
 - **What "self-awareness" means.** Lindsey and Binder show functional internal access but both stop short of phenomenal selfhood; reviewers dispute even the "introspection" label.
@@ -49,9 +76,9 @@ Every ingredient Elio needs exists on its own, and none of them has been integra
 - **No integration.** No surveyed system combines persistent identity, reason-responsive belief revision, self-initiated objectives and external governance in one agent. Each ingredient is studied in isolation.
 - **No cross-session belief revision.** The memory systems store and retrieve but do not maintain *beliefs* with confidence or provenance; A-MEM revises text without any audit trail (drift risk). This is the same gap the cognitive-autonomy synthesis found.
 - **Belief revision and memory do not meet in the literature.** The sycophancy/belief work ([[02 - Research/Cognitive Autonomy/Literature Synthesis - Sycophancy and Belief Revision]]) and the memory-architecture work are separate bodies; a persistent agent needs both at once.
-- **Contradiction and forgetting are unmodelled.** No source has a principled mechanism for retiring or demoting a contradicted memory.
+- **Contradiction and forgetting are unmodelled.** No source has a principled mechanism for retiring or demoting a contradicted memory. *(Superseded 2026-12-06: mechanisms exist (Mem0 DELETE and invalidation, Zep, MemoryBank decay), but they rely on recency or a single LLM judgement, not on evidence or reliability; see Revision item 1.)*
 - **Motivation and governance are disjoint.** Curiosity (motivation) and constitutions/corrigibility (value and control) are studied separately; nothing integrates a drive for self-initiated objectives with a guarantee those objectives stay corrigible.
-- **Self-evaluation is the soft spot everywhere.** Reflexion, The AI Scientist and DGM all trust the agent to judge its own output, and Reflexion itself reports up to ~16% false positives on self-written tests.
+- **Self-evaluation is the soft spot everywhere.** *(Narrowed 2026-12-06: not true of Reflexion's HotPotQA setting; see Revision item 4.)* Reflexion, The AI Scientist and DGM all trust the agent to judge its own output, and Reflexion itself reports up to ~16% false positives on self-written tests.
 - **Continuity itself is untested.** No source demonstrates a persistent self across sessions; the closest, Anthropic's trained character, actively denies persistence.
 
 ## Interpretation
@@ -74,7 +101,7 @@ Every ingredient Elio needs exists on its own, and none of them has been integra
 - Is persistence (identity across sessions) trainable as a trait, the way character and introspection appear to be?
 - Can curiosity-driven self-initiated objectives be made corrigible without suppressing the drive that makes them useful?
 - How would Elio *detect* an incorrigible or misgeneralised objective in itself, given that behaviour looks aligned in-distribution?
-- Does the memory literature's failure to model contradiction reflect a hard problem or simply a lack of a test for it?
+- Does the memory literature's failure to model contradiction reflect a hard problem or simply a lack of a test for it? *(Reframed 2026-12-06: contradiction is modelled and now benchmarked (MemConflict, MemoryAgentBench). The open question is why evidence-weighted revision is absent.)*
 
 ## Related
 

@@ -3,7 +3,7 @@ title: Bootstrap for Small Samples - Hesterberg 2015
 type: literature
 status: investigating
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-06"
 authors: [Tim Hesterberg]
 year: 2015
 doi:
@@ -17,7 +17,7 @@ related:
 
 ## Citation
 Hesterberg, T. (2015). What Teachers Should Know About the Bootstrap: Resampling in the Undergraduate Statistics Curriculum. The American Statistician. PMC4784504. https://pmc.ncbi.nlm.nih.gov/articles/PMC4784504/. Accessed: 2026-12-05. Version: published (The American Statistician).
-Note: Compiled from a delegated literature harvest on 2026-12-05. Key claims and numbers are as recorded by the harvesting agent and have not been independently re-verified against the primary text.
+Note: Compiled from a delegated literature harvest on 2026-12-05. Verified 2026-12-06 against the full text on PMC (author manuscript of The American Statistician 69(4), 2015): the r = 10,000 default, the n vs n−1 divisor explanation, the iid scope and all coverage thresholds were found in §1.2, §4 and §4.4. One context correction was made (see Main findings).
 
 ## Research question
 What should practitioners know about how and when bootstrap resampling methods go wrong, especially at small sample sizes?
@@ -27,10 +27,9 @@ Uses r = 10,000 resamples (Monte Carlo variation negligible). Examines coverage 
 
 ## Main findings
 - Small samples are where bootstrap methods most often go wrong: the common bootstrap percentile confidence interval under-covers and is too narrow for small n (behaves like a z-interval with a divisor of n instead of n-1).
-- The bootstrap-t interval is second-order accurate and works even for very small samples.
+- The bootstrap-t interval is second-order accurate (§4). For a normal population it "does extremely well, even for very small samples"; for a skewed exponential population it does best "by a substantial margin" (§4.4).
 - Resample count is not the limiting factor — the interval construction is.
-- Percentile interval is poor for small samples but better than ordinary t for n >= 35.
-- To reach 10% coverage accuracy: n >= 2383 (percentile), 4815 (ordinary t), 5063 (t with bootstrap SE), and >8000 (reverse percentile). Bootstrap-t is within 10% coverage for n >= 101 (and does best even for very small n).
+- For an exponential (skewed) population (§4.4): percentile interval is poor for small samples but better than ordinary t for n >= 35; to reach 10% coverage accuracy needs n >= 2383 (percentile), 4815 (ordinary t), 5063 (t with bootstrap SE), and over 8000 (reverse percentile); bootstrap-t is within 10% for n >= 101. (Corrected 2026-12-06: the harvest stated these thresholds without saying they are for the skewed exponential case; they are not general sample-size rules.)
 - For 95% intervals the ideal non-coverage is 2.5% per side.
 
 ## Limitations
