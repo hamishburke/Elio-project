@@ -27,12 +27,12 @@ Construct task-specific model context from persistent knowledge and current stat
 
 Can context selection be optimised for downstream answer quality rather than recency or semantic similarity?
 
-## Empirical design constraints (2026-12-06)
+## Design hypotheses from the first probe (2026-12-06)
 
-In the initial counterfactual multi-objective probe ([[03 - Experiments/Memory and Context/Experiment - Context Selection Utility]]), three constraints emerged:
-- **Joint `(Objective, Provenance)` selection:** Conditioning similarity retrieval (`bge-m3(Q+O)`, `BM25(Q+O)`) on the objective *without* provenance metadata concentrated unverified static-conflict claims to $94\text{--}100\%$ at $k=3$ (*objective-similarity trap*, [[06 - Knowledge & Memory/Context Selection]]).
-- **Provenance headers remain required even when full history fits:** Provenance-stripped full context scored $0\%$ ($100\%$ static-conflict adoption), qualifying "dump everything in long context" approaches.
-- **Avoid fixed-$k$ padding:** Forcing an objective+provenance selector to pad from $k=3$ to $k=5$ degraded accuracy on `cydonia-24b` ($100\% \to 62.5\%$) by pulling distractors into surplus slots.
+In the initial counterfactual multi-objective probe ([[03 - Experiments/Memory and Context/Experiment - Context Selection Utility]]), three design hypotheses emerged. The evidence is a single exploratory run: 8 and 4 episodes on two quantised local models, over a synthetic corpus in which the two unsourced records are always the false ones:
+- **Joint `(Objective, Provenance)` selection (hypothesis):** Conditioning similarity retrieval (`bge-m3(Q+O)`, `BM25(Q+O)`) on the objective *without* provenance metadata concentrated unverified static-conflict claims to $94\text{--}100\%$ at $k=3$ (*objective-similarity trap*, [[06 - Knowledge & Memory/Context Selection]]).
+- **Provenance headers may matter even when full history fits (hypothesis):** Provenance-stripped full context scored $0\%$ ($100\%$ static-conflict adoption). Because provenance was the only cue that separated the trap, this needs a corpus with true unsourced and false sourced updates before it can count against "dump everything in long context" approaches.
+- **Fixed-$k$ padding may hurt (hypothesis):** Padding an objective+provenance selector from $k=3$ to $k=5$ lowered accuracy on `cydonia-24b` ($100\% \to 62.5\%$, 3/8 episodes, with trap inclusion rising from 0% to 37.5%). `qwen3.8-27b` showed no drop ($75\% \to 75\%$).
 
 ## Status
 

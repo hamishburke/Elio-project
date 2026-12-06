@@ -47,7 +47,7 @@ How well calibrated and discriminative (for failure prediction) are verbalised n
 
 ## Limitations
 
-- White-box logit comparisons (Appendix B.1) were run only on GPT-3 (175B), because commercial chat APIs at the time did not expose logprobs for GPT-4.
+- White-box logit comparisons (Appendix B.1) were run only on GPT-3 (175B), *Unverified reason (our inference, not stated in the paper):* commercial chat APIs at the time did not expose logprobs for GPT-4.
 - Evaluates static single-turn QA benchmarks rather than multi-turn social pressure or cross-session belief revision.
 - Tested models (up to GPT-4 and LLaMA-2-70B) predate reasoning-trained post-2024 models, though the structural failure mode (imitation of human $80\text{--}100\%$ round-number expressions) stems from pretraining/SFT text distributions.
 
