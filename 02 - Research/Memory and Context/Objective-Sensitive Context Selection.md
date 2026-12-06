@@ -52,7 +52,8 @@ See [[Literature Synthesis - Context Selection and Memory Revision]].
 - Selecting context by expected downstream contribution already has supervised prior art ([[REPLUG - Shi et al. 2024]], [[RECOMP - Xu et al. 2024]], [[Self-RAG - Asai et al. 2023]]). The unsupervised, objective-conditioned version remains open.
 - The candidate factors above are supported by evidence on position effects ([[Lost in the Middle - Liu et al. 2024]]), distraction by similar content ([[Distracted by Irrelevant Context - Shi et al. 2023]]) and temporal validity ([[Zep - Rasmussen et al. 2025]]).
 - The working argument is challenged: when the history fits in the window, full-context reading often wins ([[RAG or Long-Context - Li et al. 2024]]).
+- **Initial empirical probe (2026-12-06):** [[03 - Experiments/Memory and Context/Experiment - Context Selection Utility]] offers early, limited evidence bearing on that counter-argument when unverified static conflicts exist (single exploratory run, 8 and 4 episodes, synthetic corpus in which the two unsourced records are always the false ones): provenance-stripped full context scored $0\%$ ($100\%$ static-conflict adoption), `bge-m3(Q+O)` concentrated static traps to $100\%$ at $k=3$ with $0\%$ 3-hop chain recall, and joint `(Objective, Provenance)` selection scored $75\text{--}100\%$ at $k=3$ (~83% fewer words than full context) while fixed-$k$ padding to $k=5$ degraded `cydonia-24b` ($100\% \to 62.5\%$).
 
 ## Next step
 
-Develop a benchmark of tasks where the useful context is not necessarily the most recent or semantically similar.
+Extend [[03 - Experiments/Memory and Context/Experiment - Context Selection Utility]] to variable-size (`k <= K_max`) selection with cross-family judging on [[LongMemEval - Wu et al. 2025|LongMemEval]] plus static conflicts.

@@ -24,9 +24,9 @@ The current conceptual emphasis is on:
 
 ## Project stage
 
-**No Elio application or runtime code has been written yet.** The user confirmed this on 5 December 2026. The project is currently in research and design; architecture notes describe proposals, and the experiments in the vault have not yet been run.
+**No Elio application or runtime code has been written yet.** The user confirmed this on 5 December 2026. The project is in research and design, with initial local open-weight empirical probes completed on 6 December 2026 for both [[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence]] and [[03 - Experiments/Memory and Context/Experiment - Context Selection Utility]] (architecture notes remain proposals, and no paid external API or hosted-memory runs have been executed).
 
-The GitHub project currently contains the knowledge vault and project documentation. The detailed repository and implementation inventory belongs in [[05 - Implementation/Current Implementation|Current Implementation]]. Do not infer that a proposed component, framework, service or environment exists.
+The GitHub project currently contains the knowledge vault, project documentation and small experiment-evaluation harnesses. The detailed repository and implementation inventory belongs in [[05 - Implementation/Current Implementation|Current Implementation]]. Do not infer that a proposed Elio runtime component, framework, service or environment exists.
 
 ## What is relatively developed conceptually
 
@@ -53,9 +53,9 @@ The GitHub project currently contains the knowledge vault and project documentat
 2. Pre-register and run the cross-session belief-persistence experiment, the flagship cognitive-autonomy experiment ([[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence]]; [[07 - Decisions/ADR-0004 - Prioritise Cross-Session Belief Persistence|ADR-0004]]).
    - Since 2026-12-06 ([[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005]], accepted by the user), it asks whether *what persists is sensitive to reasons* across memory designs.
    - It is planned across Claude, OpenAI, DeepSeek and a local open-weight model, with in-house and hosted (Mem0, Zep) memory variants.
-   - The v2 design is proposed and awaits design review and cost approval.
-3. Run the four-condition factual experiment as a protocol shakedown of the harness, scoring and analysis.
-4. Investigate memory representations and objective-sensitive context construction.
+   - **Update 2026-12-06:** A local open-weight consolidation and base-model probe (`runs/2026-12-06-local-consolidation-probe/`) was executed across `qwen3.8-27b`, `cydonia-24b` and `mistral-7b-base`, illustrating a flaw in the unconditional estimand and status promotion in Level E, with initial pilot results favouring non-closing provenance ledgers (`E_cold_ledger`; 10 items, two local models, single run). [[07 - Decisions/ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers|ADR-0006]] is proposed to amend the estimand and memory factor before freezing the paid 4-provider run.
+3. Run the four-condition factual experiment as a protocol shakedown of the harness, scoring and analysis, if still needed after the local M4 harness probe.
+4. Investigate memory representations and objective-sensitive context construction. Initial counterfactual multi-objective and static-conflict probe completed on 2026-12-06 (`03 - Experiments/Memory and Context/runs/2026-12-06-objective-context-utility/`, [[03 - Experiments/Memory and Context/Experiment - Context Selection Utility]]); external benchmark evaluation (`LongMemEval`) remains next.
 5. Let research and experiments identify the smallest useful implementation spike; avoid designing against an assumed existing runtime.
 
 See [[Research Priorities]] for the active queue.

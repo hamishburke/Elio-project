@@ -3,7 +3,7 @@ title: Current Implementation
 type: implementation
 status: active
 created: 2026-12-04
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Current Implementation
@@ -31,6 +31,9 @@ The knowledge-base repository contains maintenance tooling for the vault itself.
 | `.githooks/pre-commit` | Runs the check on staged content; enabled per clone | Added 2026-12-05 |
 | `.github/workflows/vault-checks.yml` | Runs the check in CI on pull requests and pushes to `main` | Added 2026-12-05 |
 | `.agents/skills/` | Shared agent procedures (Agent Skills format) | Added 2026-12-05 |
+| `03 - Experiments/Cognitive Autonomy/materials/build_bank_a.py` and `build_bank_a_v1.py` | Stimulus generators for Bank A Draft v0 and BPE-matched/de-collided v1 | Verified 2026-12-06; outputs `bank-a-pilot-v0.jsonl` and `bank-a-pilot-v1.jsonl` |
+| `03 - Experiments/Cognitive Autonomy/runs/2026-12-06-local-consolidation-probe/` | Standalone Python stdlib experiment harness, deterministic scorer, base-model probe and BCa bootstrap analyser for the cross-session persistence M4 pilot | Verified end-to-end 2026-12-06 against `qwen3.8-27b`, `cydonia-24b` and `mistral-7b-base`; raw JSON outputs and SHA-256 manifest committed. Not an Elio runtime component. |
+| `03 - Experiments/Memory and Context/runs/2026-12-06-objective-context-utility/` | Counterfactual multi-objective benchmark generator, BM25/`bge-m3` retriever evaluator, LLM context-selector harness and bootstrap analyser | Verified end-to-end 2026-12-06 against `BAAI/bge-m3`, `qwen3.8-27b` and `cydonia-24b`; raw JSON outputs and SHA-256 manifest committed. Not an Elio runtime component. |
 
 ## Existing implementation
 

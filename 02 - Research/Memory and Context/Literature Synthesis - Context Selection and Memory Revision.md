@@ -106,6 +106,7 @@ The stronger and more distinctive Elio question sits where memory meets belief r
 - **Memory representation (Priority 2) should carry provenance and validity intervals,** following Zep's bi-temporal model. It should keep superseded beliefs rather than delete them, and it should decide supersession on evidence and source reliability, not recency alone. This is a proposal, not a decision.
 - **The cross-session persistence experiment and this experiment converge.** See [[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005]], which proposes making the memory channel a manipulated factor.
 - **Correction to the prior-art synthesis.** Its claim that "no source has a principled mechanism for retiring or demoting a contradicted memory" is superseded by the evidence above. See the annotation in [[02 - Research/Literature Synthesis - Persistent Agency Prior Art]].
+- **Update (later on 2026-12-06):** Added [[Sleep-time Compute - Lin et al. 2025]] (showing offline background rewriting reduces low-budget latency only for predictable queries and hardcodes destructive "prioritize new information" block replacement) and executed the initial counterfactual multi-objective & static-conflict probe in [[03 - Experiments/Memory and Context/Experiment - Context Selection Utility]] (demonstrating the *objective-similarity trap*, $0\%$ accuracy on provenance-stripped full context, and an inverted-U fixed-$k$ padding penalty).
 
 ## Open questions
 

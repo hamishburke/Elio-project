@@ -37,6 +37,10 @@ A verification and counter-evidence run changed three things in this synthesis.
    - The S(op)/delta figures attributed to Yao et al. do not appear in that paper.
    - The SPINE "correct fact still present" figure rests on an LLM judge, over four models.
    - The Silent Dissent retention result holds in three of four models.
+4. **Formal belief-revision grounding, LLM confidence calibration and local M4 empirical probe (added later on 2026-12-06):**
+   - [[Logic of Belief Revision - Hansson 2026]] describes the AGM *Success* postulate and notes that non-prioritised semi-revision $A ? p = (A +' p)!$ is defined on belief bases, not on closed belief sets. Its bearing on LLM memory overwrites is our interpretation.
+   - [[Confidence Elicitation in LLMs - Xiong et al. 2024]] shows single-shot verbalised confidence clusters in $[80\%, 100\%]$ with near-chance failure-prediction AUROC ($51\text{--}63\%$).
+   - Local M4 probe results are recorded in [[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence]] and [[02 - Research/Language Models/Base and Instruction-Tuned Models]], with design amendments proposed in [[07 - Decisions/ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers|ADR-0006]].
 
 ## Summary
 

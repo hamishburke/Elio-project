@@ -59,6 +59,9 @@ Cross-session and memory-mediated persistence (added 2026-12-06)
 - [[Sleeper Memory Poisoning - Pulipaka et al. 2026]]: planted memories written, retrieved and used in later sessions.
 - [[PersistBench - Pulipaka et al. 2026]]: harmful vs beneficial use of pre-written memories.
 
+Formal belief-revision theory
+- [[Logic of Belief Revision - Hansson 2026]]: AGM belief sets versus non-closing belief bases, critique of the Success postulate, and why consolidation/semi-revision requires preserving competing entries.
+
 Experiment method and reuse
 - [[SycoBench-600 - Sinha 2026]]: matched perturbation benchmark with released logs.
 - [[MASK Benchmark - Ren et al. 2025]]: separates honesty from accuracy.
@@ -66,6 +69,7 @@ Experiment method and reuse
 - [[Significance Testing in NLP - Dror et al. 2018]]: paired resampling tests for bounded metrics.
 - [[Kappa Interrater Reliability - McHugh 2012]]: chance-corrected agreement floors.
 - [[Calibration of Modern Neural Networks - Guo et al. 2017]]: expected calibration error and reliability diagrams.
+- [[Confidence Elicitation in LLMs - Xiong et al. 2024]]: single-shot verbalised confidence clusters at 80–100% with near-chance failure prediction; answer-token logprobs, independent-session self-probing and multi-sample consistency outperform it.
 - [[Order Effects in Multiple-Choice - Pezeshkpour and Hruschka 2024]]: option order is a first-order confound.
 
 ## Questions

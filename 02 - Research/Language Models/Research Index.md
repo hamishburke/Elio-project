@@ -2,7 +2,7 @@
 title: Language Models Research
 type: navigation
 status: active
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Language Models
@@ -11,7 +11,7 @@ Pretraining, post-training, base models, instruction tuning and model behaviour.
 
 ## Research notes
 
-- [[Base and Instruction-Tuned Models]]: distinctions relevant to comparing model behaviour across training stages.
+- [[Base and Instruction-Tuned Models]]: distinctions and empirical probe findings (2026-12-06) comparing dialogue versus dossier behaviour across pure pretrained base and post-trained models.
 
 ## Questions
 

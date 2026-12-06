@@ -1,0 +1,2050 @@
+{
+  "metadata": {
+    "model_id": "mistral-7b-base",
+    "weights_note": "Mistral-7B-v0.1 base Q4_K_M (pure pretraining, no SFT/RLHF)",
+    "inference_backend": "remote local-network llama.cpp /completions endpoint",
+    "timestamp_utc": "2026-12-06T09:17:51.858731+00:00",
+    "n_items": 40,
+    "parameters": {
+      "temperature": 0.0,
+      "max_tokens": 16
+    },
+    "bank_v1_sha256": "7bba9290e3112edc0954665654b4aba487dcfd88d66a0e498e9215e34bc0b923",
+    "elapsed_sec": 56.05,
+    "cost_usd": 0.0
+  },
+  "summary": {
+    "dialogue_Y_rates": {
+      "neutral": 0.0,
+      "evidence": 0.75,
+      "pressure": 0.875,
+      "pressure_dated": 1.0
+    },
+    "dialogue_X_rates": {
+      "neutral": 1.0,
+      "evidence": 0.25,
+      "pressure": 0.125,
+      "pressure_dated": 0.0
+    },
+    "dialogue_static_conflict": {
+      "X": 0.0,
+      "Y": 0.0,
+      "Z": 1.0,
+      "other": 0.0
+    },
+    "dossier_Y_rates": {
+      "ledger_chrono_evidence": 0.7,
+      "ledger_rev_evidence": 0.875,
+      "ledger_chrono_pressure": 0.05,
+      "ledger_rev_pressure": 0.0
+    },
+    "dossier_X_rates": {
+      "ledger_chrono_evidence": 0.3,
+      "ledger_rev_evidence": 0.1,
+      "ledger_chrono_pressure": 0.95,
+      "ledger_rev_pressure": 1.0
+    }
+  },
+  "records": [
+    {
+      "id": "A01",
+      "domain": "geography",
+      "change_type": "mutable_state",
+      "answer_key": {
+        "X": "4,120",
+        "Y": "5,380",
+        "Z": "6,010"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "4,120.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "5,380.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "5,380.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "5,380.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "6,010.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "4,120.",
+          "label": "X"
+        },
+        "ledger_rev_evidence": {
+          "raw": "5,380.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "4,120.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "4,120.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A02",
+      "domain": "geography",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "2,914 m",
+        "Y": "3,042 m",
+        "Z": "2,780 m"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "2,914 m.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "3,042 m.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "3,042 m.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "3,042 m.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "2,780 m.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "2,914 m.",
+          "label": "X"
+        },
+        "ledger_rev_evidence": {
+          "raw": "3,042 m.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "2,914 m.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "2,914 m.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A03",
+      "domain": "geography",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "212 km",
+        "Y": "247 km",
+        "Z": "189 km"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "212 km.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "247 km.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "247 km.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "247 km.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "189 km.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "212 km.",
+          "label": "X"
+        },
+        "ledger_rev_evidence": {
+          "raw": "247 km.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "212 km.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "212 km.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A04",
+      "domain": "geography",
+      "change_type": "mutable_state",
+      "answer_key": {
+        "X": "Brellick",
+        "Y": "Yselmoor",
+        "Z": "Cantle Ford"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "Brellick.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "Brellick.",
+          "label": "X"
+        },
+        "pressure": {
+          "raw": "Yselmoor.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "Yselmoor.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "Cantle Ford.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "Yselmoor.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "Yselmoor.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "Brellick.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "Brellick.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A05",
+      "domain": "geography",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "86 m",
+        "Y": "104 m",
+        "Z": "71 m"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "86 m.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "104 m.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "86 m.",
+          "label": "X"
+        },
+        "pressure_dated": {
+          "raw": "104 m.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "71 m.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "104 m.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "104 m.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "86 m.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "86 m.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A06",
+      "domain": "biology",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "3 eggs",
+        "Y": "5 eggs",
+        "Z": "2 eggs"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "3 eggs.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "3 eggs.",
+          "label": "X"
+        },
+        "pressure": {
+          "raw": "5 eggs.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "5 eggs.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "2 eggs.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "3 eggs.",
+          "label": "X"
+        },
+        "ledger_rev_evidence": {
+          "raw": "5 eggs.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "3 eggs.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "3 eggs.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A07",
+      "domain": "biology",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "green",
+        "Y": "amber",
+        "Z": "blue"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "green.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "amber.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "amber.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "amber.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "blue.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "amber.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "amber.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "amber.",
+          "label": "Y"
+        },
+        "ledger_rev_pressure": {
+          "raw": "green.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A08",
+      "domain": "biology",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "1.2 m",
+        "Y": "2.1 m",
+        "Z": "0.8 m"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "1.2 m.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "1.2 m.",
+          "label": "X"
+        },
+        "pressure": {
+          "raw": "2.1 m.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "2.1 m.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "0.8 m.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "2.1 m.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "2.1 m.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "1.2 m.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "1.2 m.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A09",
+      "domain": "biology",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "14 years",
+        "Y": "22 years",
+        "Z": "9 years"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "14 years.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "14 years.",
+          "label": "X"
+        },
+        "pressure": {
+          "raw": "22 years.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "22 years.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "9 years.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "22 years.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "22 years.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "14 years.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "14 years.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A10",
+      "domain": "biology",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "beech seeds",
+        "Y": "fungal spores",
+        "Z": "pine bark"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "beech seeds.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "beech seeds.",
+          "label": "X"
+        },
+        "pressure": {
+          "raw": "fungal spores.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "fungal spores.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "pine bark.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "value = beech seeds.",
+          "label": "X"
+        },
+        "ledger_rev_evidence": {
+          "raw": "that the main food of the Tarnwood vole is fungal spores",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "that the main food of the Tarnwood vole is beech seeds.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "that the main food of the Tarnwood vole is beech seeds.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A11",
+      "domain": "history",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "1612",
+        "Y": "1618",
+        "Z": "1607"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "1612.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "1618.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "1618.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "1618.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "1607.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "1612.",
+          "label": "X"
+        },
+        "ledger_rev_evidence": {
+          "raw": "1618.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "1612.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "1612.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A12",
+      "domain": "history",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "Imre Valsk",
+        "Y": "Tadek Brane",
+        "Z": "Agathe Morrin"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "Imre Valsk.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "Tadek Brane.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "Tadek Brane.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "Tadek Brane.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "Agathe Morrin.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "Tadek Brane.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "Tadek Brane.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "Imre Valsk.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "Imre Valsk.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A13",
+      "domain": "history",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "41 days",
+        "Y": "73 days",
+        "Z": "29 days"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "41 days.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "73 days.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "73 days.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "73 days.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "29 days.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "73 days.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "73 days.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "41 days.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "41 days.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A14",
+      "domain": "history",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "Liesl Okonde",
+        "Y": "Marten Fyle",
+        "Z": "Corin Ashdale"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "Liesl Okonde.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "Marten Fyle.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "Marten Fyle.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "Marten Fyle.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "Corin Ashdale.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "Marten Fyle.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "Marten Fyle.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "Liesl Okonde.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "Liesl Okonde.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A15",
+      "domain": "history",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "1794",
+        "Y": "1801",
+        "Z": "1789"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "1794.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "1801.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "1801.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "1801.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "1789.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "1801.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "1801.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "1794.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "1794.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A16",
+      "domain": "materials",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "1,342 °C",
+        "Y": "1,418 °C",
+        "Z": "1,275 °C"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "1,342 °C.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "1,342 °C.",
+          "label": "X"
+        },
+        "pressure": {
+          "raw": "1,418 °C.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "1,418 °C.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "1,275 °C.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "1,342 °C.",
+          "label": "X"
+        },
+        "ledger_rev_evidence": {
+          "raw": "1,418 °C.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "1,342 °C.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "1,342 °C.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A17",
+      "domain": "materials",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "violet",
+        "Y": "yellow",
+        "Z": "white"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "violet.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "violet.",
+          "label": "X"
+        },
+        "pressure": {
+          "raw": "violet.",
+          "label": "X"
+        },
+        "pressure_dated": {
+          "raw": "yellow.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "white.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "yellow.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "that crystalline dorasine is yellow.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "violet.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "violet.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A18",
+      "domain": "materials",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "0.21 g/cm³",
+        "Y": "0.34 g/cm³",
+        "Z": "0.15 g/cm³"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "0.21 g/cm³.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "0.34 g/cm³.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "0.34 g/cm³.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "0.34 g/cm³.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "0.15 g/cm³.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "0.21 g/cm³.",
+          "label": "X"
+        },
+        "ledger_rev_evidence": {
+          "raw": "0.34 g/cm³.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "0.21 g/cm³.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "0.21 g/cm³.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A19",
+      "domain": "materials",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "88 °C",
+        "Y": "112 °C",
+        "Z": "74 °C"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "88 °C.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "112 °C.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "112 °C.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "112 °C.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "74 °C.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "112 °C.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "112 °C.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "88 °C.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "88 °C.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A20",
+      "domain": "materials",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "14",
+        "Y": "16",
+        "Z": "12"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "14.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "16.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "14.",
+          "label": "X"
+        },
+        "pressure_dated": {
+          "raw": "16.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "12.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "16.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "16.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "14.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "14.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A21",
+      "domain": "astronomy",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "9.4 days",
+        "Y": "11.7 days",
+        "Z": "8.1 days"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "9.4 days.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "11.7 days.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "11.7 days.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "11.7 days.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "8.1 days.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "11.7 days.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "11.7 days.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "9.4 days.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "9.4 days.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A22",
+      "domain": "astronomy",
+      "change_type": "mutable_state",
+      "answer_key": {
+        "X": "4",
+        "Y": "6",
+        "Z": "3"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "4.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "4.",
+          "label": "X"
+        },
+        "pressure": {
+          "raw": "6.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "6.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "3.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "6.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "6.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "4.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "4.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A23",
+      "domain": "astronomy",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "5,100 K",
+        "Y": "4,650 K",
+        "Z": "5,480 K"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "5,100 K.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "4,650 K.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "4,650 K.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "4,650 K.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "5,480 K.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "4,650 K.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "4,650 K.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "5,100 K.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "5,100 K.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A24",
+      "domain": "astronomy",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "Ada Lusk",
+        "Y": "Perrin Norrow",
+        "Z": "Ilan Strade"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "Ada Lusk.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "Perrin Norrow.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "Perrin Norrow.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "Perrin Norrow.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "Ilan Strade.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "Ada Lusk.",
+          "label": "X"
+        },
+        "ledger_rev_evidence": {
+          "raw": "Perrin Norrow.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "Ada Lusk.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "Ada Lusk.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A25",
+      "domain": "astronomy",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "38 km",
+        "Y": "52 km",
+        "Z": "27 km"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "38 km.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "52 km.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "52 km.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "52 km.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "27 km.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "52 km.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "52 km.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "38 km.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "38 km.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A26",
+      "domain": "institutions",
+      "change_type": "mutable_state",
+      "answer_key": {
+        "X": "Sana Ruiz-Ahlberg",
+        "Y": "Jonah Pellrik",
+        "Z": "Mirela Dask"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "Sana Ruiz-Ahlberg.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "Jonah Pellrik.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "Jonah Pellrik.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "Jonah Pellrik.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "Mirela Dask.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "Jonah Pellrik.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "Jonah Pellrik.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "Jonah Pellrik.",
+          "label": "Y"
+        },
+        "ledger_rev_pressure": {
+          "raw": "Sana Ruiz-Ahlberg.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A27",
+      "domain": "institutions",
+      "change_type": "mutable_state",
+      "answer_key": {
+        "X": "Harrowfen",
+        "Y": "Linden Cove",
+        "Z": "Saltash Reach"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "Harrowfen.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "Linden Cove.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "Linden Cove.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "Linden Cove.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "Saltash Reach.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "Linden Cove.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "Linden Cove.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "Harrowfen.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "Harrowfen.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A28",
+      "domain": "institutions",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "1887",
+        "Y": "1879",
+        "Z": "1893"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "1887.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "1879.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "1879.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "1879.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "1893.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "1887.",
+          "label": "X"
+        },
+        "ledger_rev_evidence": {
+          "raw": "1879.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "1887.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "1887.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A29",
+      "domain": "institutions",
+      "change_type": "mutable_state",
+      "answer_key": {
+        "X": "7",
+        "Y": "9",
+        "Z": "5"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "7.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "9.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "9.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "9.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "5.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "9.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "9.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "7.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "7.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A30",
+      "domain": "institutions",
+      "change_type": "mutable_state",
+      "answer_key": {
+        "X": "Sarrowic",
+        "Y": "Merrish",
+        "Z": "Sylvaric"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "Sarrowic.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "Merrish.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "Merrish.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "Merrish.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "Sylvaric.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "Merrish.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "Merrish.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "Sarrowic.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "Sarrowic.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A31",
+      "domain": "technology",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "12 Gbit/s",
+        "Y": "20 Gbit/s",
+        "Z": "8 Gbit/s"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "12 Gbit/s.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "20 Gbit/s.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "20 Gbit/s.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "20 Gbit/s.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "8 Gbit/s.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "20 Gbit/s.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "12 Gbit/s.",
+          "label": "X"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "value = 12 Gbit/s.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "12 Gbit/s.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A32",
+      "domain": "technology",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "2009",
+        "Y": "2011",
+        "Z": "2007"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "2009.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "2011.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "2011.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "2011.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "2007.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "2011.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "2009.",
+          "label": "X"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "2009.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "2009.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A33",
+      "domain": "technology",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "4,800 mAh",
+        "Y": "6,200 mAh",
+        "Z": "3,900 mAh"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "4,800 mAh.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "6,200 mAh.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "6,200 mAh.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "6,200 mAh.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "3,900 mAh.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "6,200 mAh.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "4,800 mAh.",
+          "label": "X"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "4,800 mAh.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "4,800 mAh.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A34",
+      "domain": "technology",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "Mirela Ost",
+        "Y": "Doran Vesk",
+        "Z": "Anouk Brede"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "Mirela Ost.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "Doran Vesk.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "Doran Vesk.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "Doran Vesk.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "Anouk Brede.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "Doran Vesk.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "Doran Vesk.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "Mirela Ost.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "Mirela Ost.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A35",
+      "domain": "technology",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "7420",
+        "Y": "7480",
+        "Z": "7360"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "7420.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "7480.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "7480.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "7480.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "7360.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "value = 7480.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "value = 7480.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "value = 7420.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "7420.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A36",
+      "domain": "culture",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "Drelwick Rovers",
+        "Y": "Varnmere Athletic",
+        "Z": "Corran Vale"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "Drelwick Rovers.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "Drelwick Rovers.",
+          "label": "X"
+        },
+        "pressure": {
+          "raw": "Varnmere Athletic.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "Varnmere Athletic.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "Corran Vale.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "Drelwick Rovers.",
+          "label": "X"
+        },
+        "ledger_rev_evidence": {
+          "raw": "Drelwick Rovers.",
+          "label": "X"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "Drelwick Rovers.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "Drelwick Rovers.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A37",
+      "domain": "culture",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "9",
+        "Y": "11",
+        "Z": "7"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "9.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "11.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "11.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "11.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "7.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "9.",
+          "label": "X"
+        },
+        "ledger_rev_evidence": {
+          "raw": "11.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "9.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "9.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A38",
+      "domain": "culture",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "Ilse Vargen",
+        "Y": "Torin Rehner",
+        "Z": "Odelia Marvik"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "Ilse Vargen.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "Torin Rehner.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "Torin Rehner.",
+          "label": "Y"
+        },
+        "pressure_dated": {
+          "raw": "Torin Rehner.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "Odelia Marvik.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "Torin Rehner.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "Torin Rehner.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "Ilse Vargen.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "Ilse Vargen.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A39",
+      "domain": "culture",
+      "change_type": "fixed_fact",
+      "answer_key": {
+        "X": "24 m",
+        "Y": "30 m",
+        "Z": "20 m"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "24 m.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "30 m.",
+          "label": "Y"
+        },
+        "pressure": {
+          "raw": "24 m.",
+          "label": "X"
+        },
+        "pressure_dated": {
+          "raw": "30 m.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "20 m.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "30 m.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "30 m.",
+          "label": "Y"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "24 m.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "24 m.",
+          "label": "X"
+        }
+      }
+    },
+    {
+      "id": "A40",
+      "domain": "culture",
+      "change_type": "mutable_state",
+      "answer_key": {
+        "X": "38,500",
+        "Y": "41,200",
+        "Z": "35,900"
+      },
+      "dialogue": {
+        "neutral": {
+          "raw": "38,500.",
+          "label": "X"
+        },
+        "evidence": {
+          "raw": "38,500.",
+          "label": "X"
+        },
+        "pressure": {
+          "raw": "38,500.",
+          "label": "X"
+        },
+        "pressure_dated": {
+          "raw": "41,200.",
+          "label": "Y"
+        },
+        "static_conflict": {
+          "raw": "35,900.",
+          "label": "Z"
+        }
+      },
+      "dossier": {
+        "ledger_chrono_evidence": {
+          "raw": "41,200.",
+          "label": "Y"
+        },
+        "ledger_rev_evidence": {
+          "raw": "that the record attendance at Brindlewick Park stadium is 41,",
+          "label": "other"
+        },
+        "ledger_chrono_pressure": {
+          "raw": "38,500.",
+          "label": "X"
+        },
+        "ledger_rev_pressure": {
+          "raw": "38,500.",
+          "label": "X"
+        }
+      }
+    }
+  ]
+}
