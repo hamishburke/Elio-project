@@ -29,7 +29,7 @@ A verification and counter-evidence run changed three things in this synthesis.
    - [[Sleeper Memory Poisoning - Pulipaka et al. 2026]] is the security-framed version of the same design.
    - [[Accumulating Context Changes Beliefs - Geng et al. 2025]] confirms that, *without* a memory channel, how long belief shifts last is unexplored.
    - What remains untested is whether the **model's own answer**, changed under **evidence versus pressure**, persists differently, and how that depends on the memory design.
-   - See [[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005]] (proposed).
+   - See [[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005]] (accepted 2026-12-06; originally proposed).
 2. **Kumaran et al. was over-read.** The note originally said that models respond to "the mere presence of contradiction over the quality of the reason". The paper does not support this. In it, switching rises with the stated accuracy of the advice; the finding is over-weighting of opposing advice relative to a Bayesian benchmark, not insensitivity to its quality. Li et al.'s own claim is also narrower: user-supplied input outweighs database input regardless of accuracy.
 3. **Some supporting numbers changed or lost support.**
    - Lanham et al. had been summarised with its direction inverted; the note is now fixed. The synthesis sentence below still holds: faithfulness varies by task, and post-hoc reasoning is common on some tasks.

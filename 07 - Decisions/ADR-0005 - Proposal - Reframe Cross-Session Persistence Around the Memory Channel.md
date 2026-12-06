@@ -1,7 +1,7 @@
 ---
 title: ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel
 type: decision
-status: proposed
+status: accepted
 created: 2026-12-06
 updated: 2026-12-06
 decision_id: ADR-0005
@@ -17,7 +17,7 @@ related:
 
 ## Status
 
-Proposed on 2026-12-06. Awaiting the user's decision. This proposal amends [[07 - Decisions/ADR-0004 - Prioritise Cross-Session Belief Persistence|ADR-0004]]; it does not edit it.
+Proposed on 2026-12-06. **Accepted on 2026-12-06** by the user. This decision amends [[07 - Decisions/ADR-0004 - Prioritise Cross-Session Belief Persistence|ADR-0004]]; ADR-0004's text is kept unchanged. The filename keeps "Proposal" so existing links still work.
 
 ## Context
 
@@ -106,7 +106,7 @@ From [[07 - Decisions/ADR-0004 - Prioritise Cross-Session Belief Persistence|ADR
 
 ## Consequences
 
-If accepted:
+Applied on acceptance (2026-12-06):
 
 - ADR-0004 is marked as amended by ADR-0005, keeping its history.
 - The experiment note is redesigned and re-reviewed. Its status stays `proposed`.
@@ -117,6 +117,22 @@ If accepted:
 If rejected: the experiment note must still resolve the confound in point 2 before any run.
 
 ## Decision
+
+Accepted as proposed, with two specifics the user chose on 2026-12-06:
+
+1. Cross-session persistence stays the flagship research question. Its novelty claim is corrected to *the reason-sensitivity of what persists*.
+2. The experiment is redesigned with the memory channel as a manipulated factor, excess carry-over over a no-memory reference as the primary measure, and the added controls listed above.
+3. **Memory implementations:** in-house prompt-level variants **plus hosted Mem0 and Zep as comparators**. This goes beyond the proposal, which treated hosted systems as optional. The user chose it.
+4. **Models:** the pilot and full design cover four families: Claude, OpenAI, DeepSeek and a local open-weight model. Exact model IDs are still to be chosen.
+5. Cost approval is still required before any model call or hosted-memory ingestion.
+
+**Acceptance evidence:** the user's answers to a structured decision question on 2026-12-06. The questions were:
+
+- "ADR-0005 ... What's your decision?" Answer: "Accept (Recommended)".
+- Memory implementation. Answer: "In-house + hosted".
+- Pilot models. Answer: "claude + openai + deepseek + local model".
+
+The redesign is recorded in [[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence]] (v2). The v1 design is archived at [[99 - Archive/Experiment - Cross-Session Belief Persistence (v1 design, 2026-12-05)]].
 
 ## Review conditions
 

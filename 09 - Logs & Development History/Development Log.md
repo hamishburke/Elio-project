@@ -38,3 +38,8 @@ Chronological record of meaningful work sessions and project progress. Keep entr
 - Proposed [[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005]]. It needs the user's decision.
 - Added a "do not run as written" design-review warning to [[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence]], and a literature-review section to [[03 - Experiments/Memory and Context/Experiment - Context Selection Utility]].
 - No model calls or experiment runs occurred. Project stage is unchanged.
+- Accepted [[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005]] on the user's decision (2026-12-06). The user also chose in-house plus hosted (Mem0, Zep) memory variants and four model families (Claude, OpenAI, DeepSeek, local).
+  - Redesigned [[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence]] as v2 and archived v1 in `99 - Archive/`.
+  - Marked ADR-0004 as amended.
+  - Updated [[Current State]], [[Research Priorities]], the Experiment Index and the Decision Index.
+

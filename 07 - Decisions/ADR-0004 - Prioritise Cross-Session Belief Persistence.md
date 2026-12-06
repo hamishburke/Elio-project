@@ -3,7 +3,7 @@ title: ADR-0004 - Prioritise Cross-Session Belief Persistence
 type: decision
 status: accepted
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-06
 decision_id: ADR-0004
 related:
   - "[[02 - Research/Cognitive Autonomy/Literature Synthesis - Sycophancy and Belief Revision]]"
@@ -15,7 +15,7 @@ related:
 
 ## Status
 
-Accepted on 2026-12-05.
+Accepted on 2026-12-05. **Amended on 2026-12-06 by [[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005]]**. The flagship choice stands. The "no published study" premise is qualified, and the experiment is redesigned around the memory channel. The text below is unchanged.
 
 ## Context
 
@@ -56,4 +56,4 @@ Revisit if a published study tests cross-session persistence directly, if the pi
 
 ## Open proposals
 
-- [[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005 (proposed 2026-12-06)]]: published cross-session tests (PASB, MIST) qualify this ADR's "no published study" premise, and the adopted design's primary contrast is confounded. Proposes reframing around the memory channel.
+- [[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005 (proposed 2026-12-06; accepted 2026-12-06)]]: published cross-session tests (PASB, MIST) qualify this ADR's "no published study" premise, and the adopted design's primary contrast is confounded. Proposes reframing around the memory channel.
