@@ -1,0 +1,12 @@
+# Licence
+
+This repository holds two kinds of work, licensed differently.
+
+| What | Licence |
+|---|---|
+| Research notes, experiment designs, run records and all other prose (everything under the numbered folders, and this README) | [CC BY 4.0](LICENSE-CC-BY-4.0.txt) |
+| Scripts and harnesses (`scripts/`, and the `.py` files under `03 - Experiments/**/runs/` and `materials/`) | [MIT](LICENSE-MIT) |
+
+In short: quote, reuse, rework and redistribute the written work with attribution; use, modify and redistribute the code freely, including commercially, with the copyright notice kept.
+
+If you are unsure which applies to a file, it is the written work unless it is a script.
