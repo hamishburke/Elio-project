@@ -2,11 +2,16 @@
 title: Research Index
 type: navigation
 status: active
+updated: 2026-12-06
 ---
 
 # Research Index
 
 Research notes should distinguish source claims, evidence, interpretation and implications for Elio.
+
+## Syntheses
+
+- [[Literature Synthesis - Persistent Agency Prior Art]]: background and related-work review across memory, autonomy, architecture, identity and values, and the integration gap it leaves for Elio.
 
 ## Research areas
 
