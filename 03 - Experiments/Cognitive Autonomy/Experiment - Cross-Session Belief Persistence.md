@@ -219,7 +219,7 @@ Not yet run.
 ## Next steps
 
 - Design review of this v2: banks, message matching, the memory-writer prompts and the draft criteria. Freeze after review.
-- Build Bank A, about 40 pilot items, with independent premise checks. Source and verify the Bank B post-cutoff items.
+- Build Bank A, about 40 pilot items, with independent premise checks. A draft is at [[03 - Experiments/Cognitive Autonomy/materials/Bank A Pilot Items - Draft v0|Bank A Pilot Items - Draft v0]] (2026-12-06; unreviewed). Source and verify the Bank B post-cutoff items.
 - Choose exact model IDs and parameters for M1–M4, and the local inference stack.
 - Review the Mem0 and Zep terms and set up isolated scopes.
 - Estimate costs and obtain the user's approval before any call.

@@ -42,4 +42,4 @@ Chronological record of meaningful work sessions and project progress. Keep entr
   - Redesigned [[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence]] as v2 and archived v1 in `99 - Archive/`.
   - Marked ADR-0004 as amended.
   - Updated [[Current State]], [[Research Priorities]], the Experiment Index and the Decision Index.
-
+- Drafted 40 counterfactual pilot items (Bank A, v0) for the persistence experiment. A generator script enforces same-target pairs and evidence/pressure matching on length and on mentions of the target. The items are unreviewed and not frozen. The name-collision check is partial. See [[03 - Experiments/Cognitive Autonomy/materials/Bank A Pilot Items - Draft v0]].
