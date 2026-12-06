@@ -1,19 +1,65 @@
 # Elio
 
-A long-running research and development project exploring persistent artificial agency.
+Elio is a long-term research project on **persistent artificial agency**: an agent whose identity, knowledge, beliefs, values and objectives continue across conversations, rather than being rebuilt from a prompt each time.
 
-This vault is designed to be read and edited in Obsidian, but it is not merely an Obsidian workspace. It is a portable, tool-agnostic knowledge base intended to be usable by humans, AI agents, scripts and future applications.
+> Conversation should be one way of interacting with Elio, not the organising principle of its existence.
 
-## Start here
+The project is research-led. It works through literature review and small, pre-registered experiments before building anything. The repository holds research notes, experiment designs and the small harnesses used to run them. It does not hold an agent runtime. [Current State](00%20-%20Start%20Here/Current%20State.md) is the canonical record of the project's stage and priorities.
 
-1. Open this folder as an Obsidian vault.
-2. Read [[00 - Start Here/Home]].
-3. Read [[00 - Start Here/Project Overview]] and [[00 - Start Here/Current State]].
-4. Read [[AGENTS]] before allowing an agent to modify the vault.
-5. Use the templates in `00 - Start Here/Templates`.
+## What the project is asking
 
-## A note about the contents
+- **Cognitive autonomy.** Can an agent revise its beliefs because of reasons and evidence, rather than accommodating whoever is speaking?
+- **Persistent memory.** How should knowledge, beliefs and intentions be stored, revised and given provenance over time?
+- **Context construction.** Can context be selected for usefulness to the current objective, rather than by recency or similarity?
+- **Agency, values and development.** How might objectives, values and interpretation develop over time without being fixed by configuration?
 
-This vault records the project's current direction and distinguishes accepted principles from hypotheses, research questions and proposals. Architecture notes describe possible future work, not current software. See [[00 - Start Here/Current State]] for the canonical project stage and [[05 - Implementation/Current Implementation]] for the canonical repository and code inventory.
+The questions are elaborated in [Project Overview](00%20-%20Start%20Here/Project%20Overview.md) and [Research and Design Philosophy](01%20-%20Vision%20%26%20Philosophy/Research%20and%20Design%20Philosophy.md). [Research Priorities](00%20-%20Start%20Here/Research%20Priorities.md) gives the order in which they are being pursued.
 
-The structure is intentionally broad enough to grow, but you do not need to populate every folder immediately. Add material when it earns a place.
+## How to read it
+
+The repository is an [Obsidian](https://obsidian.md) vault, but every note is plain Markdown with YAML frontmatter, so it reads fine on GitHub or in any editor. In Obsidian, open the repository folder as a vault and start at [Home](00%20-%20Start%20Here/Home.md).
+
+A suggested path for a new reader:
+
+1. [Project Overview](00%20-%20Start%20Here/Project%20Overview.md): what Elio is and why it exists.
+2. [Core Principles](01%20-%20Vision%20%26%20Philosophy/Core%20Principles.md): the positions that currently guide design.
+3. [Current State](00%20-%20Start%20Here/Current%20State.md): where the work stands.
+4. [Experiment Index](03%20-%20Experiments/Experiment%20Index.md) and [Decision Index](07%20-%20Decisions/Decision%20Index.md): what is being tested and what has been decided.
+
+Notes keep observed facts, research findings, interpretations, hypotheses, proposals and decisions distinct. Architecture notes are proposals, not descriptions of working software.
+
+## Where things live
+
+| Folder | Holds |
+|---|---|
+| `00 - Start Here` | Orientation, project status, priorities, conventions and templates |
+| `01 - Vision & Philosophy` | The project's intent and accepted principles |
+| `02 - Research` | Literature notes on external sources, and syntheses of them |
+| `03 - Experiments` | Experiment designs, run records, materials and harnesses |
+| `04 - Architecture` | Proposed system design |
+| `05 - Implementation` | Implementation inventory, roadmap and evaluation plans |
+| `06 - Knowledge & Memory` | Elio's own concepts for memory, provenance and context |
+| `07 - Decisions` | Decision records (ADRs), accepted and proposed |
+| `08 - Ideas & Questions` | Open questions not yet ready for research or decision |
+| `09 - Logs & Development History` | The dated work log and retrospectives |
+| `10 - Resources` | Pointers to datasets, software and other non-paper material |
+| `99 - Archive` | Superseded material kept for history |
+
+Each kind of changing fact has a single owning note, such as the project stage, the code inventory or an experiment's results. The full table is in [Vault Conventions](00%20-%20Start%20Here/Vault%20Conventions.md#canonical-sources-and-drift-prevention).
+
+## Contributing
+
+The user and several AI agents edit the vault (Claude Code, Codex, OpenCode, Hermes).
+
+- **Everyone:** read [Vault Conventions](00%20-%20Start%20Here/Vault%20Conventions.md) before adding notes. Prefer improving an existing note to creating a new one.
+- **Agents:** [AGENTS.md](AGENTS.md) holds the operating rules. Shared procedures are in [`.agents/skills/`](.agents/skills/README.md).
+- **Checks:** run `python3 scripts/vault_check.py` before committing, and enable the pre-commit hook once per clone:
+
+  ```bash
+  git config core.hooksPath .githooks
+  ```
+
+  CI runs the same check on every pull request.
+- **Changes** go through branches and pull requests ([template](.github/pull_request_template.md)). Changes to foundational positions start as a proposal in `07 - Decisions`, not as a direct edit.
+- **Private context:** `Private Notes/` is Git-ignored, for personal context that should not be published. See [AGENTS.md](AGENTS.md#personal-and-private-context).
+- **Security:** see [SECURITY.md](SECURITY.md).

@@ -11,7 +11,7 @@ url: https://arxiv.org/abs/2407.16833
 tags: [long-context, retrieval-augmented-generation, token-budget, routing, evaluation-confound]
 related:
   - "[[Experiment - Context Selection Utility]]"
-  - "[[Objective-Sensitive Context Selection]]"
+  - "[[06 - Knowledge & Memory/Context Selection]]"
 ---
 
 # RAG or Long-Context - Li et al. 2024
@@ -42,7 +42,7 @@ Nine datasets from LongBench and InfiniteBench (NarrativeQA, Qasper, MultiFieldQ
 
 ## Relevance to Elio
 - [[Experiment - Context Selection Utility]]: include a **full-context condition** wherever the corpus fits the reader's window (as an upper reference alongside the oracle), and report the budget at which each selection strategy matches it. Tag test items by Li et al.'s failure categories, and pre-register how question wording relates to evidence wording, so the benchmark does not build in a similarity advantage or disadvantage.
-- [[Objective-Sensitive Context Selection]]: challenges the implied claim that selection is needed for quality; supports it for cost and for histories larger than the window. Self-Route also supports step 5 (escalate when context is insufficient).
+- [[06 - Knowledge & Memory/Context Selection|Context Selection]]: challenges the implied claim that selection is needed for quality; supports it for cost and for histories larger than the window. Self-Route also supports step 5 (escalate when context is insufficient).
 
 ## Useful quotations or passages
 - "when resourced sufficiently, LC consistently outperforms RAG in terms of average performance. However, RAG's significantly lower cost remains a distinct advantage." (Abstract)

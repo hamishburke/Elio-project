@@ -26,7 +26,7 @@ One note per source. The goal is a record a future reader can check, not a summa
 
 5. **Link it in.** Add the note to the area's `Research Index.md`. Add a link from any note it materially supports or challenges. If it challenges an accepted position, do not edit that position: raise it with `change-proposal` or flag it to the user.
 
-6. **Log it** in `09 - Logs & Development History/Research Log.md` under today's date if it was part of a research session.
+6. **Log it** in `09 - Logs & Development History/Development Log.md` under today's date if it was part of a research session.
 
 ## Rules
 

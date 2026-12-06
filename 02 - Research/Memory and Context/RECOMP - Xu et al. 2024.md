@@ -10,7 +10,7 @@ doi: 10.48550/arXiv.2310.04408
 url: https://arxiv.org/abs/2310.04408
 tags: [context-compression, token-budget, selective-augmentation, retrieval-augmented-generation, faithfulness]
 related:
-  - "[[Objective-Sensitive Context Selection]]"
+  - "[[06 - Knowledge & Memory/Context Selection]]"
   - "[[Experiment - Context Selection Utility]]"
 ---
 
@@ -46,7 +46,7 @@ Tasks: language modelling (WikiText-103; GPT-2, GPT2-XL, GPT-J) and open-domain 
 ## Relevance to Elio
 - [[Experiment - Context Selection Utility]]: include a *no-memory* condition and allow strategies to use less than the budget; record tokens actually used. If compression is ever a condition, measure faithfulness separately from answer quality.
 - [[Provenance and Confidence]]: compressed or summarised memory must remain traceable to its sources.
-- [[Objective-Sensitive Context Selection]]: supports the claim that budgeted selection can beat "more context"; again shows utility training works when gold outputs exist.
+- [[06 - Knowledge & Memory/Context Selection|Context Selection]]: supports the claim that budgeted selection can beat "more context"; again shows utility training works when gold outputs exist.
 
 ## Useful quotations or passages
 - "If the retrieved documents are irrelevant to the input or offer no additional information to LM, our compressor can return an empty string, implementing selective augmentation." (Abstract)

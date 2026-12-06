@@ -10,7 +10,7 @@ doi: 10.48550/arXiv.2302.00093
 url: https://arxiv.org/abs/2302.00093
 tags: [distractibility, irrelevant-context, reasoning, context-management, evaluation-confound]
 related:
-  - "[[Objective-Sensitive Context Selection]]"
+  - "[[06 - Knowledge & Memory/Context Selection]]"
   - "[[Experiment - Context Selection Utility]]"
 ---
 
@@ -41,7 +41,7 @@ GSM-IC (Section 3): 100 base problems from GSM8K's training set (an "easy" subse
 
 ## Relevance to Elio
 - [[Experiment - Context Selection Utility]]: include *near-miss distractor memories* (same entity or topic, wrong time or wrong fact) in the corpus, since these are where strategies should differ most. Also, the downstream prompt must be fixed across conditions; an "ignore irrelevant information" instruction changes the outcome and should be held constant (or varied as a separate factor).
-- [[Objective-Sensitive Context Selection]]: supports "risk of distracting or biasing the model" and "redundancy" as selection factors.
+- [[06 - Knowledge & Memory/Context Selection|Context Selection]]: supports "risk of distracting or biasing the model" and "redundancy" as selection factors.
 - Supports, at the mechanism level, the vault's working argument; does not test it.
 
 ## Useful quotations or passages

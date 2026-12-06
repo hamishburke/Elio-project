@@ -11,7 +11,6 @@ tags:
   - provenance
 related:
   - "[[02 - Research/Memory and Context/Literature Synthesis - Context Selection and Memory Revision]]"
-  - "[[02 - Research/Memory and Context/Objective-Sensitive Context Selection]]"
   - "[[06 - Knowledge & Memory/Context Selection]]"
   - "[[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence]]"
 ---

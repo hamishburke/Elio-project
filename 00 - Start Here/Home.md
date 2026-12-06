@@ -2,6 +2,7 @@
 title: Elio
 type: navigation
 status: active
+updated: 2026-12-06
 ---
 
 # Elio
@@ -15,8 +16,8 @@ status: active
 - [[Project Overview]]: what the project is and why it exists.
 - [[Current State]]: the current understanding, direction and known state of the work.
 - [[Research Priorities]]: what deserves attention next.
-- [[Agent Onboarding]]: how humans and agents should work in this vault.
-- [[Vault Conventions]]: how information is organised and maintained.
+- [[Vault Conventions]]: how information is organised, and which note owns each changing fact.
+- [[AGENTS]]: operating rules for AI agents (and a useful summary of the project's working norms for humans).
 - [[Project Evolution]]: how the project's thinking has changed.
 
 ## Core areas
@@ -32,6 +33,4 @@ status: active
 - [[09 - Logs & Development History/History Index|Logs and development history]]
 - [[10 - Resources/Resource Index|Resources]]
 
-## Working rule
-
-The vault is the durable record. Conversations are useful working sessions, but decisions, findings and knowledge that matter beyond a conversation should be distilled into the appropriate notes.
+The repository [README](../README.md) is the entry point for readers arriving from GitHub. This page is the map for working inside the vault.

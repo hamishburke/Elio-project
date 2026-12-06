@@ -11,7 +11,7 @@ url: https://arxiv.org/abs/2410.05983
 tags: [hard-negatives, token-budget, long-context, retrieval-augmented-generation, position-bias, distractibility]
 related:
   - "[[Experiment - Context Selection Utility]]"
-  - "[[Objective-Sensitive Context Selection]]"
+  - "[[06 - Knowledge & Memory/Context Selection]]"
 ---
 
 # Long-Context LLMs Meet RAG - Jin et al. 2024
@@ -45,7 +45,7 @@ With long-context readers, does retrieving more passages keep helping, and if no
 
 ## Relevance to Elio
 - [[Experiment - Context Selection Utility]]: (1) evaluate each strategy at **several budgets** (a budget curve), not one; the risk "the context budget may disadvantage one strategy" is real and measurable this way. (2) Build distractor memories as *retriever-specific hard negatives* (the nearest non-answer memories under the similarity baseline's own embedder), not random filler. (3) Fix the ordering rule across conditions, and optionally add reordering as a factor.
-- [[Objective-Sensitive Context Selection]]: supports including distraction risk and redundancy as selection factors, and stopping before the budget is exhausted.
+- [[06 - Knowledge & Memory/Context Selection|Context Selection]]: supports including distraction risk and redundancy as selection factors, and stopping before the budget is exhausted.
 
 ## Useful quotations or passages
 - "the quality of generated output initially improves first, but then subsequently declines as the number of retrieved passages increases" (Abstract)

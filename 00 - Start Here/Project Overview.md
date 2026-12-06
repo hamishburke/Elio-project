@@ -3,7 +3,7 @@ title: Project Overview
 type: overview
 status: active
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-06
 ---
 
 # Project Overview
@@ -32,28 +32,13 @@ A conversation is an interaction history. It should not be the only place where 
 
 ## What Elio is not intended to be
 
-- Merely a chat interface over an agent framework.
-- A transcript search system presented as memory.
-- A persona whose identity can be arbitrarily replaced by the latest instruction.
-- A system that agrees with the user by default.
-- A system that is contrarian simply to appear independent.
-- A collection of scheduled scripts with no coherent state or ongoing objectives.
-
-These are design distinctions, not claims that the project has already solved the underlying problems.
+The intended distinctions, such as not being a transcript search presented as memory, a replaceable persona, or an agent that agrees or disagrees by default, are set out in [[01 - Vision & Philosophy/What Elio Is and Is Not|What Elio Is and Is Not]]. The fuller argument for each position is in [[01 - Vision & Philosophy/Research and Design Philosophy|Research and Design Philosophy]].
 
 ## Current approach
 
-The project should proceed through research and small, testable experiments. Implementation has not started; any future implementation should be shaped by research and built in small steps that make hypotheses testable. See [[Current State]] for the authoritative project stage.
+The project should proceed through research and small, testable experiments. Any implementation should be shaped by research and built in small steps that make hypotheses testable. See [[Current State]] for the authoritative project stage.
 
-Keep the following separate:
-
-- **Vision:** the long-term ambition.
-- **Principles:** positions that currently guide design.
-- **Research:** what existing work and evidence suggest.
-- **Hypotheses:** propositions that remain to be tested.
-- **Architecture:** proposed or accepted system design.
-- **Implementation:** what actually exists in code.
-- **Decisions:** choices explicitly made and their rationale.
+The vault keeps vision, principles, research evidence, hypotheses, architecture proposals, implementation and decisions distinct. The folder roles are in [[Vault Conventions#Folder structure]] and the epistemic categories in `AGENTS.md`.
 
 ## Scope and time horizon
 

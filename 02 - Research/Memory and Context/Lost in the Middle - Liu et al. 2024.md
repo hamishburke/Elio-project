@@ -10,7 +10,7 @@ doi: 10.1162/tacl_a_00638
 url: https://arxiv.org/abs/2307.03172
 tags: [long-context, position-bias, retrieval-augmented-generation, context-management, evaluation-confound]
 related:
-  - "[[Objective-Sensitive Context Selection]]"
+  - "[[06 - Knowledge & Memory/Context Selection]]"
   - "[[Experiment - Context Selection Utility]]"
 ---
 
@@ -46,7 +46,7 @@ Models: MPT-30B-Instruct, LongChat-13B (16K), GPT-3.5-Turbo (4K and 16K, 0613), 
 
 ## Relevance to Elio
 - [[Experiment - Context Selection Utility]]: position must be controlled. Options: a fixed ordering rule applied identically across conditions (for example, score-descending), or randomised order with several permutations per item, reporting best/worst-case spread as the paper recommends (Section 1).
-- [[Objective-Sensitive Context Selection]]: supports including "risk of distracting or biasing the model" as a selection factor; adding a relevant-but-buried item can be worse than omitting context entirely.
+- [[06 - Knowledge & Memory/Context Selection|Context Selection]]: supports including "risk of distracting or biasing the model" as a selection factor; adding a relevant-but-buried item can be worse than omitting context entirely.
 - [[Context Selection]]: placement belongs in the context-construction step, not only ranking.
 - Supports the vault's view that more context is not automatically better; it does not by itself show that objective-sensitive scoring beats similarity.
 

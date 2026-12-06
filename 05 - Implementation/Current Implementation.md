@@ -10,9 +10,7 @@ updated: 2026-12-06
 
 ## Status
 
-The project stage is research and design; see [[00 - Start Here/Current State]] for the canonical statement. This inventory contains no verified Elio application or runtime components.
-
-This note owns the repository inventory and implementation evidence; [[00 - Start Here/Current State]] owns overall project stage and active priorities.
+This note owns the repository inventory and implementation evidence; [[00 - Start Here/Current State]] owns the overall project stage. The inventory contains no verified Elio application or runtime components.
 
 ## Repository inventory
 
@@ -43,4 +41,4 @@ When implementation begins, record each component here only after confirming it 
 
 ## Historical setup context
 
-Earlier notes described a client, agent framework and development environment as though they were part of an existing Elio implementation. The user clarified that no Elio code exists yet. Those descriptions are corrected in [[Private Notes/Personal Runtime Environment#Correction on project implementation status]] and must not be used as implementation facts.
+Earlier notes described a client, agent framework and development environment as though they were part of an existing Elio implementation. The user clarified that no Elio code exists yet. The discussion is retained in [[Private Notes/Personal Runtime Environment#Historical setup discussion]], corrected in [[Private Notes/Personal Runtime Environment#Correction on project implementation status]], and must not be used as implementation facts. No project infrastructure is recorded.

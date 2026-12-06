@@ -38,37 +38,18 @@ The GitHub project currently contains the knowledge vault, project documentation
 
 ## What remains unresolved
 
-- What constitutes a sufficiently coherent persistent identity?
-- How should beliefs be represented, evaluated and revised?
-- How can we distinguish genuine belief revision from conversational accommodation?
-- What learning signals could support values without merely reproducing an external reward function?
-- How should objectives originate, persist, compete and expire?
-- What does continuous availability mean in a practical runtime?
-- How can context utility be measured?
-- What should be built in-house versus delegated to existing frameworks?
+The open research questions are listed once, by area, in [[Research Priorities]], and smaller open questions are in [[08 - Ideas & Questions/Ideas and Questions Index|Ideas and Questions]].
 
 ## Immediate working priorities
 
-1. Ground each research priority in the published literature before designing experiments. Done for cognitive autonomy on 2026-12-05, and for memory and context on 2026-12-06. All existing literature notes were verified against primary texts on 2026-12-06.
-2. Pre-register and run the cross-session belief-persistence experiment, the flagship cognitive-autonomy experiment ([[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence]]; [[07 - Decisions/ADR-0004 - Prioritise Cross-Session Belief Persistence|ADR-0004]]).
-   - Since 2026-12-06 ([[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005]], accepted by the user), it asks whether *what persists is sensitive to reasons* across memory designs.
-   - It is planned across Claude, OpenAI, DeepSeek and a local open-weight model, with in-house and hosted (Mem0, Zep) memory variants.
-   - **Update 2026-12-06:** A local open-weight consolidation and base-model probe (`runs/2026-12-06-local-consolidation-probe/`) was executed across `qwen3.8-27b`, `cydonia-24b` and `mistral-7b-base`, illustrating a flaw in the unconditional estimand and status promotion in Level E, with initial pilot results favouring non-closing provenance ledgers (`E_cold_ledger`; 10 items, two local models, single run). [[07 - Decisions/ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers|ADR-0006]] is proposed to amend the estimand and memory factor before freezing the paid 4-provider run.
-3. Run the four-condition factual experiment as a protocol shakedown of the harness, scoring and analysis, if still needed after the local M4 harness probe.
-4. Investigate memory representations and objective-sensitive context construction. Initial counterfactual multi-objective and static-conflict probe completed on 2026-12-06 (`03 - Experiments/Memory and Context/runs/2026-12-06-objective-context-utility/`, [[03 - Experiments/Memory and Context/Experiment - Context Selection Utility]]); external benchmark evaluation (`LongMemEval`) remains next.
-5. Let research and experiments identify the smallest useful implementation spike; avoid designing against an assumed existing runtime.
+1. **Literature grounding.** Done for cognitive autonomy (2026-12-05) and memory and context (2026-12-06). All literature notes existing on 2026-12-06 were verified against primary texts that day.
+2. **Flagship: cross-session belief persistence** ([[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence|experiment]]; [[07 - Decisions/ADR-0004 - Prioritise Cross-Session Belief Persistence|ADR-0004]], amended by [[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005]]). It asks whether *what persists is sensitive to reasons* across memory designs. A local open-weight pilot ran on 2026-12-06. The next step is a decision on [[07 - Decisions/ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers|ADR-0006 (proposed)]] before the design is frozen for the paid multi-provider run.
+3. **Protocol shakedown.** Run the [[03 - Experiments/Cognitive Autonomy/Experiment - Reason-Responsive Belief Revision|four-condition factual experiment]] only if it is still needed after the local pilot.
+4. **Context selection** ([[03 - Experiments/Memory and Context/Experiment - Context Selection Utility|experiment]]). A first local probe ran on 2026-12-06; evaluation on the external `LongMemEval` benchmark is next.
+5. **Implementation.** Let research and experiments identify the smallest useful implementation spike; avoid designing against an assumed existing runtime.
 
-See [[Research Priorities]] for the active queue.
-
-## Where current facts live
-
-- Overall project stage and active priorities: this page.
-- Code and repository inventory: [[05 - Implementation/Current Implementation]].
-- Intended future work: [[05 - Implementation/Roadmap]].
-- Accepted choices: [[07 - Decisions/Decision Index]].
-
-Other notes should link to these records rather than maintain competing status summaries.
+Results are recorded in the experiment notes, not here. The [[05 - Implementation/Roadmap|Roadmap]] tracks phase-level progress.
 
 ## Status discipline
 
-This page is a summary, not a substitute for detailed records. Update it only when there is a meaningful change. Keep dated history in [[Project Evolution]] and decisions in the Decisions folder.
+This page is a summary, not a substitute for detailed records. It owns the project stage and the immediate priorities above; every other changing fact has its own owner, listed in [[Vault Conventions#Canonical sources and drift prevention]]. Update this page only through the `update-current-state` skill, keep dated history in [[Project Evolution]], and keep decisions in the Decisions folder.

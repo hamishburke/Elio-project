@@ -7,8 +7,7 @@ updated: 2026-12-06
 
 # Logs and Development History
 
-Chronological records of project work, research sessions and reflections.
+Chronological records of project work and reflections. Shifts in the project's understanding are recorded in [[00 - Start Here/Project Evolution|Project Evolution]].
 
-- [[Development Log]]: dated entries for project and vault work.
-- [[Research Log]]: research sessions without a standalone output.
+- [[Development Log]]: the single dated log of project, vault and research work.
 - [[Retrospectives]]: periodic reflections on how the work is progressing.
