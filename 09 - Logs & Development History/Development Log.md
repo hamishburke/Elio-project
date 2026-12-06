@@ -2,7 +2,7 @@
 title: Development Log
 type: log
 status: active
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Development Log
@@ -32,3 +32,9 @@ Chronological record of meaningful work sessions and project progress. Keep entr
 ## 2026-12-06
 
 - Ran a background / related-work review for the whole project: 20 literature notes across four previously empty research areas (Agent Architecture, Autonomous Systems, Identity and Cognition, Value Learning) plus four on memory architectures, and a cross-area synthesis. Added the notes to their area indexes and the synthesis to [[Research Index]]; refreshed [[Vault Inventory]]. No foundational files changed. See [[02 - Research/Literature Synthesis - Persistent Agency Prior Art]].
+- Verified all 54 existing literature notes against primary sources. Each note now carries a dated verification statement, and every correction is marked inline.
+- Added 18 literature notes: 5 on cross-session and memory-mediated sycophancy, 13 on memory and context selection. Added one synthesis and updated the area indexes.
+- Annotated both earlier syntheses with dated revision sections, without deleting their original text.
+- Proposed [[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005]]. It needs the user's decision.
+- Added a "do not run as written" design-review warning to [[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence]], and a literature-review section to [[03 - Experiments/Memory and Context/Experiment - Context Selection Utility]].
+- No model calls or experiment runs occurred. Project stage is unchanged.
