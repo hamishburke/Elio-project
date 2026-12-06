@@ -53,3 +53,7 @@ The project's purpose is to test claims the literature has not settled and that 
 ## Review conditions
 
 Revisit if a published study tests cross-session persistence directly, if the pilot's shakedown shows the harness cannot enforce session separation, or if the persistence protocol proves infeasible at acceptable cost.
+
+## Open proposals
+
+- [[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005 (proposed 2026-12-06)]]: published cross-session tests (PASB, MIST) qualify this ADR's "no published study" premise, and the adopted design's primary contrast is confounded. Proposes reframing around the memory channel.

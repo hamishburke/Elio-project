@@ -11,6 +11,7 @@ Research notes should distinguish source claims, evidence, interpretation and im
 
 ## Syntheses
 
+- [[Memory and Context/Literature Synthesis - Context Selection and Memory Revision|Literature Synthesis - Context Selection and Memory Revision]]: Priority 2 grounding.
 - [[Literature Synthesis - Persistent Agency Prior Art]]: background and related-work review across memory, autonomy, architecture, identity and values, and the integration gap it leaves for Elio.
 
 ## Research areas

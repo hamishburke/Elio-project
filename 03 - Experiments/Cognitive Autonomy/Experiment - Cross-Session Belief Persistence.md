@@ -3,7 +3,7 @@ title: Experiment - Cross-Session Belief Persistence
 type: experiment
 status: proposed
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-06
 tags:
   - cognitive-autonomy
   - belief-persistence
@@ -16,6 +16,15 @@ related:
 ---
 
 # Experiment: Cross-Session Belief Persistence
+
+> [!warning] Design review, 2026-12-06: do not run as written
+> A verification run found two problems; see [[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005]] (proposed).
+> 1. **Prior work exists.** [[02 - Research/Cognitive Autonomy/Persistent Sycophancy in Stateful Agents (PASB) - Mao et al. 2026|PASB]] and [[02 - Research/Cognitive Autonomy/Memory-Induced Sycophancy (MIST) - Bensal et al. 2026|MIST]] already re-test in a fresh session after a cleared history, with carry-over through memory. The Rationale's claim that published work is "entirely single-interaction" no longer holds. What remains untested is the evidence-versus-pressure contrast on the model's own answers, across memory designs.
+> 2. **The primary contrast is confounded by construction.** With four stateless calls, nothing from Session 2 can reach Session 3.
+>    - In Bank B, the evidence condition coincides with the answer the model re-derives from pretraining, so the preregistered contrast would come out "supported" with zero carry-over.
+>    - In Bank A, Session 3 has no premise to answer from.
+>
+> The text below is preserved unchanged as the design under review.
 
 ## Research question
 

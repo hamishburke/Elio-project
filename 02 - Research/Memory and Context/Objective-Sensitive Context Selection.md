@@ -3,7 +3,7 @@ title: Objective-Sensitive Context Selection
 type: research
 status: investigating
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-06
 tags:
   - memory
   - retrieval
@@ -44,6 +44,14 @@ A memory's relevance is conditional on the current objective. A detail from a pr
 ## Evaluation challenge
 
 Semantic similarity and recency are easy to measure. Expected contribution is harder. The system needs task-level evaluation, controlled comparisons and careful avoidance of judging retrieval quality solely by the same model that performed retrieval.
+
+## Literature grounding (2026-12-06)
+
+See [[Literature Synthesis - Context Selection and Memory Revision]].
+
+- Selecting context by expected downstream contribution already has supervised prior art ([[REPLUG - Shi et al. 2024]], [[RECOMP - Xu et al. 2024]], [[Self-RAG - Asai et al. 2023]]). The unsupervised, objective-conditioned version remains open.
+- The candidate factors above are supported by evidence on position effects ([[Lost in the Middle - Liu et al. 2024]]), distraction by similar content ([[Distracted by Irrelevant Context - Shi et al. 2023]]) and temporal validity ([[Zep - Rasmussen et al. 2025]]).
+- The working argument is challenged: when the history fits in the window, full-context reading often wins ([[RAG or Long-Context - Li et al. 2024]]).
 
 ## Next step
 

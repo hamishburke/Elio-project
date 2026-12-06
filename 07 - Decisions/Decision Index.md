@@ -17,6 +17,7 @@ Record significant accepted choices here. Do not use decision records to make a 
 | ADR-0002 | [[ADR-0002 - Shared Agent Skills and Repository Checks\|Shared Agent Skills and Repository Checks]] | accepted (on merge) | 2026-12-05 |
 | ADR-0003 | [[ADR-0003 - Recognise Existing Note Types\|Recognise Existing Note Types]] | accepted | 2026-12-05 |
 | ADR-0004 | [[ADR-0004 - Prioritise Cross-Session Belief Persistence\|Prioritise Cross-Session Belief Persistence]] | accepted | 2026-12-05 |
+| ADR-0005 | [[ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel\|Proposal - Reframe Cross-Session Persistence Around the Memory Channel]] | proposed | 2026-12-06 |
 
 Proposed changes to foundational positions are also recorded here, with status `proposed`, until they are accepted or abandoned. Use the `decision-record` and `change-proposal` skills in `.agents/skills/`.
 

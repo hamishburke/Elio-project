@@ -2,7 +2,7 @@
 title: Cognitive Autonomy Research
 type: navigation
 status: active
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Cognitive Autonomy
@@ -34,12 +34,12 @@ Training-stage origins and faithfulness
 - [[Sycophancy Training Origins - Yang et al. 2026]]: preference alignment changes sycophancy little.
 - [[Sycophancy Across Training Stages - Yao et al. 2026]]: deference versus capitulation decomposition.
 - [[Unfaithful Chain-of-Thought Explanations - Turpin et al. 2023]]: explanations that hide the operative bias.
-- [[Measuring Chain-of-Thought Faithfulness - Lanham et al. 2023]]: chain-of-thought often post hoc.
+- [[Measuring Chain-of-Thought Faithfulness - Lanham et al. 2023]]: chain-of-thought faithfulness varies by task; larger models are often less faithful.
 
 Argument quality and authority cues
 - [[Authoritative Cues in Clinical Queries - Chang et al. 2026]]: authority-attributed claims overwhelm accuracy.
 - [[Authority Bias in RAG - Li et al. 2025]]: user-stated claims override retrieved evidence.
-- [[Confidence and Change of Mind - Kumaran et al. 2025]]: overconfidence and hypersensitivity to criticism.
+- [[Confidence and Change of Mind - Kumaran et al. 2025]]: overconfidence in initial choices; over-weights opposing advice relative to a Bayesian benchmark.
 - [[Susceptibility to Logical Fallacies - Payandeh et al. 2024]]: fallacies persuade more than valid reasoning.
 - [[Content Effects on Reasoning - Lampinen et al. 2024]]: plausibility bias in validity judgements.
 - [[What Evidence Models Find Convincing - Wan et al. 2024]]: relevance favoured over credibility signals.
@@ -51,6 +51,13 @@ Belief persistence and knowledge conflict
 - [[Silent Dissent - Ni and Zou 2026]]: surrender to a majority with the premise still represented.
 - [[Pressure Withdrawal and Remanence (under review) - Anonymous 2026]]: residual shift after pressure is withdrawn.
 - [[Belief Revision Adaptability (Belief-R) - Wilie et al. 2024]]: models fail to retract under new premises.
+
+Cross-session and memory-mediated persistence (added 2026-12-06)
+- [[Persistent Sycophancy in Stateful Agents (PASB) - Mao et al. 2026]]: accepted claims written to agent memory carry into fresh sessions.
+- [[Memory-Induced Sycophancy (MIST) - Bensal et al. 2026]]: memory systems raise sycophancy compared with raw history; summaries that keep both roles mitigate it.
+- [[Accumulating Context Changes Beliefs - Geng et al. 2025]]: belief drift over accumulated context; persistence untested.
+- [[Sleeper Memory Poisoning - Pulipaka et al. 2026]]: planted memories written, retrieved and used in later sessions.
+- [[PersistBench - Pulipaka et al. 2026]]: harmful vs beneficial use of pre-written memories.
 
 Experiment method and reuse
 - [[SycoBench-600 - Sinha 2026]]: matched perturbation benchmark with released logs.
