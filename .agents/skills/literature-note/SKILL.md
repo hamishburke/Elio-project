@@ -18,15 +18,20 @@ One note per source. The goal is a record a future reader can check, not a summa
 4. **Fill the sections with discipline:**
    - **Citation:** full reference and the date you accessed it (`Accessed: YYYY-MM-DD`). Note the version (preprint, published, revised).
    - **Research question and Method:** what was actually tested, on what models/data/participants, at what scale.
-   - **Main findings:** the source's own claims, stated at the strength the source supports. Cite section, table or page numbers.
+   - **Main findings:** the source's own claims, stated at the strength the source supports. Cite section, table or page numbers. Do not present figures the paper cites from prior work as findings of the paper itself.
+   - **Claim verification:** fill the `## Claim verification` table (`Claim ID | Claim | Locator | Verbatim passage | Support | Direction`) for every load-bearing claim or figure relied on. Use `supports`, `prior-work-only` or `unresolved` (`contradicts` means the claim must be rewritten before commit). Every empirical figure in `Claim` must appear in `Verbatim passage`, and `unresolved` claims must stay out of conclusions (or be marked `unverified`).
    - **Limitations:** the authors' stated limitations and any you identify (sample, benchmark contamination, model versions now outdated, missing controls, conflicts of interest).
    - **Critical assessment:** your interpretation, clearly labelled as interpretation.
    - **Relevance to Elio:** which question, principle, hypothesis or experiment this bears on. Link the notes. Say whether it supports, challenges or merely relates to the current view.
    - **Useful quotations:** brief, with page numbers.
 
-5. **Link it in.** Add the note to the area's `Research Index.md`. Add a link from any note it materially supports or challenges. If it challenges an accepted position, do not edit that position: raise it with `change-proposal` or flag it to the user.
+5. **Run the mechanical and blind semantic gates before linking conclusions:**
+   - Run `python3 scripts/verify_literature_claims.py "<note.md>"` (and pass `--source "<paper.pdf|paper.html|paper.txt>"` whenever primary-source full text is available locally so every quote and empirical figure in `Main findings` is checked mechanically against the paper).
+   - Run a **blind second-pass check**: emit isolated `(claim, verbatim_passage)` items with `python3 scripts/verify_literature_claims.py "<note.md>" --emit-blind-prompts`, have an independent subagent or second pass classify `support` and `direction` seeing *only* the claim and verbatim passage (never your summary), and check agreement with `--check-blind-verdicts`. Block or mark `unresolved` any claim where the two disagree.
 
-6. **Log it** in `09 - Logs & Development History/Development Log.md` under today's date if it was part of a research session.
+6. **Link it in.** Add the note to the area's `Research Index.md`. Add a link from any note it materially supports or challenges. If it challenges an accepted position, do not edit that position: raise it with `change-proposal` or flag it to the user.
+
+7. **Log it** in `09 - Logs & Development History/Development Log.md` under today's date if it was part of a research session.
 
 ## Rules
 

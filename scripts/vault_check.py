@@ -15,6 +15,8 @@ Errors (exit 1) are things that must never land on main:
   - malformed YAML frontmatter delimiters
   - wiki-links that resolve to no file (links into `Private Notes/` are
     exempt because that folder is deliberately absent from the repository)
+  - malformed, contradicted or ungrounded `## Claim verification` tables in
+    literature notes (see `scripts/verify_literature_claims.py`)
 
 Warnings are convention drift worth fixing but not worth blocking on:
   - missing recommended frontmatter fields, unknown `type`/`status`
@@ -31,6 +33,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from verify_literature_claims import check_literature_note_claims  # noqa: E402
+
 PRIVATE_DIR = "Private Notes/"
 TEMPLATE_DIR = "00 - Start Here/Templates/"
 
@@ -205,6 +212,16 @@ def check_frontmatter(path: str, text: str, report: Report) -> None:
     for tag in tags or []:
         if not TAG_RE.match(str(tag).lstrip("#")):
             report.warn(path, f"tag `{tag}` is not lowercase kebab-case")
+    if t == "literature":
+        claim_errs, claim_warns, _ = check_literature_note_claims(
+            text,
+            note_status=s if isinstance(s, str) else None,
+            require_section=False,
+        )
+        for ce in claim_errs:
+            report.error(path, ce)
+        for cw in claim_warns:
+            report.warn(path, cw)
 
 
 # --- wiki-links ----------------------------------------------------------------

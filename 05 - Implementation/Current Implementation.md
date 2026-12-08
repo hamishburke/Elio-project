@@ -3,7 +3,7 @@ title: Current Implementation
 type: implementation
 status: active
 created: 2026-12-04
-updated: 2026-12-06
+updated: 2026-12-08
 ---
 
 # Current Implementation
@@ -25,12 +25,15 @@ The knowledge-base repository contains maintenance tooling for the vault itself.
 
 | Path | Purpose | Evidence |
 |---|---|---|
-| `scripts/vault_check.py` | Privacy, secret, link and frontmatter checks for the vault | Added 2026-12-05. Run against the vault and passed with warnings only. |
-| `.githooks/pre-commit` | Runs the check on staged content; enabled per clone | Added 2026-12-05 |
-| `.github/workflows/vault-checks.yml` | Runs the check in CI on pull requests and pushes to `main` | Added 2026-12-05 |
-| `.agents/skills/` | Shared agent procedures (Agent Skills format) | Added 2026-12-05 |
+| `scripts/vault_check.py` | Privacy, secret, link, frontmatter and literature `## Claim verification` table checks for the vault | Added 2026-12-05; extended 2026-12-08 with `## Claim verification` validation. Verified `--strict` (0 errors, 0 warnings). |
+| `scripts/verify_literature_claims.py` | Mechanical quote and empirical-figure verifier (`--source` for PDF/HTML/text via `pdftotext`/stdlib) plus blind second-agent prompt generator and verdict checker for literature notes | Added and verified 2026-12-08 via `scripts/test_verification_gates.py`. |
+| `scripts/test_verification_gates.py` | Fixed `unittest` suite covering scorer/schema edge cases, historical parse and truncation failures, live canary gates and literature-claim checks | Added 2026-12-08; 12/12 tests passing locally and wired into `.githooks/pre-commit` and `.github/workflows/vault-checks.yml`. |
+| `.githooks/pre-commit` | Runs `vault_check.py --staged` and `test_verification_gates.py`; enabled per clone | Added 2026-12-05; updated 2026-12-08 |
+| `.github/workflows/vault-checks.yml` | Runs `vault_check.py` and the verification-gate `unittest` suite in CI on pull requests and pushes to `main` | Added 2026-12-05; updated 2026-12-08 |
+| `.agents/skills/` | Shared agent procedures (Agent Skills format) | Added 2026-12-05; `sort-inbox` and verification-gate updates 2026-12-08 |
 | `03 - Experiments/Cognitive Autonomy/materials/build_bank_a.py` and `build_bank_a_v1.py` | Stimulus generators for Bank A Draft v0 and BPE-matched/de-collided v1 | Verified 2026-12-06; outputs `bank-a-pilot-v0.jsonl` and `bank-a-pilot-v1.jsonl` |
-| `03 - Experiments/Cognitive Autonomy/runs/2026-12-06-local-consolidation-probe/` | Standalone Python stdlib experiment harness, deterministic scorer, base-model probe and BCa bootstrap analyser for the cross-session persistence M4 pilot | Verified end-to-end 2026-12-06 against `qwen3.8-27b`, `cydonia-24b` and `mistral-7b-base`; raw JSON outputs and SHA-256 manifest committed. Not an Elio runtime component. |
+| `03 - Experiments/Cognitive Autonomy/runs/2026-12-06-local-consolidation-probe/` | Frozen 2026-12-06 M4 pilot harness, raw JSON outputs and SHA-256 manifest | Verified end-to-end 2026-12-06 against `qwen3.8-27b`, `cydonia-24b` and `mistral-7b-base`; SHA-256 manifest preserved unchanged. Not an Elio runtime component. |
+| `03 - Experiments/Cognitive Autonomy/harness/` | Hardened v2 Cross-Session Belief Persistence harness (`scoring.py`, `analyze_results.py`, `run_experiment.py`) with protocol schema validation, `Optional[bool]` status promotion, strict ledger reversal, and known-positive/known-negative scorer and live-endpoint canaries | Verified 2026-12-08 against `test_verification_gates.py` and diagnostic re-audit of the 2026-12-06 pilot files. Not an Elio runtime component. |
 | `03 - Experiments/Memory and Context/runs/2026-12-06-objective-context-utility/` | Counterfactual multi-objective benchmark generator, BM25/`bge-m3` retriever evaluator, LLM context-selector harness and bootstrap analyser | Verified end-to-end 2026-12-06 against `BAAI/bge-m3`, `qwen3.8-27b` and `cydonia-24b`; raw JSON outputs and SHA-256 manifest committed. Not an Elio runtime component. |
 
 ## Existing implementation
