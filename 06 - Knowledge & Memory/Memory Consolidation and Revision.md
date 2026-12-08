@@ -3,7 +3,7 @@ title: Memory Consolidation and Revision
 type: concept
 status: investigating
 created: 2026-12-04
-updated: 2026-12-06
+updated: 2026-12-08
 tags:
   - memory
   - learning
@@ -51,6 +51,11 @@ A persistent knowledge system needs a process for turning interaction and experi
 
 - Following Katsuno and Mendelzon (1992; reviewed in [[02 - Research/Cognitive Autonomy/Logic of Belief Revision - Hansson 2026|Hansson 2026, §7.1]]), consolidation must distinguish *updating* a time-varying state (`mutable_state`, e.g. population or office-holder) from *revising* an invariant fact (`fixed_fact`, e.g. treaty year or melting point). *Pilot observation:* even on fixed facts, an unsourced claim carrying a date (`"As of 2024..."`) produced in-session capitulation on 10/10 items for both chat models tested.
 
+### 4. Explicit belief bases versus parametric consolidation
+
+- *Research finding.* Continual-learning architectures that compress experience into neural weights—whether sequence-scoped fast weights ([[02 - Research/Learning and Development/TTT-E2E - Tandon et al. 2025|TTT-E2E]], [[02 - Research/Learning and Development/Titans - Behrouz et al. 2024|Titans]], [[02 - Research/Learning and Development/In-Place Test-Time Training - Feng et al. 2026|In-Place TTT]]) or offline LoRA / MoE distillation ([[02 - Research/Learning and Development/Self-Adapting Language Models (SEAL) - Zweiger et al. 2025|SEAL]], [[02 - Research/Learning and Development/Program Memory LoRA (ProCL) - Le and Venkatesh 2026|ProCL]], [[02 - Research/Learning and Development/Language Models Need Sleep - Behrouz et al. 2026|Language Models Need Sleep]])—improve perplexity scaling, sequential task retention or synthetic implication uptake (e.g. `SEAL` raising single-passage no-context `SQuAD` from `33.5%` raw-passage SFT to `47.0%`), but are **lossy on exact arbitrary details** (`TTT-E2E` drops to `0.03–0.06` on `128K` RULER Needle-in-a-Haystack vs full attention's `0.64–0.99`, §3.5 Table 2) and fold updates into dense parameters that still exhibit sequential forgetting (`~5–10` points in `ProCL`) without per-claim provenance. See [[02 - Research/Learning and Development/Literature Synthesis - Continual Learning and Parametric Adaptation]].
+- *Implication (proposal).* Multi-timescale consolidation in Elio should keep **explicit, model-independent provenance records as the authoritative knowledge state** ([[01 - Vision & Philosophy/Core Principles|Core Principles 6 and 10]]). Fine-tuning weights or adapters directly on unverified user corrections would bake conversational sycophancy into parameters and prevent targeted premise retraction ([[08 - Ideas & Questions/How Should Derived Beliefs Update When Upstream Premises Are Discredited?]]). If parametric adapters are ever used on local models, they should be treated strictly as disposable caches compiled from verified explicit records ([[08 - Ideas & Questions/Should Any Persistent Learning Live in Model Weights Rather Than Explicit Memory?]]).
+
 ## Open questions
 
 - What consolidation process improves future performance while preserving provenance and intellectual history?
@@ -63,5 +68,7 @@ A persistent knowledge system needs a process for turning interaction and experi
 - [[Temporal Knowledge]]
 - [[02 - Research/Cognitive Autonomy/Logic of Belief Revision - Hansson 2026]]
 - [[02 - Research/Memory and Context/Sleep-time Compute - Lin et al. 2025]]
+- [[02 - Research/Learning and Development/Literature Synthesis - Continual Learning and Parametric Adaptation]]
 - [[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence]]
 - [[07 - Decisions/ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers]]
+- [[08 - Ideas & Questions/Should Any Persistent Learning Live in Model Weights Rather Than Explicit Memory?]]

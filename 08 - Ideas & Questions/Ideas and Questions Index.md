@@ -2,7 +2,7 @@
 title: Ideas and Questions Index
 type: navigation
 status: active
-updated: 2026-12-06
+updated: 2026-12-08
 ---
 
 # Ideas and Questions
@@ -19,3 +19,4 @@ Promote an idea when it has a clear question, rationale and next step. Do not le
 - [[Can Context Selection Learn from Outcomes?]] — investigating.
 - [[Can an Agent Recognise Its Own Intellectual Biases?]] — seed.
 - [[How Should Derived Beliefs Update When Upstream Premises Are Discredited?]] — seed.
+- [[Should Any Persistent Learning Live in Model Weights Rather Than Explicit Memory?]] — seed.

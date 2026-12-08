@@ -34,6 +34,7 @@ Shared skills for every agent tool working in this repository. Each skill is a f
 | `moc-maintain` | Keep index notes and Maps of Content in sync with the notes that exist. |
 | `private-context` | Keep personal context in the Git-ignored `Private Notes/` and link to it from public notes. |
 | `implementation-spike` | Scope and record the smallest piece of code a research question actually needs. |
+| `sort-inbox` | Triage, split, verify, reframe and file raw notes from `98 - Unsorted Inbox/` into their canonical homes. |
 
 ## Adding a skill
 

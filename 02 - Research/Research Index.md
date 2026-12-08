@@ -2,7 +2,7 @@
 title: Research Index
 type: navigation
 status: active
-updated: 2026-12-06
+updated: 2026-12-08
 ---
 
 # Research Index
@@ -13,6 +13,7 @@ Research notes should distinguish source claims, evidence, interpretation and im
 
 - [[Cognitive Autonomy/Literature Synthesis - Sycophancy and Belief Revision|Literature Synthesis - Sycophancy and Belief Revision]]: Priority 1 grounding.
 - [[Memory and Context/Literature Synthesis - Context Selection and Memory Revision|Literature Synthesis - Context Selection and Memory Revision]]: Priority 2 grounding.
+- [[Learning and Development/Literature Synthesis - Continual Learning and Parametric Adaptation|Literature Synthesis - Continual Learning and Parametric Adaptation]]: depth recurrence, test-time training, continual LoRA and parametric wake/sleep vs explicit memory.
 - [[Literature Synthesis - Persistent Agency Prior Art]]: background and related-work review across memory, autonomy, architecture, identity and values, and the integration gap it leaves for Elio.
 
 ## Research areas
