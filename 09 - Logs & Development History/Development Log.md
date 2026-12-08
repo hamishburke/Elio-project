@@ -2,7 +2,7 @@
 title: Development Log
 type: log
 status: active
-updated: 2026-12-06
+updated: 2026-12-08
 ---
 
 # Development Log
@@ -59,3 +59,11 @@ Until 2026-12-06 research sessions were logged separately in a Research Log. Its
   - Documented that the context corpus makes provenance decide the trap by construction, and that the persistence `qwen` data come from mixed harness versions.
   - Relabelled pilot results as observations and hypotheses rather than findings or design constraints.
 - Consolidated duplicated content so each topic has one canonical place ([[07 - Decisions/ADR-0007 - One Canonical Place per Topic|ADR-0007]], at the user's request). Rewrote the README. Extended the canonical-owner and folder-role tables in [[00 - Start Here/Vault Conventions]]. Merged the Research Log into this log, and the research note on objective-sensitive context selection into [[06 - Knowledge & Memory/Context Selection]]. Removed Agent Onboarding, Vault Inventory and four empty implementation stubs. Replaced restated experiment figures in summary notes with links. No experimental claims or foundational notes changed.
+
+## 2026-12-08
+
+- Added the `sort-inbox` skill (`.agents/skills/sort-inbox/SKILL.md`), registered it in `.agents/skills/README.md`, and added `98 - Unsorted Inbox/README.md` so the staging folder remains tracked in Git when empty.
+- Ran `sort-inbox` on `98 - Unsorted Inbox/Continual Learning in LLMs.md`, decomposing, verifying against primary texts and reframing its contents across the vault before clearing the raw inbox file:
+  - Added 8 primary-source-verified literature notes and a synthesis ([[02 - Research/Learning and Development/Literature Synthesis - Continual Learning and Parametric Adaptation]]) in `02 - Research/Learning and Development/`, correcting secondary-summary conflations (including `TTT-E2E`'s `0.03–0.06` `128K` Needle-in-a-Haystack recall drop, `In-Place TTT`'s document-boundary fast-weight reset, `ProCL`'s static single-adapter inference merge, `Titans`' frozen pretraining prefix terminology, and `Language Models Need Sleep`'s sparse-MoE upward-distillation mechanism; flagged `Test-Time Compiled Loops` as `unverified`).
+  - Updated [[06 - Knowledge & Memory/Memory Consolidation and Revision]] and [[08 - Ideas & Questions/What Does Continuous Runtime Mean?]] to contrast explicit provenance-bearing consolidation with lossy, checkpoint-coupled parametric updates, and captured [[08 - Ideas & Questions/Should Any Persistent Learning Live in Model Weights Rather Than Explicit Memory?]] to hold the compiled-adapter question and wake/sleep LoRA evaluation sketch.
+  - Updated [[02 - Research/Research Index]], [[02 - Research/Learning and Development/Research Index]] and [[08 - Ideas & Questions/Ideas and Questions Index]]. No foundational files changed.
