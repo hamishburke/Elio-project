@@ -170,6 +170,6 @@ Slice 1 is small: a record schema, a validator with six rules, a context rendere
 
 ## Dependencies
 
-- A decision on [[07 - Decisions/ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers|ADR-0006]]. This proposal assumes its ledger representation and estimand.
+- [[07 - Decisions/ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers|ADR-0006]], accepted 2026-12-10. This proposal assumes its ledger representation and estimand.
 - The values corollary (C10) is a suggestion from the values synthesis, not an accepted principle. Invariant 4 does not depend on it being adopted, but it is motivated by it.
 - An ADR to accept, amend or reject this proposal, and a separate decision on whether slice 1 is built as an Elio-owned component or on an existing memory framework.
