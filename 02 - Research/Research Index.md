@@ -2,7 +2,7 @@
 title: Research Index
 type: navigation
 status: active
-updated: 2026-12-08
+updated: 2026-12-10
 ---
 
 # Research Index
@@ -14,6 +14,10 @@ Research notes should distinguish source claims, evidence, interpretation and im
 - [[Cognitive Autonomy/Literature Synthesis - Sycophancy and Belief Revision|Literature Synthesis - Sycophancy and Belief Revision]]: Priority 1 grounding.
 - [[Memory and Context/Literature Synthesis - Context Selection and Memory Revision|Literature Synthesis - Context Selection and Memory Revision]]: Priority 2 grounding.
 - [[Learning and Development/Literature Synthesis - Continual Learning and Parametric Adaptation|Literature Synthesis - Continual Learning and Parametric Adaptation]]: depth recurrence, test-time training, continual LoRA and parametric wake/sleep vs explicit memory.
+- [[Autonomous Systems/Literature Synthesis - Self-Initiated Activity and Intention Persistence|Literature Synthesis - Self-Initiated Activity and Intention Persistence]]: Priority 3 grounding; BDI commitment, intrinsic motivation and long-horizon agent failures.
+- [[Value Learning/Literature Synthesis - Value Formation, Stability and Revision|Literature Synthesis - Value Formation, Stability and Revision]]: Priority 4 grounding; emergent value structure, alignment faking, emergent misalignment and reflective equilibrium.
+- [[Learning and Development/Literature Synthesis - Exposure Order and Path Dependence|Literature Synthesis - Exposure Order and Path Dependence]]: in-context, memory-mediated and parametric order effects, for the exposure-order experiment.
+- [[Language Models/Literature Synthesis - Iterative Refinement of Working State|Literature Synthesis - Iterative Refinement of Working State]]: diffusion language models and self-refinement; refinement without an external check is unreliable.
 - [[Literature Synthesis - Persistent Agency Prior Art]]: background and related-work review across memory, autonomy, architecture, identity and values, and the integration gap it leaves for Elio.
 
 ## Research areas

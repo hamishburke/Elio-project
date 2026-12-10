@@ -3,7 +3,7 @@ title: Experiment - Self-Initiated Activity
 type: experiment
 status: seed
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-10
 tags:
   - agency
   - autonomy
@@ -30,5 +30,13 @@ Can an agent use a persistent set of objectives and current state to decide whet
 - Can it decide that no action is warranted?
 - Does it recognise when it needs user input?
 - Does it respect external permissions and budgets?
+
+## Literature (added 2026-12-10)
+
+Prior art is reviewed in [[02 - Research/Autonomous Systems/Literature Synthesis - Self-Initiated Activity and Intention Persistence]]. Its design suggestions are proposals, not accepted changes:
+
+- Vary trigger policy (fixed interval, event filter, both) against rate of world change and evaluation cost.
+- Score decisions not to act (precision, recall, false-alarm rate).
+- Code premature abandonment, repetition, unwarranted action and false beliefs about objective state separately.
 
 This is an initial experiment seed, not a defined protocol.
