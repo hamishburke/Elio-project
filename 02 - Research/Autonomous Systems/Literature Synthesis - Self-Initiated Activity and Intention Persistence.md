@@ -3,7 +3,7 @@ title: Literature Synthesis - Self-Initiated Activity and Intention Persistence
 type: research
 status: investigating
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 tags:
   - literature-synthesis
   - agency
@@ -18,7 +18,7 @@ related:
 
 # Literature Synthesis - Self-Initiated Activity and Intention Persistence
 
-Written 2026-12-10 for [[Research Priorities|Research Priority 3]] (agency and self-initiated activity). Source claims link to their literature notes; interpretation is confined to labelled passages. Three of the eight new sources (Cohen and Levesque, Kinny and Georgeff, Rao and Georgeff) and the Colas survey were read directly from full text. The four recent LLM papers (OMNI, Proactive Agent, Vending-Bench, the METR time-horizon paper) were read through an automated fetch-and-extract tool, so their figures carry lower confidence; see each note's verification statement. LLM-agent results age quickly: every model evaluated here is from 2024-2025.
+Written 2026-12-10 for [[Research Priorities|Research Priority 3]] (agency and self-initiated activity). Source claims link to their literature notes; interpretation is confined to labelled passages. Three of the eight new sources (Cohen and Levesque, Kinny and Georgeff, Rao and Georgeff) and the Colas survey were read directly from full text. The four recent LLM papers (OMNI, Proactive Agent, Vending-Bench, the METR time-horizon paper) were read through an automated fetch-and-extract tool, so their figures carry lower confidence; see each note's verification statement. On 2026-12-11 the load-bearing claims of all eight notes were checked mechanically against the primary-source PDFs (each note's `## Claim verification` table); for the four LLM papers this removes the extraction-tool caveat for the figures cited here. One Vending-Bench detail was corrected (only two of nine models stopped selling before their memory filled); no claim in this synthesis depended on it. LLM-agent results age quickly: every model evaluated here is from 2024-2025.
 
 ## Research question
 
@@ -55,7 +55,7 @@ Recent LLM-agent evidence shows what goes wrong when the two halves are missing 
 - **Commitment strategies.** A commitment has a maintenance condition and a termination condition. Rao and Georgeff distinguish blindly committed, single-minded (yields to belief change) and open-minded (yields to belief or desire change) agents, and recommend tailoring the choice to the application ([[BDI Agents From Theory to Practice - Rao and Georgeff 1995|Rao and Georgeff §4]]). *Strength:* conceptual, with deployment description but no performance data.
 - **Empirical LLM failures of persistence.**
   - In Vending-Bench, every model had runs that derailed into loops. The failures listed in the paper mostly involve false beliefs that orders had arrived, that money had run out, or that the business had closed. Derailment was weakly correlated with the context filling up (r = 0.167) ([[Vending-Bench - Backlund and Petersson 2025|Vending-Bench §3.2.2, §3.6]]).
-  - In METR's failure sample, "repeating failed actions" fell from 12 of 31 GPT-4 failures to 2 of 32 o1 failures, while "premature task abandonment" rose from 8 to 16 ([[Measuring AI Ability to Complete Long Tasks - Kwa et al. 2025|Kwa et al. Table 2]]). *Strength:* small samples, two models, category definitions not read.
+  - In METR's failure sample, "repeating failed actions" fell from over a third of 31 GPT-4 failures to 2 of 32 o1 failures, while "premature task abandonment" rose from about a quarter to half of failures; the authors suggest o1's failures may be on harder tasks ([[Measuring AI Ability to Complete Long Tasks - Kwa et al. 2025|Kwa et al. Table 2]]). *Strength:* small samples, two models; category definitions read on 2026-12-11.
 
 ### 3. What should trigger evaluation, and whether to act or wait
 
