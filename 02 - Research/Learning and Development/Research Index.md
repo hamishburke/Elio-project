@@ -2,7 +2,7 @@
 title: Learning and Development Research
 type: navigation
 status: active
-updated: 2026-12-08
+updated: 2026-12-10
 ---
 
 # Learning and Development
@@ -12,6 +12,7 @@ Path dependence, developmental processes, continual learning and intellectual hi
 ## Syntheses
 
 - [[Literature Synthesis - Continual Learning and Parametric Adaptation]]: compares depth recurrence, test-time training (fast weights), continual LoRA adaptation and parametric wake/sleep consolidation against explicit memory (2026-12-08).
+- [[Literature Synthesis - Exposure Order and Path Dependence]]: in-context, memory-mediated and parametric order effects, with implications for the Exposure Order experiment (2026-12-10).
 
 ## Literature
 
@@ -28,6 +29,20 @@ Continual fine-tuning, self-editing and parametric sleep
 - [[Self-Adapting Language Models (SEAL) - Zweiger et al. 2025]]: RL-trained synthetic implication "self-edits" applied via LoRA SFT; outperforms raw-passage SFT on closed-book QA while exhibiting sequential forgetting.
 - [[Program Memory LoRA (ProCL) - Le and Venkatesh 2026]]: attention-routed LoRA program slots with reference anchoring and EMA consolidation into a single inference adapter.
 - [[Language Models Need Sleep - Behrouz et al. 2026]]: periodic offline MoE parameter expansion, upward self-distillation (*Self-Knowledge Seeding*), and random-expert synthetic *Dreaming*.
+
+Exposure order and path dependence (in context)
+- [[Premise Order Effects in Reasoning - Chen et al. 2024]]: reordering equivalent premises cuts reasoning accuracy by over 30%; proof-order presentation is best.
+- [[Serial Position Effects - Guo and Vosoughi 2025]]: primacy is the most common serial position effect across models and tasks; prompt mitigations are unreliable.
+- [[Evidence Integration and Order Effects - Kawada and Kellis 2026]]: sequential evidence does not commute; later messages weigh more; a prior-weight model unifies primacy, recency and lock-in.
+- [[Instruction Drift in Dialogs - Li et al. 2024]]: an initial system frame decays within eight dialogue rounds as attention to it falls.
+
+Exposure order and path dependence (self-generated history)
+- [[Sequential Anchoring in Decisions (BiasBuster) - Echterhoff et al. 2024]]: the model's own earlier decisions anchor later ones; all-at-once review changes many decisions.
+
+Exposure order and path dependence (training)
+- [[Curriculum Learning - Bengio et al. 2009]]: easy-to-hard training order improves generalisation and appears to reach different local minima.
+- [[Factual Knowledge Acquisition in Pretraining - Chang et al. 2024]]: facts accumulate per exposure and are forgotten by a power law since the last exposure.
+- [[Loss of Plasticity - Dohare et al. 2024]]: long continual training erodes learnability itself; injecting diversity preserves it.
 
 ## Related
 
