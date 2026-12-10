@@ -3,7 +3,7 @@ title: "Large Language Diffusion Models (LLaDA) - Nie et al. 2025"
 type: literature
 status: investigating
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 authors: [Shen Nie, Fengqi Zhu, Zebin You, Xiaolu Zhang, Jingyang Ou, Jun Hu, Jun Zhou, Yankai Lin, Ji-Rong Wen, Chongxuan Li]
 year: 2025
 doi: 10.48550/arXiv.2502.09992
@@ -43,6 +43,21 @@ Do the core capabilities of large language models, such as scaling, in-context l
 - **After SFT (Table 2)** LLaDA 8B Instruct trails LLaMA3 8B Instruct (which also had RL) on GSM8K (`69.4` vs `78.3`) and MMLU (`65.5` vs `68.4`).
 - **Reversal (§3.3, Table 4).** On 496 Chinese poem sentence pairs, LLaDA 8B Instruct scores `51.8` forward and `45.6` reversal. GPT-4o (2024-08-06) scores `82.7` / `34.3`. LLaDA is far behind going forward but ahead on reversal.
 - **Remasking ablation (Appendix B, Table 9).** Low-confidence remasking consistently beats random remasking (e.g. `70.0` vs `21.3` on one GSM8K setting).
+
+## Claim verification
+
+Checked on 2026-12-11 against `pdftotext -layout` text of the arXiv v3 PDF (the layout mode keeps table rows intact). `...` marks omitted text or cells. A first blind-judge pass (2026-12-11) judged C1–C3, C7 and C8 `unresolved` because the passages did not by themselves name the dataset, condition or table columns; those passages were lengthened to include captions, headers or the sentence naming the subject, and directions were aligned to the judge's definitions. A second, independent blind pass (2026-12-11) agreed with every row.
+
+| Claim ID | Claim | Locator | Verbatim passage | Support | Direction |
+|---|---|---|---|---|---|
+| C1 | Among pre-trained (base) models in Table 1, LLaDA 8B scores 65.9 vs LLaMA3 8B's 65.4 on MMLU, 70.3 vs 48.7 on GSM8K and 35.4 vs 34.8 on HumanEval. | Table 1 | Table 1: Benchmark Results of Pre-trained LLMs. ... LLaDA 8B∗ LLaMA3 8B∗ LLaMA2 7B∗ ... MMLU 65.9 (5) 65.4 (5) ... GSM8K 70.3 (4) 48.7 (4) ... HumanEval 35.4 (0) 34.8 (0) | supports | positive |
+| C2 | Among pre-trained (base) models in Table 1, LLaDA 8B is weaker than LLaMA3 8B on BBH (49.7 vs 62.1) and Hellaswag (70.5 vs 79.1). | Table 1 | Table 1: Benchmark Results of Pre-trained LLMs. ... LLaDA 8B∗ LLaMA3 8B∗ LLaMA2 7B∗ ... BBH 49.7 (3) 62.1 (3) ... Hellaswag 70.5 (0) 79.1 (0) | supports | negative |
+| C3 | Among post-trained models in Table 2, LLaDA 8B (SFT only) trails LLaMA3 8B (SFT and RL) on MMLU (65.5 vs 68.4) and GSM8K (69.4 vs 78.3). | Table 2 | Table 2: Benchmark Results of Post-trained LLMs. LLaDA only employs an SFT procedure, while other models have extra reinforcement learning (RL) alignment. ... LLaDA 8B∗ LLaMA3 8B∗ LLaMA2 7B∗ ... Post-training SFT SFT+RL ... MMLU 65.5 (5) 68.4 (5) ... GSM8K 69.4 (4) 78.3 (4) | supports | negative |
+| C4 | On 496 Chinese poem sentence pairs, LLaDA 8B Instruct scores 51.8 forward and 45.6 reversal, against 82.7 and 34.3 for GPT-4o. | §3.3, Table 4 | we construct a dataset of 496 famous Chinese poem sentence pairs. ... Forward Reversal ... GPT-4o (2024-08-06) 82.7 34.3 ... LLaDA-8B Instruct 51.8 45.6 | supports | mixed |
+| C5 | On GSM8K, low-confidence remasking scores 70.0 against 21.3 for random remasking. | Appendix B, Table 9 | BBH GSM8K Math HumanEval MBPP Random Remasking 32.1 21.3 ... Low-confidence Remasking 45.0 70.0 | supports | positive |
+| C6 | In the low-confidence remasking sampler, an already-unmasked position keeps its token and is given confidence 1, and the least-confident positions are the ones remasked. | Appendix A, Algorithm 5 | if rti ̸= M then ... r0i = rti , ci = 1 ... the nun positions with the least confidence are selected for remasking | supports | not_directional |
+| C7 | LLaDA 8B was pretrained from scratch on 2.3 trillion tokens using 0.13 million H800 GPU hours, then fine-tuned on 4.5 million pairs. | §1 | In particular, LLaDA 8B was pre-trained from scratch on 2.3 trillion tokens using 0.13 million H800 GPU hours, followed by SFT on 4.5 million pairs. | supports | not_directional |
+| C8 | The authors state that LLaDA's integration into agent-based systems is not fully understood. | §5 | In addition, LLaDA's ability to process multi-modal data remains unexplored. Its impact on prompt tuning techniques [96] and integration into agent-based systems [97, 98] is still not fully understood. | supports | not_directional |
 
 ## Limitations
 

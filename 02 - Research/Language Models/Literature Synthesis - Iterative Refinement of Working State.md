@@ -3,7 +3,7 @@ title: "Literature Synthesis - Iterative Refinement of Working State"
 type: research
 status: investigating
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 tags:
   - language-models
   - diffusion-language-models
@@ -43,11 +43,11 @@ The question came from an unsorted research note ("Diffusion-Based Refinement of
 |---|---|---|
 | Discrete diffusion can use uniform, embedding-NN or absorbing (mask) corruption | [[D3PM - Austin et al. 2021|D3PM]] §3 | Research finding (formal) |
 | On text, mask/absorbing corruption performed best; embedding-NN corruption was a negative result; all variants trailed autoregressive models | D3PM §5, Tables 1–2 | Research finding (2021 scale) |
-| A diffusion LM can produce a CoT rationale in parallel; on simple arithmetic it reaches 100% with 1–2 steps; on GSM8K fine-tuned SEDD-medium reaches 53.5% vs GPT-2-medium CoT 43.9% | [[Diffusion of Thought (DoT) - Ye et al. 2024|DoT]] Table 1 | Research finding (small models, task-specific training) |
+| A diffusion LM can produce a CoT rationale in parallel; on simple arithmetic it reaches 100% with 1–2 steps; on GSM8K fine-tuned SEDD-medium reaches 53.5% vs GPT-2-medium CoT 43.9% (a baseline DoT takes from the implicit CoT paper and re-validates, not a new DoT result) | [[Diffusion of Thought (DoT) - Ye et al. 2024|DoT]] Table 1 | Research finding (small models, task-specific training) |
 | Earlier reasoning steps can be corrected in light of later ones during denoising | DoT §4.6, Table 3 | Qualitative cases only |
 | Outcome-reward RL over the whole denoising trajectory improves math and code (LLaDA GSM8K 78.3 → 88.1) | [[Diffusion Chain of Lateral Thought (DCoLT) - Huang et al. 2025|DCoLT]] Table 2 | Research finding (verifiable-reward tasks only) |
 | Masked diffusion at 8B is competitive with autoregressive LLMs on several benchmarks; its default sampler never re-masks committed tokens | [[Large Language Diffusion Models (LLaDA) - Nie et al. 2025|LLaDA]] Tables 1–2, Algorithm 5 | Research finding; observed in algorithm |
-| Same-model feedback–refine loops strongly improve preference and coverage tasks but barely change math (GPT-4 92.9 → 93.1); 94% of failures are critic errors | [[Self-Refine - Madaan et al. 2023|Self-Refine]] Table 1, §4 | Research finding |
+| Same-model feedback–refine loops strongly improve preference and coverage tasks but barely change math (GPT-4 92.9 → 93.1); in 35 analysed failures, 33% + 61% were traced to the feedback and 6% to the refiner. The paper's claim that an external correctness signal yields "5%+" math gains is not borne out by its own Table 9 (+4.8, +1.4, +0.7) | [[Self-Refine - Madaan et al. 2023|Self-Refine]] Table 1, §4 | Research finding |
 | Intrinsic self-correction lowers reasoning accuracy across benchmarks; apparent gains came from oracle labels, under-specified initial prompts or extra samples | [[LLMs Cannot Self-Correct Reasoning Yet - Huang et al. 2024|Huang et al. 2024]] Tables 2–3, 7–8 | Research finding (2023 models) |
 | Verbal reflections stored in memory can improve later trials | [[02 - Research/Autonomous Systems/Reflexion - Shinn et al. 2023|Reflexion]] (existing note) | Research finding; Huang et al. note that its HotpotQA setup uses oracle labels |
 | An offline agent that rewrites a context memory block before queries arrive cuts the test-time tokens needed at low budgets, but standard inference wins at high budgets, and on SWE-Features broad offline exploration reduced precision | [[02 - Research/Memory and Context/Sleep-time Compute - Lin et al. 2025|Sleep-time Compute]] (existing note) | Research finding; the closest verified analogue to "a separate process refining a working state", and its prompt instructs "newest wins" replacement |
@@ -67,7 +67,7 @@ These were not given literature notes. Each line records how far it was verified
 
 ## Method and context
 
-This synthesis decomposes a single unsorted note. Six primary texts were read in full (PDF) on 2026-12-10. The other citations were checked at landing-page or abstract level, as listed above. No systematic search for "external refiner of agent working state" work was done. Coverage is therefore what the unsorted note cited, plus one counter-evidence paper (Huang et al. 2024) that the sorting agent added.
+This synthesis decomposes a single unsorted note. Six primary texts were read in full (PDF) on 2026-12-10. On 2026-12-11 each of their literature notes gained a `## Claim verification` table checked mechanically against the PDF text with `scripts/verify_literature_claims.py`. The other citations were checked at landing-page or abstract level, as listed above. No systematic search for "external refiner of agent working state" work was done. Coverage is therefore what the unsorted note cited, plus one counter-evidence paper (Huang et al. 2024) that the sorting agent added.
 
 ## Limitations
 
