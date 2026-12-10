@@ -9,9 +9,10 @@ description: Check the Elio vault's integrity and privacy with scripts/vault_che
 
 ```bash
 python3 scripts/vault_check.py
+python3 -m unittest discover -s scripts -p "test_*.py" -v
 ```
 
-Options: `--staged` (pre-commit mode: also scans staged content for secrets and Private Notes paths), `--strict` (warnings become errors), `--quiet` (errors only). The same script runs in the pre-commit hook (`.githooks/pre-commit`) and in CI (`.github/workflows/vault-checks.yml`).
+Options: `--staged` (pre-commit mode: also scans staged content for secrets and Private Notes paths), `--strict` (warnings become errors), `--quiet` (errors only). Both commands run in the pre-commit hook (`.githooks/pre-commit`) and in CI (`.github/workflows/vault-checks.yml`). For primary-source checks on a literature note, also run `python3 scripts/verify_literature_claims.py "<note.md>" --source "<paper.pdf|html|txt>"`.
 
 ## Fixing errors
 

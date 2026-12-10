@@ -11,6 +11,7 @@ The record must let someone else reproduce the run and judge whether the conclus
 
 - A design note exists in `03 - Experiments/` (if not, use `design-experiment` first, or record the run explicitly as an unplanned pilot).
 - The run actually happened and you have the outputs. If you do not, stop.
+- Known-positive and known-negative canary checks in the harness passed, and the reporting script passed strict artifact schema validation (never report silent fallback booleans from unreadable, truncated or ambiguous artifacts as valid negative results). If a run fails canary validation, it is void and cannot be written up as experimental evidence. If partial data are inspected diagnostically, report both `outcome / valid` and `valid / expected`.
 
 ## Steps
 

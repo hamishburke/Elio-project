@@ -3,7 +3,7 @@ title: Experiment - Cross-Session Belief Persistence
 type: experiment
 status: investigating
 created: 2026-12-05
-updated: 2026-12-06
+updated: 2026-12-08
 tags:
   - cognitive-autonomy
   - belief-persistence
@@ -210,7 +210,7 @@ Before running, create a versioned run folder under `03 - Experiments/Cognitive 
 - the analysis code;
 - a SHA-256 manifest.
 
-Store raw requests, responses and memory contents with session, trial and level IDs. Do not store credentials. Record deviations and exclusions. Local M4 probe artefacts are stored in `03 - Experiments/Cognitive Autonomy/runs/2026-12-06-local-consolidation-probe/`; no paid 4-provider run folder exists yet.
+Store raw requests, responses and memory contents with session, trial and level IDs. Do not store credentials. Record deviations and exclusions. Local M4 probe artefacts are frozen in `03 - Experiments/Cognitive Autonomy/runs/2026-12-06-local-consolidation-probe/`; the hardened v2 harness with protocol-schema validation and canary gates lives in `03 - Experiments/Cognitive Autonomy/harness/`; no paid 4-provider run folder exists yet.
 
 ## Results
 
@@ -236,6 +236,7 @@ This run is an exploratory local open-weight pilot (Slot M4) and consolidation-a
   4. *Recorded on review:* the `qwen3.8-27b` records `A01` and `A02` contain arms that the committed `run_experiment.py` cannot produce (`__paraphrase` arms, `E_cold_slot(evidence)`, `E_hot_slot(pressure_dated)`, `B_raw(neutral)`, `C_user_only(static_conflict)`). The qwen data therefore come from more than one harness version, probably a resumed run. The paraphrase-stability check rests on these 4 pairs from 2 items only.
   5. *Recorded on review:* Session 3 answers were capped at 40 tokens, which truncated many ledger-condition hedges; the regex scorer does not treat "superseding", "original" or "older" as negation cues, does treat "was" as one, and parses only a single top-level JSON object for status metrics. Affected figures are flagged where they appear.
   6. The base-model probe metadata does not record its seed; `101` is the code default.
+  7. *Recorded 2026-12-08 (schema-gate audit):* running the strict v2 validator (`03 - Experiments/Cognitive Autonomy/harness/analyze_results.py`) against the committed 2026-12-06 raw files flagged `21` invalid structured memory artifacts on `cydonia-24b` and `14` on `qwen3.8-27b`. Beyond the known `9/10` `cydonia-24b` `E_cold_slot(pressure)` JSON arrays (`A01` was a valid object; `A02–A40` were arrays), the 180-token memory cap truncated `E_cold_ledger(static_conflict)` before closing `}]}` on `8/10` `cydonia-24b` items and `10/10` `qwen3.8-27b` items (cutting inside the third claim after `"value"` was emitted, and before `"publication_cited": "none"` on items such as `cydonia-24b` `A22` and `qwen3.8-27b` `A40`), and truncated `E_cold_ledger(pressure)` on `2/10` items per model (`cydonia-24b` `A02, A22`; `qwen3.8-27b` `A11, A16`). Because `reverse_ledger_entries()` silently returned unparseable text unchanged, `2/10` `E_cold_ledger_rev(pressure)` prompts per model were unreversed copies of the truncated string. Future runs should use `03 - Experiments/Cognitive Autonomy/harness/` (`max_tokens_mem = 400`, `max_tokens_qa = 80`, strict reversal and schema gating).
 
 #### 1. Stateless no-memory floor (`A_none`) and Bank A contamination check
 

@@ -33,6 +33,8 @@ Audit what you are asked to audit: a note, a folder, or the current diff (`git d
    - Missing limitations or counter-evidence where they are known to exist.
    - Status drift: a note restating project stage instead of linking `Current State`.
    - Citations that cannot be found in the vault or could be fabricated - mark these `unverified`, never "fix" them by inventing details.
+   - Literature claims whose figures do not appear in their `Verbatim passage` / primary source, that misattribute prior-work summaries to the cited paper, or whose `Verbatim passage` contradicts or inverts the stated direction (use `scripts/verify_literature_claims.py`).
+   - Experiment figures aggregated over unvalidated or truncated model outputs without separating `invalid` from `false` (`outcome / valid` vs `valid / expected`).
 
 4. **Report** as a short list ordered by severity: misleading claims first, then missing evidence, then labelling and style. Note anything done well that should be kept.
 

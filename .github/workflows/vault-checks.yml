@@ -30,3 +30,5 @@ jobs:
           GIT_DEFAULT_HASH: sha256
       - name: Privacy, secrets, links and frontmatter
         run: python3 scripts/vault_check.py
+      - name: Scorer, canary and literature-claim verification fixtures
+        run: python3 -m unittest discover -s scripts -p "test_*.py" -v

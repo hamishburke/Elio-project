@@ -8,4 +8,5 @@ if ! command -v python3 >/dev/null 2>&1; then
   echo "Install python3, or commit with --no-verify only after checking manually." >&2
   exit 1
 fi
-exec python3 "$repo_root/scripts/vault_check.py" --staged --quiet
+python3 "$repo_root/scripts/vault_check.py" --staged --quiet || exit 1
+exec python3 -m unittest discover -s "$repo_root/scripts" -p "test_*.py" -q
