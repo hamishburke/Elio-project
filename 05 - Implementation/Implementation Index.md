@@ -2,7 +2,7 @@
 title: Implementation Index
 type: navigation
 status: active
-updated: 2026-12-06
+updated: 2026-12-10
 ---
 
 # Implementation Index
@@ -12,6 +12,7 @@ This section tracks implementation status and future build plans. [[Current Impl
 - [[Current Implementation]]: what exists in code, with evidence. Nothing here counts as implemented unless it is listed there.
 - [[Roadmap]]: intended phases and their progress.
 - [[Testing and Evaluation]]: the software tests and behavioural evaluations the project will need.
+- [[Spike - Ledger Core Slice 1]]: the first implementation spike (2026-12-10), for the cross-session persistence experiment.
 
 ## When implementation starts
 
