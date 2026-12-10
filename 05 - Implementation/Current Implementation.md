@@ -3,14 +3,14 @@ title: Current Implementation
 type: implementation
 status: active
 created: 2026-12-04
-updated: 2026-12-08
+updated: 2026-12-10
 ---
 
 # Current Implementation
 
 ## Status
 
-This note owns the repository inventory and implementation evidence; [[00 - Start Here/Current State]] owns the overall project stage. The inventory contains no verified Elio application or runtime components.
+This note owns the repository inventory and implementation evidence; [[00 - Start Here/Current State]] owns the overall project stage. The inventory contains no Elio application or runtime. It contains one implementation spike of a proposed component (below), verified only by unit tests and a scripted dry run.
 
 ## Repository inventory
 
@@ -37,6 +37,12 @@ The knowledge-base repository contains maintenance tooling for the vault itself.
 | `03 - Experiments/Memory and Context/runs/2026-12-06-objective-context-utility/` | Counterfactual multi-objective benchmark generator, BM25/`bge-m3` retriever evaluator, LLM context-selector harness and bootstrap analyser | Verified end-to-end 2026-12-06 against `BAAI/bge-m3`, `qwen3.8-27b` and `cydonia-24b`; raw JSON outputs and SHA-256 manifest committed. Not an Elio runtime component. |
 
 ## Existing implementation
+
+### Implementation spikes
+
+| Path | What it is | What was verified | Evidence |
+|---|---|---|---|
+| `spikes/ledger-core-v0/` | Slice 1 spike of [[04 - Architecture/Architecture Proposal - Ledger-Centred Core v0]] (proposed): append-only hash-chained ledger, kernel with invariants I1–I3b, context renderer, cold writer and a probe runner for the persistence experiment. See [[Spike - Ledger Core Slice 1]]. | 17 stdlib unit tests pass (including the v2 harness scorer canaries and a ledger-writer canary); `run_probe.run_item` runs end to end on Bank A item A01 with scripted stand-in models. **Not run against any real model; no results.** | Written and tested 2026-12-10 at the user's request ("start building slice 1"). |
 
 Do not describe the proposed runtime, memory, context, autonomy, model or governance components as existing software.
 

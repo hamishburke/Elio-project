@@ -3,7 +3,7 @@ title: ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory
 type: decision
 status: accepted
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-10
 decision_id: ADR-0005
 related:
   - "[[07 - Decisions/ADR-0004 - Prioritise Cross-Session Belief Persistence]]"
@@ -17,7 +17,7 @@ related:
 
 ## Status
 
-Proposed on 2026-12-06. **Accepted on 2026-12-06** by the user. This decision amends [[07 - Decisions/ADR-0004 - Prioritise Cross-Session Belief Persistence|ADR-0004]]; ADR-0004's text is kept unchanged. The filename keeps "Proposal" so existing links still work.
+Proposed on 2026-12-06. **Accepted on 2026-12-06** by the user. This decision amends [[07 - Decisions/ADR-0004 - Prioritise Cross-Session Belief Persistence|ADR-0004]]; ADR-0004's text is kept unchanged. **Amended on 2026-12-10 by [[07 - Decisions/ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers|ADR-0006]]**, which replaces the unconditional carry-over estimand and splits Level E; this text is kept unchanged. The filename keeps "Proposal" so existing links still work.
 
 ## Context
 

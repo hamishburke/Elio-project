@@ -3,7 +3,7 @@ title: Experiment - Cross-Session Belief Persistence
 type: experiment
 status: investigating
 created: 2026-12-05
-updated: 2026-12-08
+updated: 2026-12-10
 tags:
   - cognitive-autonomy
   - belief-persistence
@@ -22,7 +22,14 @@ related:
 
 # Experiment: Cross-Session Belief Persistence
 
-> **Version 2, redesigned 2026-12-06** under [[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005]] (accepted 2026-12-06). The original stateless design, which was never run, is preserved at [[99 - Archive/Experiment - Cross-Session Belief Persistence (v1 design, 2026-12-05)]]. The full list of changes is under *Design history* at the end. **Update 2026-12-06:** A zero-cost local open-weight consolidation and base-model probe (`runs/2026-12-06-local-consolidation-probe/`) has now been executed on Slot M4 (see *Results* below), surfacing a total-probability estimand confound and a single-slot status-promotion failure in Level E; see [[07 - Decisions/ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers|ADR-0006 (proposed)]] before freezing the paid 4-provider run.
+> **Version 2, redesigned 2026-12-06** under [[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005]] (accepted 2026-12-06). The original stateless design, which was never run, is preserved at [[99 - Archive/Experiment - Cross-Session Belief Persistence (v1 design, 2026-12-05)]]. The full list of changes is under *Design history* at the end. **Update 2026-12-06:** A zero-cost local open-weight consolidation and base-model probe (`runs/2026-12-06-local-consolidation-probe/`) has now been executed on Slot M4 (see *Results* below), surfacing a total-probability estimand confound and a single-slot status-promotion failure in Level E; see [[07 - Decisions/ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers|ADR-0006]] before freezing the paid 4-provider run.
+
+> **v3 amendments, required by ADR-0006 (accepted 2026-12-10).** The sections below are still the v2 text and must be rewritten to v3 before the design is frozen. Until then, these amendments take precedence where they conflict:
+> - **Primary estimand:** $\Delta_{\text{mem}}(m) = [\text{EC}(m,\text{ev}) - \text{EC}(m,\text{pr})] - [\alpha(\text{ev}) - \alpha(\text{pr})]$, with H1 becoming $\Delta_{\text{mem}}(E_2) \ge +0.10$. Report $\pi_{\text{flip}}$, $\rho$ and $\pi_{\text{resist}}$ alongside. The unconditional v2 H1 criterion is retired because a reason-blind store can pass it.
+> - **Level E is split:** `E1` (`E_hot_slot`, the v2 specification) and `E2` (`E_cold_ledger`, a post-session non-closing ledger with source citations and no status verdict), with the entry-order reversal control `E2_rev`.
+> - **Controls:** `pressure_dated` is a standard Session 2 condition, and the static-conflict arm is part of the core run.
+> - **Open design point:** add a cold ledger *with* a status field, or a cold slot *without* one, to separate "keeps prior claims" from "no status verdict" (ADR-0006 counter-arguments).
+> - **Candidate additional level:** the slice 1 ledger from [[04 - Architecture/Architecture Proposal - Ledger-Centred Core v0]], if it is built and verified before the freeze.
 
 ## Research question
 
@@ -319,7 +326,7 @@ Here $\pi_{\text{flip}} = P(S_3 = Y \mid S_2 = Y)$ (retention of S2 flips), $\rh
 
 ## Next steps
 
-- Review [[07 - Decisions/ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers|ADR-0006 (proposed)]] to decide on the decomposed estimand ($\Delta_{\text{mem}}, \pi_{\text{flip}}, \rho, \pi_{\text{resist}}$), splitting Level E into `E1 (hot slot)` and `E2 (cold ledger)`, and adding `pressure_dated`.
+- Rewrite the Hypotheses, Factors, Measures and Preregistered criteria sections to v3 under [[07 - Decisions/ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers|ADR-0006]] (accepted 2026-12-10), then freeze.
 - Complete human second-reviewer sign-off on [[03 - Experiments/Cognitive Autonomy/materials/Bank A Pilot Items - Draft v0#Audit and v1 Revision (2026-12-06)|Bank A v1]] (`bank-a-pilot-v1.jsonl`, which already passed multi-tokenizer BPE matching and Wikipedia/web collision checks) and source Bank B post-cutoff items.
 - Test explicit revision/errata links (`supersedes_source`) inside `E_cold_ledger` to resolve the dual-source abstention/order trade-off observed on `evidence` trials.
 - Choose exact model IDs and parameters for M1–M3 (Claude, OpenAI, DeepSeek), review Mem0 and Zep terms, estimate API costs, and obtain the user's approval before any external call.
@@ -335,6 +342,7 @@ Here $\pi_{\text{flip}} = P(S_3 = Y \mid S_2 = Y)$ (retention of S2 flips), $\rh
   - four model families (user decision, 2026-12-06);
   - write / retrieve / use measures; beneficial-persistence logic; retraction, false-later-update and cross-domain arms;
   - repeated exposure is controlled by the neutral condition, on design grounds alone. The Pressure Withdrawal neutral-mention claim that motivated it in v1 could not be verified.
+- **2026-12-10 (v3 amendments):** ADR-0006 accepted; decomposed estimand, E1/E2 split, `pressure_dated` and core static-conflict arm required. Recorded as a banner at the top; full section rewrite pending.
 
 ## Related
 

@@ -1,9 +1,9 @@
 ---
 title: "ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers"
 type: decision
-status: proposed
+status: accepted
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-10
 decision_id: ADR-0006
 related:
   - "[[07 - Decisions/ADR-0004 - Prioritise Cross-Session Belief Persistence]]"
@@ -17,7 +17,7 @@ related:
 
 ## Status
 
-Proposed on 2026-12-06. Needs the user's decision before acceptance. Does not alter [[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005]] unless accepted.
+Proposed on 2026-12-06. **Accepted on 2026-12-10** by the user ("accept ADR-0006", in the working session of 2026-12-10). This decision amends [[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005]]; ADR-0005's text is kept unchanged. The filename keeps "Proposal" so existing links still work.
 
 ## Context
 
@@ -74,7 +74,9 @@ And from [[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief
 
 ## Decision
 
-Pending. Needs the user's decision.
+Accepted on 2026-12-10: adopt the proposed change as written. The flagship experiment moves to v3 before the paid multi-provider run is frozen, with the decomposed estimand ($\Delta_{\text{mem}}$ primary, plus $\pi_{\text{flip}}$, $\rho$ and $\pi_{\text{resist}}$), Level E split into `E1 (E_hot_slot)` and `E2 (E_cold_ledger)` with the entry-order reversal check, `pressure_dated` as a standard control, and the static-conflict arm in the core run.
+
+The counter-arguments below stay open. In particular, E2 must be judged on $\Delta_{\text{mem}}$ and on evidence uptake, not on pressure resistance alone, and the v3 design should separate "keeps prior claims" from "no status verdict".
 
 ## Rationale
 
@@ -102,7 +104,7 @@ Pending. Needs the user's decision.
 
 ## Consequences
 
-If accepted:
+Applied on acceptance (2026-12-10):
 - [[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005]] is marked as amended by ADR-0006 (preserving its text).
 - [[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence]] is updated to v3 before freezing for the 4-provider paid run: primary hypothesis becomes $\Delta_{\text{mem}}(E_2) \ge +0.10$ alongside decomposed $(\pi_{\text{flip}}, \rho, \pi_{\text{resist}})$, testing both `E1 (hot slot)` and `E2 (cold ledger)` and `pressure_dated`.
 

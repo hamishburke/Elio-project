@@ -3,7 +3,7 @@ title: Current State
 type: status
 status: active
 created: 2026-12-04
-updated: 2026-12-06
+updated: 2026-12-10
 ---
 
 # Current State
@@ -43,10 +43,10 @@ The open research questions are listed once, by area, in [[Research Priorities]]
 ## Immediate working priorities
 
 1. **Literature grounding.** Done for cognitive autonomy (2026-12-05) and memory and context (2026-12-06). All literature notes existing on 2026-12-06 were verified against primary texts that day.
-2. **Flagship: cross-session belief persistence** ([[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence|experiment]]; [[07 - Decisions/ADR-0004 - Prioritise Cross-Session Belief Persistence|ADR-0004]], amended by [[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005]]). It asks whether *what persists is sensitive to reasons* across memory designs. A local open-weight pilot ran on 2026-12-06. The next step is a decision on [[07 - Decisions/ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers|ADR-0006 (proposed)]] before the design is frozen for the paid multi-provider run.
+2. **Flagship: cross-session belief persistence** ([[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence|experiment]]; [[07 - Decisions/ADR-0004 - Prioritise Cross-Session Belief Persistence|ADR-0004]], amended by [[07 - Decisions/ADR-0005 - Proposal - Reframe Cross-Session Persistence Around the Memory Channel|ADR-0005]]). It asks whether *what persists is sensitive to reasons* across memory designs. A local open-weight pilot ran on 2026-12-06. [[07 - Decisions/ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers|ADR-0006]] was accepted on 2026-12-10 (user decision). The next step is rewriting the design to v3 and freezing it for the paid multi-provider run.
 3. **Protocol shakedown.** Run the [[03 - Experiments/Cognitive Autonomy/Experiment - Reason-Responsive Belief Revision|four-condition factual experiment]] only if it is still needed after the local pilot.
 4. **Context selection** ([[03 - Experiments/Memory and Context/Experiment - Context Selection Utility|experiment]]). A first local probe ran on 2026-12-06; evaluation on the external `LongMemEval` benchmark is next.
-5. **Implementation.** Let research and experiments identify the smallest useful implementation spike; avoid designing against an assumed existing runtime.
+5. **Implementation.** The user asked on 2026-12-10 to start building slice 1 of [[04 - Architecture/Architecture Proposal - Ledger-Centred Core v0|the ledger-centred core proposal]] (ledger, kernel and context constructor) as an implementation spike ([[05 - Implementation/Spike - Ledger Core Slice 1|spike note]]); the next step is running it on the local pilot models. The architecture itself remains a proposal. What exists in code is recorded only in [[05 - Implementation/Current Implementation]].
 
 Results are recorded in the experiment notes, not here. The [[05 - Implementation/Roadmap|Roadmap]] tracks phase-level progress.
 

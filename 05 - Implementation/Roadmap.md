@@ -3,7 +3,7 @@ title: Roadmap
 type: implementation
 status: proposed
 created: 2026-12-04
-updated: 2026-12-06
+updated: 2026-12-10
 ---
 
 # Roadmap
@@ -25,7 +25,7 @@ A research-led plan, not a commitment to implement every conceptual component. T
 - [ ] Evaluate provenance and revision handling. *(Started; see [[06 - Knowledge & Memory/Provenance and Confidence]].)*
 
 ## Phase 3: Initial implementation exploration
-- [ ] Use research and experiment results to define a narrow implementation question.
+- [ ] Use research and experiment results to define a narrow implementation question. *(Started 2026-12-10: [[Spike - Ledger Core Slice 1]], not yet run against a real model.)*
 - [ ] Decide whether an existing framework or a small Elio-owned component best tests it.
 - [ ] Prototype one validated capability, such as a persistent objective lifecycle, if justified.
 
