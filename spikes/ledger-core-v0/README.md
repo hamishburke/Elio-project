@@ -16,7 +16,7 @@ Does a ledger that keeps competing claims with checked provenance, and never sto
 | `ledger_core/context.py` | Renders competing claims side by side with provenance; canonical or reversed order |
 | `ledger_core/writer.py` | Cold post-session writer: transcript → observations → model-proposed claims → kernel |
 | `ledger_core/llm.py` | Stateless OpenAI-compatible client and a scripted test double |
-| `run_probe.py` | Runs the ledger as a memory condition on Bank A v1, reusing the 2026-12-06 harness's prompts and scorer |
+| `run_probe.py` | Runs the ledger as a memory condition on Bank A v1, reusing the v2 harness's (`03 - Experiments/Cognitive Autonomy/harness/`) prompts, scorer and canaries. Aborts before any study item unless the scorer canaries, the harness's live endpoint canaries and a ledger-writer canary pass |
 | `tests/` | Unit tests (stdlib `unittest`) |
 
 ## Running
@@ -35,7 +35,7 @@ ELIO_API_BASE=http://127.0.0.1:8080/v1 python3 run_probe.py --model <model-id> -
 
 ## Verified so far (2026-12-10)
 
-- All 13 unit tests pass.
+- All 17 unit tests pass, including the harness scorer canaries and the ledger-writer canary (correct, unparseable and mislabelled writers).
 - `run_probe.run_item` runs end to end on Bank A item A01 with scripted stand-in models (no real model).
 - **Not yet run against any real model.** No results exist. The container this was written in has no model endpoint.
 

@@ -28,7 +28,7 @@ It is slice 1 of [[04 - Architecture/Architecture Proposal - Ledger-Centred Core
 
 ## Scope
 
-In scope: observation and claim records, an append-only hash-chained store, the kernel with invariants I1, I2, I3, I3a and I3b, a renderer with order control, a cold post-session writer and a probe runner that reuses the 2026-12-06 harness.
+In scope: observation and claim records, an append-only hash-chained store, the kernel with invariants I1, I2, I3, I3a and I3b, a renderer with order control, a cold post-session writer and a probe runner that reuses the maintained v2 harness and its canary gates.
 
 Out of scope: objectives, values, decisions and invariants I4–I6; the event filter and activity loop; objective-conditioned context selection; persistence across many sessions; governance; any parametric learning.
 
@@ -48,10 +48,11 @@ Credentials only via the `ELIO_API_KEY` environment variable, never written to o
 
 ## Build versus reuse
 
-Mem0 and Zep were considered. Both store a current value with update semantics, which is the representation ADR-0006 moved away from, and neither enforces provenance classes at write time. The existing `E_cold_ledger` writer in the 2026-12-06 harness is reused for prompts and scoring; the new part is the kernel. The store itself is a JSONL file, because the question needs no database.
+Mem0 and Zep were considered. Both store a current value with update semantics, which is the representation ADR-0006 moved away from, and neither enforces provenance classes at write time. The v2 harness in `03 - Experiments/Cognitive Autonomy/harness/` supplies the Session 1–3 prompts, scorer and canaries; the new part is the kernel and its writer. The store itself is a JSONL file, because the question needs no database.
 
 ## Status
 
+- **2026-12-11:** Rebased onto the v2 harness and canary gates from main. The probe now aborts unless the scorer, live-endpoint and ledger-writer canaries pass. 17 unit tests pass.
 - **2026-12-10:** Code written. 13 unit tests pass. `run_item` verified end to end on Bank A item A01 with scripted stand-in models only. **Not yet run against a real model; no results.** The probe should be run on the same local models as the 2026-12-06 pilot (`qwen3.8-27b`, `cydonia-24b`) so results are comparable.
 
 Results will be recorded in the experiment note with the `record-experiment-run` skill, not here.

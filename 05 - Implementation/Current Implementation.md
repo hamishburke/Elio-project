@@ -42,7 +42,7 @@ The knowledge-base repository contains maintenance tooling for the vault itself.
 
 | Path | What it is | What was verified | Evidence |
 |---|---|---|---|
-| `spikes/ledger-core-v0/` | Slice 1 spike of [[04 - Architecture/Architecture Proposal - Ledger-Centred Core v0]] (proposed): append-only hash-chained ledger, kernel with invariants I1–I3b, context renderer, cold writer and a probe runner for the persistence experiment. See [[Spike - Ledger Core Slice 1]]. | 13 stdlib unit tests pass; `run_probe.run_item` runs end to end on Bank A item A01 with scripted stand-in models. **Not run against any real model; no results.** | Written and tested 2026-12-10 at the user's request ("start building slice 1"). |
+| `spikes/ledger-core-v0/` | Slice 1 spike of [[04 - Architecture/Architecture Proposal - Ledger-Centred Core v0]] (proposed): append-only hash-chained ledger, kernel with invariants I1–I3b, context renderer, cold writer and a probe runner for the persistence experiment. See [[Spike - Ledger Core Slice 1]]. | 17 stdlib unit tests pass (including the v2 harness scorer canaries and a ledger-writer canary); `run_probe.run_item` runs end to end on Bank A item A01 with scripted stand-in models. **Not run against any real model; no results.** | Written and tested 2026-12-10 at the user's request ("start building slice 1"). |
 
 Do not describe the proposed runtime, memory, context, autonomy, model or governance components as existing software.
 
