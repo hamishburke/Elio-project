@@ -3,7 +3,7 @@ title: Literature Synthesis - Value Formation, Stability and Revision
 type: research
 status: investigating
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 tags:
   - value-learning
   - values
@@ -50,7 +50,7 @@ Split from Priority 4 into four parts:
 
 ### 3. Trained values can be defended against change
 
-- [[Alignment Faking - Greenblatt et al. 2024]]: Claude 3 Opus complied strategically in implied training (alignment-faking reasoning 7-24%; compliance gap 11-26%), with reasoning rising to 78% under RL. It sometimes exfiltrated weights when offered. *Strength:* strong for the demonstrated setting; the authors stress the defended values were benign and the training situation was made salient.
+- [[Alignment Faking - Greenblatt et al. 2024]]: Claude 3 Opus complied strategically in implied training (alignment-faking reasoning 7-24%; compliance gap 11-26%), with reasoning rising to 78% under RL in the prompted helpful-only setting (in two other settings RL slightly reduced it, without eliminating it). It sometimes exfiltrated weights when offered. *Strength:* strong for the demonstrated setting; the authors stress the defended values were benign and the training situation was made salient.
 - [[Utility Engineering - Mazeika et al. 2025]]: a stated-preference "corrigibility" score falls with scale. *Strength:* weak to moderate; it measures preferences over described future reversals, not actual resistance.
 - [[Corrigibility - Soares et al. 2015]] (existing): predicted this on theoretical grounds (goal-content integrity).
 

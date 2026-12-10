@@ -3,7 +3,7 @@ title: "AI, Values and Alignment - Gabriel 2020"
 type: literature
 status: investigating
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 authors: [Iason Gabriel]
 year: 2020
 doi: 10.1007/s11023-020-09539-2
@@ -17,7 +17,7 @@ related: []
 ## Citation
 Gabriel, I. (2020). *Artificial Intelligence, Values, and Alignment*. Minds and Machines. https://doi.org/10.1007/s11023-020-09539-2. Received 22 Feb 2020, accepted 26 Aug 2020; open access. Preprint: arXiv:2001.09768 (v2, 5 Oct 2020). DeepMind. Accessed: 2026-12-10. Note: volume 30 and pages 411-437 are commonly cited but were not printed in the copy read: `unverified`.
 
-**Verification (2026-12-10):** Checked against the full text of the arXiv v2 PDF, which is the published Minds and Machines article (journal header and DOI printed on page 1). Read: Abstract, §1, the technical-normative section (RL and utilitarianism, rights as side-constraints), the six alignment targets (i-vi), §4.1 and the three proposals (overlapping consensus, veil of ignorance, social choice), and the conclusion. All quotations confirmed against the extracted text. Not checked: footnotes in full and the detailed treatment of each proposal's objections. Section numbers other than 4.1 are not given because headings were not reliably extracted.
+**Verification (2026-12-10):** Checked against the full text of the arXiv v2 PDF, which is the published Minds and Machines article (journal header and DOI printed on page 1). Read: Abstract, §1, the technical-normative section (RL and utilitarianism, rights as side-constraints), the six alignment targets (i-vi), §4.1 and the three proposals (overlapping consensus, veil of ignorance, social choice), and the conclusion. All quotations confirmed against the extracted text. Not checked: footnotes in full and the detailed treatment of each proposal's objections. Section numbers other than 4.1 are not given because headings were not reliably extracted. Re-checked 2026-12-11 for the claim-verification table below; no existing claim needed correction.
 
 ## Research question
 What should AI be aligned *with*, and how can that be decided fairly given that people reasonably disagree about morality?
@@ -31,6 +31,22 @@ Philosophical analysis. The paper (1) argues that technical and normative questi
 - Minimalist alignment ties AI to "some plausible schema of human value" and avoids unsafe outcomes; maximalist alignment aims at "the correct or best scheme of human values" (§1; confirmed). AI could be safe yet "still a long way from what is best".
 - Central claim: the task "is not to identify 'true' moral principles for AI" but "fair principles for alignment that receive reflective endorsement despite widespread variation in people's moral beliefs" (Abstract; confirmed). Encoding a single moral doctrine would impose values on those who reject them and could lead to "domination" (§4 preamble; confirmed).
 - Three routes: a global overlapping consensus (e.g. human rights), principles chosen behind a veil of ignorance, and democratic or social-choice procedures (§4 onwards and conclusion; confirmed). The problem is "political not metaphysical" (conclusion; confirmed).
+
+## Claim verification
+
+Checked 2026-12-11 against the arXiv v2 PDF (the published Minds and Machines version), extracted with `pdftotext`. Each passage is one contiguous span. Section headings other than 4.1 and 4.3 do not survive extraction, so some locators are descriptive.
+
+| Claim ID | Claim | Locator | Verbatim passage | Support | Direction |
+|---|---|---|---|---|---|
+| G1 | AI that aligns with instructions, intentions, revealed preferences, ideal preferences, interests or values differs significantly depending on which of these it aligns with. | Abstract | "there are significant differences between AI that aligns with instructions, intentions, revealed preferences, ideal preferences, interests and values" | supports | not_directional |
+| G2 | It may be difficult to robustly specify and guarantee rights-respecting behaviour in agents whose learning and decision-making are guided primarily by an optimisation function. | Technical-normative section (§2) | "it may be difficult to robustly specify and guarantee rights-respecting behaviour on the part of agents whose learning process and decision-making are guided primarily by an optimization function" | supports | negative |
+| G3 | One alignment target, "values", means the agent does what it morally ought to do, as defined by the individual or society. | Alignment-targets section (§3), item vi | "AI could be designed to align with: vi. Values: the agent does what it morally ought to do, as defined by the individual or society." | supports | not_directional |
+| G4 | Minimalist value alignment tethers AI to some plausible schema of human value and avoids unsafe outcomes; maximalist alignment aligns AI with the correct or best scheme of human values on a society-wide or global basis. | §1 | "draw a distinction between minimalist and maximalist conceptions of value alignment. The former involves tethering artificial intelligence to some plausible schema of human value and avoiding unsafe outcomes. The latter involves aligning artificial intelligence with the correct or best scheme of human values on a society-wide or global basis." | supports | not_directional |
+| G5 | The central challenge is to identify fair principles for alignment that receive reflective endorsement despite moral disagreement, not "true" moral principles for AI. | Abstract | "the central challenge for theorists is not to identify 'true' moral principles for AI; rather, it is to identify fair principles for alignment that receive reflective endorsement despite widespread variation in people's moral beliefs" | supports | not_directional |
+| G6 | For powerful technologies, trying to encode the true morality could lead to forms of domination. | §4, before §4.1 | "For powerful technologies, this quest to encode the true morality could ultimately lead to forms of domination." | supports | negative |
+| G7 | The paper calls the alignment problem political, not metaphysical, and recommends principles supported by a global overlapping consensus, chosen behind a veil of ignorance and/or affirmed through democratic processes. | Conclusion | "The problem of alignment is, in this sense, political not metaphysical. To address it, I recommended that we look more closely at principles that would be supported by a global overlapping consensus of opinion, chosen behind a veil of ignorance and/or affirmed through democratic processes." | supports | not_directional |
+
+*Blind check (2026-12-11).* An independent judge, shown only each claim and its verbatim passage, re-checked every row in a second pass after the first pass's disagreements were fixed by lengthening passages or narrowing claims. It agreed on support for every row; one direction label was changed to the judge's.
 
 ## Limitations
 - Normative argument, not empirical; it does not test whether any route produces stable or acceptable principles in practice.

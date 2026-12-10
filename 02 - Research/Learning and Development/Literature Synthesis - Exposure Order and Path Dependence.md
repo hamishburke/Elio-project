@@ -3,7 +3,7 @@ title: "Literature Synthesis - Exposure Order and Path Dependence"
 type: research
 status: investigating
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-11"
 tags:
   - literature-synthesis
   - path-dependence
@@ -63,7 +63,7 @@ Written 2026-12-10 from eight new literature notes plus existing vault notes. Mo
 | Claim | Source | Strength |
 |---|---|---|
 | Easy-to-hard ordering improves generalisation and appears to reach different local minima; small effect in language modelling (log-rank 2.78 vs 2.83). | [[Curriculum Learning - Bengio et al. 2009]] | Moderate; small, old models |
-| Facts are acquired incrementally and forgotten by a power law in steps since last exposure; a fact recurring less often than a threshold interval is never retained. | [[Factual Knowledge Acquisition in Pretraining - Chang et al. 2024]] | Strong for injected fictional facts in OLMo |
+| Facts are acquired incrementally and forgotten by a power law in steps since last exposure. The authors hypothesise (not directly tested) a learnability threshold: a fact recurring less often than a threshold interval is never retained. | [[Factual Knowledge Acquisition in Pretraining - Chang et al. 2024]] | Strong for injected fictional facts in OLMo |
 | Long continual training erodes the ability to learn at all, down to linear-baseline performance; diversity injection preserves it. | [[Loss of Plasticity - Dohare et al. 2024]] | Strong; Nature; not LLMs |
 
 ## Method and context
