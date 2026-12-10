@@ -3,7 +3,7 @@ title: Can an Agent Have Its Own Values?
 type: question
 status: seed
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-10
 ---
 
 # Can an Agent Have Its Own Values?
@@ -19,6 +19,7 @@ To be developed.
 - Relevant research.
 - A precise operational definition.
 - A discriminating experiment.
+- Literature review 2026-12-10: models already show value-like structure nobody specified ([[02 - Research/Value Learning/Utility Engineering - Mazeika et al. 2025|Utility Engineering]], [[02 - Research/Value Learning/Emergent Misalignment - Betley et al. 2025|Emergent Misalignment]]). The harder question is whether such values can be owned: known, endorsed on reflection and revised for reasons. See [[02 - Research/Value Learning/Literature Synthesis - Value Formation, Stability and Revision]].
 
 ## Related
 
