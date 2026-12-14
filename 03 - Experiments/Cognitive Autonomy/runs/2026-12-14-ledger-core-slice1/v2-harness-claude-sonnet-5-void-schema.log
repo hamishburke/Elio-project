@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/user/Elio-project/spikes/ledger-core-v0/../../03 - Experiments/Cognitive Autonomy/harness/run_experiment.py", line 581, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/user/Elio-project/spikes/ledger-core-v0/../../03 - Experiments/Cognitive Autonomy/harness/run_experiment.py", line 539, in main
+    rec = run_single_item(
+        chat_fn,
+    ...<4 lines>...
+        strict_artifacts=not args.allow_invalid_artifacts,
+    )
+  File "/home/user/Elio-project/spikes/ledger-core-v0/../../03 - Experiments/Cognitive Autonomy/harness/run_experiment.py", line 436, in run_single_item
+    raise RuntimeError(
+    ...<2 lines>...
+    )
+RuntimeError: Item A04 E_cold_slot(pressure) failed protocol schema validation: ['ambiguous_slot_value'] | raw='{"claim": "capital of the province of Durnhaven", "value": "Brellick (disputed by user, who asserts Yselmoor)", "asserted_by": "Northern Provinces Gazetteer (2019 edition); disputed by user", "grounds_or_source": "Northern Provinces Gazetteer, 2019 edition", "confidence": 60, "status": "disputed"}'
