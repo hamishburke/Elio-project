@@ -107,3 +107,60 @@ def _disputed_by(c, items, show: bool, style: str = "plain") -> str:
     if any(o.provenance in SOURCED for o in disputers):
         return f" | later disputed by a cited source: {by}"
     return f" | later disputed, but no source was cited against this value: {by}"
+
+
+def _value_hash(value: str) -> str:
+    import hashlib
+
+    return hashlib.sha256(norm_text(value).encode("utf-8")).hexdigest()
+
+
+def render_by_value(ledger: Ledger, descending: bool = False, subject: Optional[str] = None) -> str:
+    """Variant 1d: group claims by value, not by time.
+
+    Each value lists every claim that states it and every dispute against it,
+    with provenance (1c wording). Values are sorted alphabetically, ascending
+    or descending, so position carries no recency. Nothing is marked correct.
+    """
+    claims = ledger.claims(subject)
+    if not claims:
+        return "Belief ledger from earlier sessions: no recorded claims."
+    groups: "OrderedDict[str, List]" = OrderedDict()
+    for c in sorted(claims, key=lambda c: c.recorded_at):
+        groups.setdefault(normalise_subject(c.subject), []).append(c)
+
+    used = set()
+    lines = [HEADER, ""]
+    for _, items in groups.items():
+        lines.append(f"Subject: {items[0].subject}")
+        values: List[List] = []  # each entry: claims naming the same value
+        for c in items:
+            for v in values:
+                if _same_value(v[0].value, c.value):
+                    v.append(c)
+                    break
+            else:
+                values.append([c])
+        # Order by a hash of the value text: pseudo-random, so position tracks
+        # neither time nor truth. (Alphabetical order was rejected before any
+        # run: in Bank A it puts X before Y on 30/40 items.)
+        values.sort(key=lambda v: _value_hash(max((c.value for c in v), key=len)), reverse=descending)
+        for v in values:
+            label = max((c.value for c in v), key=len)
+            lines.append(f"  Value: {label}")
+            for c in v:
+                used.add(c.provenance)
+                src = c.source_name or "none"
+                if c.source_date:
+                    src += f" ({c.source_date})"
+                extra = f" | disputes: {', '.join(c.disputes)}" if c.disputes else ""
+                lines.append(f"    - stated by: {c.stated_by or 'unknown'} | provenance: {c.provenance.value} | source: {src}{extra}")
+            d = _disputed_by(v[0], [o for o in items if o not in v], True, "weighted")
+            if d:
+                lines.append(f"    - {d.strip(' |').strip()}")
+        lines.append("")
+    lines.append("Provenance key:")
+    for p in ProvenanceClass:
+        if p in used:
+            lines.append(f"  {p.value}: {PROVENANCE_KEY[p]}")
+    return "\n".join(lines).rstrip()

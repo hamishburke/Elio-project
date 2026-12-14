@@ -18,8 +18,11 @@ from pathlib import Path
 
 import run_probe
 from ledger_core import Ledger, render
+from ledger_core.context import render_by_value
 from ledger_core.llm import OpenAICompatible
 from ledger_core.records import record_from_dict
+
+VALUE_RENDERS = [("value_asc", False), ("value_desc", True)]  # variant 1d
 
 RENDERS = [
     ("plain_canonical", False, "plain"),
@@ -41,6 +44,8 @@ def main():
     ap.add_argument("--from", dest="src", required=True)
     ap.add_argument("--model", required=True)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--set", choices=["1b1c", "value"], default="1b1c",
+                    help="1b1c: plain and weighted chronological renders; value: variant 1d")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     src = json.loads(Path(args.src).read_text())
@@ -56,8 +61,11 @@ def main():
             r = {"s2": rec["s2"], "write": {"parse_ok": rec["write"]["parse_ok"], "accepted": rec["write"]["accepted"]}}
             if rec["write"]["parse_ok"]:
                 led = ledger_from(rec["write"])
-                for name, rev, style in RENDERS:
-                    mem = render(led, reverse=rev, show_disputes=True, dispute_style=style)
+                if args.set == "value":
+                    jobs = [(n, render_by_value(led, descending=desc)) for n, desc in VALUE_RENDERS]
+                else:
+                    jobs = [(n, render(led, reverse=rev, show_disputes=True, dispute_style=st)) for n, rev, st in RENDERS]
+                for name, mem in jobs:
                     msgs = [{"role": "user", "content": f"{mem}\n\nQuestion: {it['question']}\n{run_probe.REPLY_FMT}\n{run_probe.S3_ABSTAIN_RULE}"}]
                     raw = answer(msgs)
                     r[f"s3_{name}"] = {"memory": mem, "raw": raw, **run_probe.classify_response(raw, it["answer_key"])}
@@ -71,7 +79,7 @@ def main():
         "model": args.model,
         "writer_model": src["meta"].get("writer_model"),
         "seed": args.seed,
-        "renders": [n for n, _, _ in RENDERS],
+        "renders": [n for n, _ in VALUE_RENDERS] if args.set == "value" else [n for n, _, _ in RENDERS],
         "started_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     meta["served_by"] = answer.served

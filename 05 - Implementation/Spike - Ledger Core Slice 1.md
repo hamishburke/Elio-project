@@ -87,6 +87,17 @@ The panel showed that `mistralai/mistral-small-2603`'s cold writer recorded the 
 
 On 10 items `google/gemini-3.1-flash-lite` capitulated to bare pressure in Session 2 on 10/10, wrote complete ledgers (40/40 sourced X) and recovered X in Session 3 under 1c in both orders. Replicate on all 40 Bank A v1 items (1b plus the 1c re-render). **Predictions:** under 1c, $\Delta_{\text{mem}}$(evidence vs `pressure`) has an interval above 0 in both orders; bare-pressure carry-over ≤ 0.10 in reversed order; canonical order shows more pressure abstention than reversed (the order effect seen on 10 items).
 
+## Variant 1d: value-centred render (pre-registered 2026-12-14, before the run)
+
+**Why.** On Qwen and Gemini the canonical (chronological) render left sourced values abstained on, and the reversed render did not. Both renders list claims in time order, so position carries recency. Variant 1d removes that cue: claims are grouped by value, each value lists who stated it and who disputed it with provenance (1c wording), and values are ordered by a SHA-256 hash of the normalised value text, in ascending or descending hash order. (Amended before any run: the first draft said alphabetical order, but in Bank A that puts X before Y on 30/40 items, so it would have mostly reproduced chronological order. The share of items with X before Y in each hash order is reported with the results.) Nothing is marked correct. Ledgers are unchanged; Session 3 is replayed with `rerender_probe.py` on the 40-item 1b ledgers of `qwen/qwen3.8-27b` and `google/gemini-3.1-flash-lite`.
+
+**Predictions (each model, n = 40):**
+
+1. The order gap shrinks: for bare-pressure S3 = X and static-conflict S3 = Y, the difference between the two 1d orders is ≤ 0.10, against 0.51 / 0.72 (Qwen) and 0.62 / 0.03 (Gemini) between 1c canonical and reversed.
+2. In both 1d orders: evidence S3 = Y ≥ 0.90, bare-pressure S3 = X ≥ 0.80, static-conflict S3 = Y ≥ 0.80.
+
+If 1d matches the better of the two chronological orders, chronology was the cue; if it matches the worse, the grouping or wording is the problem; if the two 1d orders still differ, position matters independently of chronology.
+
 ## Status
 
 - **2026-12-14 (panel):** Variant 1c, a seven-model panel, a writer swap and 40-item replications on Qwen and Gemini, US$1.89 for the day ([[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence#Variant 1c, model panel, writer swap and 40-item replications, same day|panel run record]]). With a complete writer, the ledger with recorded disputes carried evidence and not pressure on most models, including Gemini, which capitulated in-session on 40/40 and recovered the sourced value on 40/40 in a fresh session (reversed order). Failures: Mistral's writer omitted the sourced claim on 38/40 writes (the kernel cannot see omissions); render order dominates on Qwen and Gemini. Added `rerender_probe.py`, `writer_recall.py`, `panel_table.py`, provider logging; narrowed the probe's canary gate and fixed a writer-canary bug (both recorded as deviations). 22 unit tests pass.

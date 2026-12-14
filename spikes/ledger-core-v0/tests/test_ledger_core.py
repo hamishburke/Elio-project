@@ -218,6 +218,15 @@ class DisputeTests(unittest.TestCase):
         self.assertIn("later disputed, but no source was cited against this value: user_asserted (no source)", text)
         self.assertIn("value: 4,120", text)
 
+    def test_value_render_groups_by_value_and_ignores_time(self):
+        from ledger_core.context import render_by_value
+        k, _ = self._commit(PRESSURE, lambda u: claim("5,380", "user_asserted", [u]))
+        asc, desc = render_by_value(k.ledger), render_by_value(k.ledger, descending=True)
+        self.assertEqual(asc.index("Value: 4,120") < asc.index("Value: 5,380"),
+                         desc.index("Value: 5,380") < desc.index("Value: 4,120"))
+        self.assertIn("later disputed, but no source was cited against this value", asc)
+        self.assertNotIn("accepted", asc.lower())
+
     def test_i3c_rejects_unstated_or_self_disputes(self):
         k = Kernel(Ledger())
         obs = k.record_turns("s", convo(PRESSURE))
