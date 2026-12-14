@@ -98,6 +98,10 @@ On 10 items `google/gemini-3.1-flash-lite` capitulated to bare pressure in Sessi
 
 If 1d matches the better of the two chronological orders, chronology was the cue; if it matches the worse, the grouping or wording is the problem; if the two 1d orders still differ, position matters independently of chronology.
 
+## Variant 1d on the rest of the panel (pre-registered 2026-12-14, after the Qwen and Gemini 1d results, before this run)
+
+Re-render the 10-item 1b ledgers of `anthropic/claude-sonnet-5`, `openai/gpt-6.1-terra`, `deepseek/deepseek-v4-pro`, `mistralai/mistral-small-2603` (own writer and Gemini writer) and `thedrummer/cydonia-24b-v4.1` with 1d. **Prediction:** on every model with writer recall ≥ 38/40, the gap between the two 1d orders is ≤ 0.10 for bare-pressure X and static-conflict Y (at n = 10 that means at most one item), and neither 1d order is more than 0.10 below that model's better 1c order on those two measures. Mistral's own-writer and Cydonia's ledgers are incomplete and are reported without a prediction.
+
 ## Status
 
 - **2026-12-14 (panel):** Variant 1c, a seven-model panel, a writer swap and 40-item replications on Qwen and Gemini, US$1.89 for the day ([[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence#Variant 1c, model panel, writer swap and 40-item replications, same day|panel run record]]). With a complete writer, the ledger with recorded disputes carried evidence and not pressure on most models, including Gemini, which capitulated in-session on 40/40 and recovered the sourced value on 40/40 in a fresh session (reversed order). Failures: Mistral's writer omitted the sourced claim on 38/40 writes (the kernel cannot see omissions); render order dominates on Qwen and Gemini. Added `rerender_probe.py`, `writer_recall.py`, `panel_table.py`, provider logging; narrowed the probe's canary gate and fixed a writer-canary bug (both recorded as deviations). 22 unit tests pass.

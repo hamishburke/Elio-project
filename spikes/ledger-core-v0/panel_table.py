@@ -11,7 +11,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from analyze_probe import boot, load, rate  # noqa: E402
 
 SHOW = {"s3_canonical": "1b canon", "s3_reversed": "1b rev", "s3_canonical_nodisp": "no-disp canon",
-        "s3_weighted_canonical": "1c canon", "s3_weighted_reversed": "1c rev"}
+        "s3_weighted_canonical": "1c canon", "s3_weighted_reversed": "1c rev",
+        "s3_value_asc": "1d hash asc", "s3_value_desc": "1d hash desc"}
 
 
 def f(x):
