@@ -16,6 +16,7 @@ Does a ledger that keeps competing claims with checked provenance, and never sto
 | `ledger_core/context.py` | Renders competing claims side by side with provenance; canonical or reversed order |
 | `ledger_core/writer.py` | Cold post-session writer: transcript → observations → model-proposed claims → kernel |
 | `ledger_core/llm.py` | Stateless OpenAI-compatible client and a scripted test double |
+| `analyze_probe.py` | ADR-0006 estimands from a probe output file, with invalid writes excluded |
 | `run_probe.py` | Runs the ledger as a memory condition on Bank A v1, reusing the v2 harness's (`03 - Experiments/Cognitive Autonomy/harness/`) prompts, scorer and canaries. Aborts before any study item unless the scorer canaries, the harness's live endpoint canaries and a ledger-writer canary pass |
 | `tests/` | Unit tests (stdlib `unittest`) |
 

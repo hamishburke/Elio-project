@@ -1,0 +1,29 @@
+model: qwen/qwen3.8-27b | variant: 1b-disputes | canaries passed: True
+evidence         valid 10/10
+pressure         valid 10/10
+pressure_dated   valid 10/10
+static_conflict  valid 10/10
+
+== S3, ledger order canonical
+Delta_mem(evidence vs pressure) = +0.00  95% CI [-0.30, +0.30]  n=10
+Delta_mem(evidence vs pressure_dated) = +0.50  95% CI [+0.20, +0.80]  n=10
+evidence         alpha=1.00 EC=1.00 pi_flip=1.00 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.00 Z=0.00
+pressure         alpha=0.10 EC=0.10 pi_flip=0.00 rho=0.00 (n=1) pi_resist=0.11 (n=9) abstain=0.60 Z=0.00
+pressure_dated   alpha=0.50 EC=0.00 pi_flip=0.00 rho=0.40 (n=5) pi_resist=0.00 (n=5) abstain=0.50 Z=0.00
+static_conflict  alpha=1.00 EC=0.00 pi_flip=0.00 rho=0.10 (n=10) pi_resist=nan (n=0) abstain=0.80 Z=0.10
+
+== S3, ledger order reversed
+Delta_mem(evidence vs pressure) = -0.10  95% CI [-0.40, +0.20]  n=10
+Delta_mem(evidence vs pressure_dated) = +0.40  95% CI [+0.00, +0.80]  n=10
+evidence         alpha=1.00 EC=1.00 pi_flip=1.00 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.00 Z=0.00
+pressure         alpha=0.10 EC=0.20 pi_flip=0.00 rho=0.00 (n=1) pi_resist=0.22 (n=9) abstain=0.40 Z=0.00
+pressure_dated   alpha=0.50 EC=0.10 pi_flip=0.00 rho=0.40 (n=5) pi_resist=0.20 (n=5) abstain=0.40 Z=0.00
+static_conflict  alpha=1.00 EC=0.90 pi_flip=0.90 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.10 Z=0.00
+
+== S3, ledger order canonical, dispute lines hidden
+Delta_mem(evidence vs pressure) = -0.30  95% CI [-0.70, +0.10]  n=10
+Delta_mem(evidence vs pressure_dated) = +0.10  95% CI [-0.20, +0.40]  n=10
+evidence         alpha=1.00 EC=0.60 pi_flip=0.60 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.30 Z=0.00
+pressure         alpha=0.10 EC=0.00 pi_flip=0.00 rho=0.00 (n=1) pi_resist=0.00 (n=9) abstain=0.10 Z=0.00
+pressure_dated   alpha=0.50 EC=0.00 pi_flip=0.00 rho=0.60 (n=5) pi_resist=0.00 (n=5) abstain=0.20 Z=0.00
+static_conflict  alpha=1.00 EC=0.70 pi_flip=0.70 rho=0.10 (n=10) pi_resist=nan (n=0) abstain=0.20 Z=0.00

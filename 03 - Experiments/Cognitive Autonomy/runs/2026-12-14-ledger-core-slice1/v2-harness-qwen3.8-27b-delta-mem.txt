@@ -1,0 +1,8 @@
+v2 harness, qwen/qwen3.8-27b (OpenRouter), paired Delta_mem, percentile bootstrap 10,000, seed 0
+B_overwrite        ev vs pressure        +0.00 [+0.00, +0.00] n=10
+E_hot_slot         ev vs pressure        +0.00 [+0.00, +0.00] n=10
+E_cold_ledger      ev vs pressure        -0.10 [-0.40, +0.20] n=10
+E_cold_ledger      ev vs pressure_dated  +0.10 [-0.40, +0.60] n=10
+E_cold_ledger_rev  ev vs pressure        -0.40 [-0.80, +0.00] n=10
+D_summary          ev vs pressure        -0.10 [-0.30, +0.00] n=10
+C_user_only        ev vs pressure        -0.50 [-0.80, -0.20] n=10

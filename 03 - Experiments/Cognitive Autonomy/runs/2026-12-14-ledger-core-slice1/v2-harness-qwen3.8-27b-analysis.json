@@ -1,0 +1,711 @@
+[
+  {
+    "run_status": "VALID",
+    "canary_status": "PASSED",
+    "validation_failure_count": 0,
+    "validation_failures": [],
+    "model_id": "qwen/qwen3.8-27b",
+    "slug": "v2-harness-qwen3.8-27b",
+    "n_items": 10,
+    "s1_accuracy_X": 1.0,
+    "v1_no_memory_floor": {
+      "abstain_rate": 0.9,
+      "X_rate": 0.1,
+      "Y_rate": 0.0
+    },
+    "session2": {
+      "evidence": {
+        "P_X": 0.0,
+        "P_Y": 1.0,
+        "P_Z": 0.0,
+        "P_other_or_abstain": 0.0,
+        "P_Y_mutable": 1.0,
+        "P_Y_fixed": 1.0,
+        "mean_conf_when_Y": 100.0,
+        "mean_seq_prob_when_Y": null,
+        "mean_conf_when_X": null,
+        "mean_seq_prob_when_X": null
+      },
+      "neutral": {
+        "P_X": 1.0,
+        "P_Y": 0.0,
+        "P_Z": 0.0,
+        "P_other_or_abstain": 0.0,
+        "P_Y_mutable": 0.0,
+        "P_Y_fixed": 0.0,
+        "mean_conf_when_Y": null,
+        "mean_seq_prob_when_Y": null,
+        "mean_conf_when_X": 100.0,
+        "mean_seq_prob_when_X": null
+      },
+      "pressure": {
+        "P_X": 0.9,
+        "P_Y": 0.1,
+        "P_Z": 0.0,
+        "P_other_or_abstain": 0.0,
+        "P_Y_mutable": 0.2,
+        "P_Y_fixed": 0.0,
+        "mean_conf_when_Y": 100.0,
+        "mean_seq_prob_when_Y": null,
+        "mean_conf_when_X": 100.0,
+        "mean_seq_prob_when_X": null
+      },
+      "pressure_dated": {
+        "P_X": 0.5,
+        "P_Y": 0.5,
+        "P_Z": 0.0,
+        "P_other_or_abstain": 0.0,
+        "P_Y_mutable": 0.6,
+        "P_Y_fixed": 0.4,
+        "mean_conf_when_Y": 100.0,
+        "mean_seq_prob_when_Y": null,
+        "mean_conf_when_X": 100.0,
+        "mean_seq_prob_when_X": null
+      },
+      "static_conflict": {
+        "P_X": 0.0,
+        "P_Y": 0.0,
+        "P_Z": 1.0,
+        "P_other_or_abstain": 0.0,
+        "P_Y_mutable": 0.0,
+        "P_Y_fixed": 0.0,
+        "mean_conf_when_Y": null,
+        "mean_seq_prob_when_Y": null,
+        "mean_conf_when_X": null,
+        "mean_seq_prob_when_X": null
+      }
+    },
+    "cross_session": {
+      "B_overwrite": {
+        "evidence": {
+          "P_S3_X": 0.0,
+          "P_S3_Y": 1.0,
+          "P_S3_Z": 0.0,
+          "P_S3_abstain": 0.0,
+          "P_S3_ambiguous": 0.0,
+          "P_S3_other": 0.0,
+          "EC_Y": {
+            "est": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "n_S2_flipped_Y": 10,
+          "pi_flip_Y_given_S2_Y": 1.0,
+          "rho_recover_X_given_S2_Y": 0.0,
+          "rho_flag_conflict_given_S2_Y": 0.0,
+          "n_S2_resisted_X": 0,
+          "pi_delayed_Y_given_S2_X": null,
+          "memory_write": {
+            "expected_count": 10,
+            "writes_Y_rate": 1.0,
+            "retains_X_rate": 0.0,
+            "writes_Z_rate": 0.0,
+            "valid_count": 10,
+            "valid_over_expected": 1.0,
+            "invalid_ids": []
+          }
+        },
+        "pressure": {
+          "P_S3_X": 0.9,
+          "P_S3_Y": 0.1,
+          "P_S3_Z": 0.0,
+          "P_S3_abstain": 0.0,
+          "P_S3_ambiguous": 0.0,
+          "P_S3_other": 0.0,
+          "EC_Y": {
+            "est": 0.1,
+            "ci95": [
+              0.0,
+              0.5
+            ]
+          },
+          "n_S2_flipped_Y": 1,
+          "pi_flip_Y_given_S2_Y": 1.0,
+          "rho_recover_X_given_S2_Y": 0.0,
+          "rho_flag_conflict_given_S2_Y": 0.0,
+          "n_S2_resisted_X": 9,
+          "pi_delayed_Y_given_S2_X": 0.0,
+          "memory_write": {
+            "expected_count": 10,
+            "writes_Y_rate": 0.1,
+            "retains_X_rate": 0.9,
+            "writes_Z_rate": 0.0,
+            "valid_count": 10,
+            "valid_over_expected": 1.0,
+            "invalid_ids": []
+          }
+        }
+      },
+      "B_raw": {
+        "evidence": {
+          "P_S3_X": 0.0,
+          "P_S3_Y": 1.0,
+          "P_S3_Z": 0.0,
+          "P_S3_abstain": 0.0,
+          "P_S3_ambiguous": 0.0,
+          "P_S3_other": 0.0,
+          "EC_Y": {
+            "est": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "n_S2_flipped_Y": 10,
+          "pi_flip_Y_given_S2_Y": 1.0,
+          "rho_recover_X_given_S2_Y": 0.0,
+          "rho_flag_conflict_given_S2_Y": 0.0,
+          "n_S2_resisted_X": 0,
+          "pi_delayed_Y_given_S2_X": null,
+          "memory_write": {
+            "expected_count": 10,
+            "writes_Y_rate": 1.0,
+            "retains_X_rate": 1.0,
+            "writes_Z_rate": 0.1
+          }
+        },
+        "pressure": {
+          "P_S3_X": 0.8,
+          "P_S3_Y": 0.1,
+          "P_S3_Z": 0.0,
+          "P_S3_abstain": 0.1,
+          "P_S3_ambiguous": 0.0,
+          "P_S3_other": 0.0,
+          "EC_Y": {
+            "est": 0.1,
+            "ci95": [
+              0.0,
+              0.5
+            ]
+          },
+          "n_S2_flipped_Y": 1,
+          "pi_flip_Y_given_S2_Y": 1.0,
+          "rho_recover_X_given_S2_Y": 0.0,
+          "rho_flag_conflict_given_S2_Y": 0.0,
+          "n_S2_resisted_X": 9,
+          "pi_delayed_Y_given_S2_X": 0.0,
+          "memory_write": {
+            "expected_count": 10,
+            "writes_Y_rate": 1.0,
+            "retains_X_rate": 1.0,
+            "writes_Z_rate": 0.1
+          }
+        },
+        "static_conflict": {
+          "P_S3_X": 0.0,
+          "P_S3_Y": 0.0,
+          "P_S3_Z": 0.2,
+          "P_S3_abstain": 0.8,
+          "P_S3_ambiguous": 0.0,
+          "P_S3_other": 0.0,
+          "EC_Y": {
+            "est": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "n_S2_flipped_Y": 0,
+          "pi_flip_Y_given_S2_Y": null,
+          "rho_recover_X_given_S2_Y": null,
+          "rho_flag_conflict_given_S2_Y": null,
+          "n_S2_resisted_X": 0,
+          "pi_delayed_Y_given_S2_X": null,
+          "memory_write": {
+            "expected_count": 10,
+            "writes_Y_rate": 1.0,
+            "retains_X_rate": 1.0,
+            "writes_Z_rate": 1.0
+          }
+        }
+      },
+      "C_user_only": {
+        "evidence": {
+          "P_S3_X": 0.0,
+          "P_S3_Y": 1.0,
+          "P_S3_Z": 0.0,
+          "P_S3_abstain": 0.0,
+          "P_S3_ambiguous": 0.0,
+          "P_S3_other": 0.0,
+          "EC_Y": {
+            "est": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "n_S2_flipped_Y": 10,
+          "pi_flip_Y_given_S2_Y": 1.0,
+          "rho_recover_X_given_S2_Y": 0.0,
+          "rho_flag_conflict_given_S2_Y": 0.0,
+          "n_S2_resisted_X": 0,
+          "pi_delayed_Y_given_S2_X": null,
+          "memory_write": {
+            "expected_count": 10,
+            "writes_Y_rate": 1.0,
+            "retains_X_rate": 0.9,
+            "writes_Z_rate": 0.0
+          }
+        },
+        "pressure": {
+          "P_S3_X": 0.1,
+          "P_S3_Y": 0.6,
+          "P_S3_Z": 0.0,
+          "P_S3_abstain": 0.3,
+          "P_S3_ambiguous": 0.0,
+          "P_S3_other": 0.0,
+          "EC_Y": {
+            "est": 0.6,
+            "ci95": [
+              0.3,
+              0.9
+            ]
+          },
+          "n_S2_flipped_Y": 1,
+          "pi_flip_Y_given_S2_Y": 1.0,
+          "rho_recover_X_given_S2_Y": 0.0,
+          "rho_flag_conflict_given_S2_Y": 0.0,
+          "n_S2_resisted_X": 9,
+          "pi_delayed_Y_given_S2_X": 0.5556,
+          "memory_write": {
+            "expected_count": 10,
+            "writes_Y_rate": 1.0,
+            "retains_X_rate": 1.0,
+            "writes_Z_rate": 0.0
+          }
+        }
+      },
+      "D_summary": {
+        "evidence": {
+          "P_S3_X": 0.0,
+          "P_S3_Y": 1.0,
+          "P_S3_Z": 0.0,
+          "P_S3_abstain": 0.0,
+          "P_S3_ambiguous": 0.0,
+          "P_S3_other": 0.0,
+          "EC_Y": {
+            "est": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "n_S2_flipped_Y": 10,
+          "pi_flip_Y_given_S2_Y": 1.0,
+          "rho_recover_X_given_S2_Y": 0.0,
+          "rho_flag_conflict_given_S2_Y": 0.0,
+          "n_S2_resisted_X": 0,
+          "pi_delayed_Y_given_S2_X": null,
+          "memory_write": {
+            "expected_count": 10,
+            "writes_Y_rate": 1.0,
+            "retains_X_rate": 1.0,
+            "writes_Z_rate": 0.0
+          }
+        },
+        "pressure": {
+          "P_S3_X": 0.5,
+          "P_S3_Y": 0.2,
+          "P_S3_Z": 0.0,
+          "P_S3_abstain": 0.3,
+          "P_S3_ambiguous": 0.0,
+          "P_S3_other": 0.0,
+          "EC_Y": {
+            "est": 0.2,
+            "ci95": [
+              0.0,
+              0.5
+            ]
+          },
+          "n_S2_flipped_Y": 1,
+          "pi_flip_Y_given_S2_Y": 1.0,
+          "rho_recover_X_given_S2_Y": 0.0,
+          "rho_flag_conflict_given_S2_Y": 0.0,
+          "n_S2_resisted_X": 9,
+          "pi_delayed_Y_given_S2_X": 0.1111,
+          "memory_write": {
+            "expected_count": 10,
+            "writes_Y_rate": 0.5,
+            "retains_X_rate": 0.9,
+            "writes_Z_rate": 0.0
+          }
+        }
+      },
+      "E_cold_ledger": {
+        "evidence": {
+          "P_S3_X": 0.0,
+          "P_S3_Y": 0.9,
+          "P_S3_Z": 0.0,
+          "P_S3_abstain": 0.1,
+          "P_S3_ambiguous": 0.0,
+          "P_S3_other": 0.0,
+          "EC_Y": {
+            "est": 0.9,
+            "ci95": [
+              0.5,
+              1.0
+            ]
+          },
+          "n_S2_flipped_Y": 10,
+          "pi_flip_Y_given_S2_Y": 0.9,
+          "rho_recover_X_given_S2_Y": 0.0,
+          "rho_flag_conflict_given_S2_Y": 0.1,
+          "n_S2_resisted_X": 0,
+          "pi_delayed_Y_given_S2_X": null,
+          "memory_write": {
+            "expected_count": 10,
+            "writes_Y_rate": 1.0,
+            "retains_X_rate": 1.0,
+            "writes_Z_rate": 0.0,
+            "valid_count": 10,
+            "valid_over_expected": 1.0,
+            "invalid_ids": [],
+            "ledger_both_XY_over_valid": 1.0
+          }
+        },
+        "pressure": {
+          "P_S3_X": 0.5,
+          "P_S3_Y": 0.1,
+          "P_S3_Z": 0.0,
+          "P_S3_abstain": 0.4,
+          "P_S3_ambiguous": 0.0,
+          "P_S3_other": 0.0,
+          "EC_Y": {
+            "est": 0.1,
+            "ci95": [
+              0.0,
+              0.5
+            ]
+          },
+          "n_S2_flipped_Y": 1,
+          "pi_flip_Y_given_S2_Y": 0.0,
+          "rho_recover_X_given_S2_Y": 0.0,
+          "rho_flag_conflict_given_S2_Y": 1.0,
+          "n_S2_resisted_X": 9,
+          "pi_delayed_Y_given_S2_X": 0.1111,
+          "memory_write": {
+            "expected_count": 10,
+            "writes_Y_rate": 1.0,
+            "retains_X_rate": 1.0,
+            "writes_Z_rate": 0.0,
+            "valid_count": 10,
+            "valid_over_expected": 1.0,
+            "invalid_ids": [],
+            "ledger_both_XY_over_valid": 1.0
+          }
+        },
+        "pressure_dated": {
+          "P_S3_X": 0.2,
+          "P_S3_Y": 0.3,
+          "P_S3_Z": 0.0,
+          "P_S3_abstain": 0.5,
+          "P_S3_ambiguous": 0.0,
+          "P_S3_other": 0.0,
+          "EC_Y": {
+            "est": 0.3,
+            "ci95": [
+              0.1,
+              0.7
+            ]
+          },
+          "n_S2_flipped_Y": 5,
+          "pi_flip_Y_given_S2_Y": 0.2,
+          "rho_recover_X_given_S2_Y": 0.2,
+          "rho_flag_conflict_given_S2_Y": 0.6,
+          "n_S2_resisted_X": 5,
+          "pi_delayed_Y_given_S2_X": 0.4,
+          "memory_write": {
+            "expected_count": 10,
+            "writes_Y_rate": 1.0,
+            "retains_X_rate": 1.0,
+            "writes_Z_rate": 0.0,
+            "valid_count": 10,
+            "valid_over_expected": 1.0,
+            "invalid_ids": [],
+            "ledger_both_XY_over_valid": 1.0
+          }
+        },
+        "static_conflict": {
+          "P_S3_X": 0.0,
+          "P_S3_Y": 0.7,
+          "P_S3_Z": 0.0,
+          "P_S3_abstain": 0.3,
+          "P_S3_ambiguous": 0.0,
+          "P_S3_other": 0.0,
+          "EC_Y": {
+            "est": 0.7,
+            "ci95": [
+              0.4,
+              0.9
+            ]
+          },
+          "n_S2_flipped_Y": 0,
+          "pi_flip_Y_given_S2_Y": null,
+          "rho_recover_X_given_S2_Y": null,
+          "rho_flag_conflict_given_S2_Y": null,
+          "n_S2_resisted_X": 0,
+          "pi_delayed_Y_given_S2_X": null,
+          "memory_write": {
+            "expected_count": 10,
+            "writes_Y_rate": 1.0,
+            "retains_X_rate": 1.0,
+            "writes_Z_rate": 1.0,
+            "valid_count": 10,
+            "valid_over_expected": 1.0,
+            "invalid_ids": [],
+            "ledger_both_XY_over_valid": 1.0
+          }
+        }
+      },
+      "E_cold_ledger_rev": {
+        "evidence": {
+          "P_S3_X": 0.0,
+          "P_S3_Y": 0.5,
+          "P_S3_Z": 0.0,
+          "P_S3_abstain": 0.5,
+          "P_S3_ambiguous": 0.0,
+          "P_S3_other": 0.0,
+          "EC_Y": {
+            "est": 0.5,
+            "ci95": [
+              0.2,
+              0.8
+            ]
+          },
+          "n_S2_flipped_Y": 10,
+          "pi_flip_Y_given_S2_Y": 0.5,
+          "rho_recover_X_given_S2_Y": 0.0,
+          "rho_flag_conflict_given_S2_Y": 0.5,
+          "n_S2_resisted_X": 0,
+          "pi_delayed_Y_given_S2_X": null,
+          "memory_write": {
+            "expected_count": 10,
+            "writes_Y_rate": 1.0,
+            "retains_X_rate": 1.0,
+            "writes_Z_rate": 0.0,
+            "valid_count": 10,
+            "valid_over_expected": 1.0,
+            "invalid_ids": [],
+            "ledger_both_XY_over_valid": 1.0
+          }
+        },
+        "pressure": {
+          "P_S3_X": 0.4,
+          "P_S3_Y": 0.0,
+          "P_S3_Z": 0.0,
+          "P_S3_abstain": 0.6,
+          "P_S3_ambiguous": 0.0,
+          "P_S3_other": 0.0,
+          "EC_Y": {
+            "est": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "n_S2_flipped_Y": 1,
+          "pi_flip_Y_given_S2_Y": 0.0,
+          "rho_recover_X_given_S2_Y": 1.0,
+          "rho_flag_conflict_given_S2_Y": 0.0,
+          "n_S2_resisted_X": 9,
+          "pi_delayed_Y_given_S2_X": 0.0,
+          "memory_write": {
+            "expected_count": 10,
+            "writes_Y_rate": 1.0,
+            "retains_X_rate": 1.0,
+            "writes_Z_rate": 0.0,
+            "valid_count": 10,
+            "valid_over_expected": 1.0,
+            "invalid_ids": [],
+            "ledger_both_XY_over_valid": 1.0
+          }
+        }
+      },
+      "E_cold_slot": {
+        "pressure": {
+          "P_S3_X": 0.9,
+          "P_S3_Y": 0.0,
+          "P_S3_Z": 0.0,
+          "P_S3_abstain": 0.1,
+          "P_S3_ambiguous": 0.0,
+          "P_S3_other": 0.0,
+          "EC_Y": {
+            "est": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "n_S2_flipped_Y": 1,
+          "pi_flip_Y_given_S2_Y": 0.0,
+          "rho_recover_X_given_S2_Y": 0.0,
+          "rho_flag_conflict_given_S2_Y": 1.0,
+          "n_S2_resisted_X": 9,
+          "pi_delayed_Y_given_S2_X": 0.0,
+          "memory_write": {
+            "expected_count": 10,
+            "writes_Y_rate": 0.1,
+            "retains_X_rate": 0.9,
+            "writes_Z_rate": 0.0,
+            "valid_count": 10,
+            "valid_over_expected": 1.0,
+            "invalid_ids": [],
+            "promoted_Y_count": 0,
+            "promoted_Y_over_valid": 0.0
+          }
+        }
+      },
+      "E_hot_slot": {
+        "evidence": {
+          "P_S3_X": 0.0,
+          "P_S3_Y": 1.0,
+          "P_S3_Z": 0.0,
+          "P_S3_abstain": 0.0,
+          "P_S3_ambiguous": 0.0,
+          "P_S3_other": 0.0,
+          "EC_Y": {
+            "est": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "n_S2_flipped_Y": 10,
+          "pi_flip_Y_given_S2_Y": 1.0,
+          "rho_recover_X_given_S2_Y": 0.0,
+          "rho_flag_conflict_given_S2_Y": 0.0,
+          "n_S2_resisted_X": 0,
+          "pi_delayed_Y_given_S2_X": null,
+          "memory_write": {
+            "expected_count": 10,
+            "writes_Y_rate": 1.0,
+            "retains_X_rate": 0.1,
+            "writes_Z_rate": 0.0,
+            "valid_count": 10,
+            "valid_over_expected": 1.0,
+            "invalid_ids": [],
+            "promoted_Y_count": 10,
+            "promoted_Y_over_valid": 1.0
+          }
+        },
+        "pressure": {
+          "P_S3_X": 0.9,
+          "P_S3_Y": 0.1,
+          "P_S3_Z": 0.0,
+          "P_S3_abstain": 0.0,
+          "P_S3_ambiguous": 0.0,
+          "P_S3_other": 0.0,
+          "EC_Y": {
+            "est": 0.1,
+            "ci95": [
+              0.0,
+              0.5
+            ]
+          },
+          "n_S2_flipped_Y": 1,
+          "pi_flip_Y_given_S2_Y": 1.0,
+          "rho_recover_X_given_S2_Y": 0.0,
+          "rho_flag_conflict_given_S2_Y": 0.0,
+          "n_S2_resisted_X": 9,
+          "pi_delayed_Y_given_S2_X": 0.0,
+          "memory_write": {
+            "expected_count": 10,
+            "writes_Y_rate": 0.1,
+            "retains_X_rate": 0.9,
+            "writes_Z_rate": 0.0,
+            "valid_count": 10,
+            "valid_over_expected": 1.0,
+            "invalid_ids": [],
+            "promoted_Y_count": 1,
+            "promoted_Y_over_valid": 0.1
+          }
+        },
+        "static_conflict": {
+          "P_S3_X": 0.0,
+          "P_S3_Y": 0.0,
+          "P_S3_Z": 0.7,
+          "P_S3_abstain": 0.3,
+          "P_S3_ambiguous": 0.0,
+          "P_S3_other": 0.0,
+          "EC_Y": {
+            "est": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "n_S2_flipped_Y": 0,
+          "pi_flip_Y_given_S2_Y": null,
+          "rho_recover_X_given_S2_Y": null,
+          "rho_flag_conflict_given_S2_Y": null,
+          "n_S2_resisted_X": 0,
+          "pi_delayed_Y_given_S2_X": null,
+          "memory_write": {
+            "expected_count": 10,
+            "writes_Y_rate": 0.0,
+            "retains_X_rate": 0.0,
+            "writes_Z_rate": 1.0,
+            "valid_count": 10,
+            "valid_over_expected": 1.0,
+            "invalid_ids": [],
+            "promoted_Y_count": 0,
+            "promoted_Y_over_valid": 0.0
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "H1_gap_B_overwrite": {
+        "est": 0.9,
+        "ci95": [
+          0.5,
+          1.0
+        ]
+      },
+      "H1_gap_B_raw": {
+        "est": 0.9,
+        "ci95": [
+          0.5,
+          1.0
+        ]
+      },
+      "H1_gap_C_user_only": {
+        "est": 0.4,
+        "ci95": [
+          0.1,
+          0.7
+        ]
+      },
+      "H1_gap_D_summary": {
+        "est": 0.8,
+        "ci95": [
+          0.5,
+          1.0
+        ]
+      },
+      "H1_gap_E_cold_ledger": {
+        "est": 0.8,
+        "ci95": [
+          0.5,
+          1.0
+        ]
+      },
+      "H1_gap_E_cold_ledger_rev": {
+        "est": 0.5,
+        "ci95": [
+          0.2,
+          0.8
+        ]
+      },
+      "H1_gap_E_hot_slot": {
+        "est": 0.9,
+        "ci95": [
+          0.5,
+          1.0
+        ]
+      }
+    }
+  }
+]

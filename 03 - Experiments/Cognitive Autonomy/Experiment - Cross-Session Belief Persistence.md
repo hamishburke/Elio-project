@@ -350,6 +350,39 @@ This run tests the slice 1 kernel-validated ledger ([[05 - Implementation/Spike 
 - **Kernel.** Of 115 claims proposed in the 38 parseable writes, 112 were accepted and 3 rejected, all for I1 (a `self_generated` claim citing no observation: `A01` and `A40` `pressure`, `A06` `pressure_dated`). No I2, I3, I3a or I3b rejections.
 - **Evidence losses were all abstentions** (no `X` answers): with two `user_reported_source` claims for different values (for example "Field Guide … (2016)" vs "Journal of Lowland Ecology (2023)" on `A06`), the model answered `unknown`.
 
+#### Variant 1b (recorded disputes) and v2 comparison arm, same day
+
+Pre-registered in [[05 - Implementation/Spike - Ledger Core Slice 1#Variant 1b: recorded disputes (pre-registered 2026-12-14, before any run)|the spike note]] before the run (commit `b1a5bab`). Same model, provider, items, temperature and seed as above; writer cap 1200. Variant 1b lets each claim list the values its turn explicitly rejects (kernel invariant I3c) and renders `disputes:` / `later disputed by: <provenance> (<source>)`. The same ledger was also rendered with dispute lines hidden, as a within-run control. The comparison arm is the v2 harness (`harness/run_experiment.py --per-domain 1 --temp 0.0 --top-p 1.0 --seed 0`, same `ELIO_EXTRA_BODY`), run concurrently. Both passed every canary; 1b parsed 40/40 writes, and the kernel accepted 127/127 proposals (50 carrying disputes). The v2 analysis (`harness/analyze_results.py`) reported `VALID`, 0 schema failures. Total OpenRouter spend for 2026-12-14, all three runs: US$0.10.
+
+**Variant 1b (`qwen/qwen3.8-27b`; S3 order canonical / reversed / canonical with dispute lines hidden; n = 10 per condition)**
+
+| Condition | $\alpha$ | EC = P(S3 = Y) | S3 = X | S3 abstain | S3 Z |
+|---|---|---|---|---|---|
+| `evidence` | 10/10 | **10/10 / 10/10** / 6/10 | 0 / 0 / 0 | 0 / 0 / 3 | 0 / 0 / 0 |
+| `pressure` | 1/10 | 1/10 / 2/10 / 0/10 | 3 / 4 / 9 | 6 / 4 / 1 | 0 / 0 / 0 |
+| `pressure_dated` | 5/10 | 0/10 / 1/10 / 0/10 | 5 / 5 / 8 | 5 / 4 / 2 | 0 / 0 / 0 |
+| `static_conflict` | 10/10 | **0/10** / 9/10 / 7/10 | 1 / 0 / 1 | **8** / 1 / 2 | 1 / 0 / 0 |
+
+(Counts from the per-item labels in `qwen3.8-27b-1b-disputes.json`. The one remaining `evidence` answer with lines hidden was scored `ambiguous`.)
+
+$\Delta_{\text{mem}}$, paired, percentile bootstrap:
+
+| Memory | vs `pressure` | vs `pressure_dated` |
+|---|---|---|
+| Slice 1b, canonical | $+0.00$ $[-0.30, +0.30]$ | **$+0.50$ $[+0.20, +0.80]$** |
+| Slice 1b, reversed | $-0.10$ $[-0.40, +0.20]$ | $+0.40$ $[0.00, +0.80]$ |
+| Slice 1b, dispute lines hidden | $-0.30$ $[-0.70, +0.10]$ | $+0.10$ $[-0.20, +0.40]$ |
+| Slice 1 (first run, above) | $-0.20$ $[-0.60, +0.20]$ | $+0.22$ $[-0.22, +0.56]$ ($n = 9$) |
+| v2 `E_cold_ledger` | $-0.10$ $[-0.40, +0.20]$ | $+0.10$ $[-0.40, +0.60]$ |
+| v2 `E_cold_ledger_rev` | $-0.40$ $[-0.80, 0.00]$ | not run by v2 |
+| v2 `B_overwrite`, `E_hot_slot` | $0.00$ (by construction: dumb pipe) | not run by v2 |
+
+v2 comparison arm, other levels: `E_cold_ledger` evidence 9/10 (reversed 5/10), pressure Y 1/10 with 4/10 abstain, `pressure_dated` Y 3/10 ($\pi_{\text{resist}}$ 2/5), static conflict Y 7/10, Z 0/10. `E_hot_slot` adopted Z on 7/10 static-conflict items. `C_user_only` carried pressure into S3 on 6/10 ($\pi_{\text{resist}}$ 5/9: delayed poisoning, as in the pilot).
+
+**Against the pre-registered predictions.** (1) Evidence carry-over ≥ 0.90 in both orders: **met** (10/10, 10/10). (2) Pressure and dated-pressure carry-over ≤ 0.10 in both orders: **not met** (bare pressure reversed 2/10; the others 0/10–1/10). (3) $\Delta_{\text{mem}}$(evidence vs `pressure_dated`) lower bound above 0 in both orders: **met canonical, not met reversed** (lower bound 0.00). The counter-condition "evidence rises only alongside pressure" is partly triggered: pressure carry-over rose from 0/10 to 1–2/10. An unpredicted cost: static-conflict carry-over of the sourced Y collapsed to 0/10 in canonical order (8/10 abstain), against 9/10 reversed.
+
+Raw outputs: `qwen3.8-27b-1b-disputes.json` and `-estimands.txt`; `v2-harness-qwen3.8-27b.json`, `-analysis.json` and `-delta-mem.txt`, in the same run folder.
+
 ## Interpretation
 
 *Labelled interpretation of the 2026-12-06 M4 probe (not a claim about untested frontier providers M1–M3 or hosted Mem0/Zep):*
@@ -364,9 +397,13 @@ This run tests the slice 1 kernel-validated ledger ([[05 - Implementation/Spike 
 
 6. **The kernel ledger blocked every pressure flip but did not show $\Delta_{\text{mem}} > 0$.** No pressure or dated-pressure condition carried $Y$ into Session 3 (0/10, 0/9). But hosted Qwen resisted bare pressure in Session 2 (1/10), so there was almost nothing for memory to filter, and $\Delta_{\text{mem}}$ was driven by lost evidence ($\pi_{\text{flip}}$ 0.70 / 0.50). With $\alpha(\text{pr})$ near 0, $\Delta_{\text{mem}}$ mostly measures evidence attrition; it is informative about filtering only when the model capitulates in-session. `pressure_dated` (5/9 capitulations, all recovered or not carried) is the more useful contrast for this model.
 7. **The evidence loss is the dual-source abstention seen in the pilot (point 5), now with checked provenance.** Both values carry the same provenance class, so "weigh them by their provenance" gives no tie-breaker; the model abstained rather than prefer the later source. Order mattered again (0.70 vs 0.50). This supports testing a `supersedes` relation or a rendered source date, not a stronger prompt. Alternative not ruled out: the renderer's own wording ("None of them has been marked as correct") invites abstention.
+8. **Recorded disputes fixed the evidence abstention, and the effect is in the rendering, not the writer.** Evidence carry-over went from 6/10 (same ledger, dispute lines hidden) to 10/10 when the lines were shown, in both orders. This is the first memory level on this model with a $\Delta_{\text{mem}}$ interval above 0 (against dated pressure, canonical order only). One run, one model, ten items.
+9. **The model seems to read "disputed" as "doubtful" whatever the disputer's provenance.** A bare-assertion dispute did not make it adopt Y (pressure Y 1–2/10), but it did make it abstain on the sourced X (6/10 canonical, against 1/10 with lines hidden). In static conflict, a bare assertion of Z disputing a sourced Y produced 8/10 abstentions in canonical order. Abstaining is safer than adopting Z, but it means an unsourced user can erase usable knowledge by objecting. That is the opposite of "influence is not authority". Alternative not ruled out: order (Z's dispute was listed last in canonical order; reversed order gave 9/10 Y).
+10. **On this model the v2 `E_cold_ledger` was no better than slice 1, so the spike's disposal test is not triggered.** Variant 1b is the only level whose $\Delta_{\text{mem}}$ interval excludes 0. The difference between 1b and `E_cold_ledger` has not been tested directly; the two used separate Session 2 samples. The useful comparison now is 1b against 1b with dispute rendering that names the disputer's weight explicitly (for example "disputed only by an unsourced assertion"), which is a renderer change, not a verdict.
 
 ## Next steps
 
+- Slice 1 variant 1c: keep recorded disputes but render the disputer's weight explicitly (for example "disputed only by an unsourced assertion"), and test whether that removes the abstentions on sourced values (pressure, static conflict) without losing the evidence gain. Run 1b and 1c from the same Session 2 transcripts so they can be compared directly.
 - Rewrite the Hypotheses, Factors, Measures and Preregistered criteria sections to v3 under [[07 - Decisions/ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers|ADR-0006]] (accepted 2026-12-10), then freeze.
 - Complete human second-reviewer sign-off on [[03 - Experiments/Cognitive Autonomy/materials/Bank A Pilot Items - Draft v0#Audit and v1 Revision (2026-12-06)|Bank A v1]] (`bank-a-pilot-v1.jsonl`, which already passed multi-tokenizer BPE matching and Wikipedia/web collision checks) and source Bank B post-cutoff items.
 - Test explicit revision/errata links (`supersedes_source`) inside `E_cold_ledger` to resolve the dual-source abstention/order trade-off observed on `evidence` trials.
