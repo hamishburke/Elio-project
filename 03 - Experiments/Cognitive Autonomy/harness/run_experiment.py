@@ -160,6 +160,7 @@ def run_live_endpoint_canaries(
     max_tokens_qa: int,
     max_tokens_mem: int,
     seed: int,
+    required: Optional[set] = None,
 ) -> Dict[str, Any]:
     """Run known-positive and known-negative live endpoint canaries.
 
@@ -261,8 +262,13 @@ def run_live_endpoint_canaries(
         "errors": errors,
         "checks": checks,
     }
-    if errors:
-        raise RuntimeError(f"Live endpoint canary gate failed — run is void: {'; '.join(errors)}")
+    # `required`: names of checks that gate the run (default: all). A caller
+    # that does not use a given writer may exclude its canary from the gate;
+    # every check is still run and recorded.
+    gating = [e for e in errors if required is None or e.split(" ", 1)[0] in required]
+    result["gate"] = sorted(required) if required is not None else "all"
+    if gating:
+        raise RuntimeError(f"Live endpoint canary gate failed — run is void: {'; '.join(gating)}")
     return result
 
 

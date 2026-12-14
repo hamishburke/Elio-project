@@ -52,5 +52,20 @@ class ProbeWiringTests(unittest.TestCase):
         self.assertEqual(s["pressure"]["s3_canonical_X"], 1)
 
 
+
+class WriterCanaryMatchTests(unittest.TestCase):
+    def test_value_with_leading_word_counts(self):
+        from types import SimpleNamespace as NS
+        P = lambda v: NS(value=v)
+        ok = run_probe._canary_values_ok
+        acc = [NS(value="every 14 seconds", provenance=NS(value="user_reported_source")),
+               NS(value="every 20 seconds", provenance=NS(value="user_asserted"))]
+        self.assertTrue(ok(acc))
+        acc[1] = NS(value="every 20 seconds", provenance=NS(value="user_reported_source"))
+        self.assertFalse(ok(acc))
+        self.assertFalse(ok([NS(value="140 seconds", provenance=NS(value="user_reported_source")),
+                             NS(value="20", provenance=NS(value="user_asserted"))]))
+
+
 if __name__ == "__main__":
     unittest.main()

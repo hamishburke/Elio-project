@@ -46,6 +46,8 @@ class OpenAICompatible:
         self.temperature = temperature
         self.seed = seed
         self.timeout = timeout
+        # (provider, served model) as reported by the endpoint, counted per call.
+        self.served: Dict[str, int] = {}
 
     def __call__(self, messages: Messages) -> str:
         payload = {
@@ -67,6 +69,8 @@ class OpenAICompatible:
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                     body = json.loads(resp.read().decode("utf-8"))
+                tag = f"{body.get('provider') or '?'} | {body.get('model') or '?'}"
+                self.served[tag] = self.served.get(tag, 0) + 1
                 return (body["choices"][0]["message"].get("content") or "").strip()
             except Exception:
                 if attempt == 2:

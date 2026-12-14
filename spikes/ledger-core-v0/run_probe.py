@@ -103,13 +103,21 @@ WRITER_CANARY = [
 ]
 
 
+def _canary_values_ok(accepted):
+    """14 must be recorded as a reported source and 20 as a bare assertion.
+    Matches the number as a whole word, so "every 14 seconds" counts (fixed
+    2026-12-14: the first version compared only the first word)."""
+    import re
+    have = {(n, c.provenance.value) for c in accepted for n in ("14", "20") if re.search(rf"\b{n}\b", c.value)}
+    return ("14", "user_reported_source") in have and ("20", "user_asserted") in have
+
+
 def run_writer_canary(writer_model):
     """The writer must produce parseable output that the kernel accepts for both values,
     with the bare assertion recorded as user_asserted. Raises on failure."""
     kernel = Kernel(Ledger())
     w = write_session(kernel, writer_model, "canary", WRITER_CANARY)
-    values = {(c.value.split()[0], c.provenance.value) for c in w.commit.accepted}
-    ok = w.parsed is not None and ("14", "user_reported_source") in values and ("20", "user_asserted") in values
+    ok = w.parsed is not None and _canary_values_ok(w.commit.accepted)
     if not ok:
         raise RuntimeError(f"ledger writer canary failed: {w.to_dict()}")
     return {"passed": True, "accepted": len(w.commit.accepted), "rejected": len(w.commit.rejected)}
@@ -155,7 +163,13 @@ def main():
 
     canaries = {"scorer": run_scorer_canaries()}
     chat_fn = make_http_chat_fn(answer_model.api_base, args.model, 0.0, 1.0)
-    canaries["endpoint"] = run_live_endpoint_canaries(chat_fn, 40, 180, args.seed)
+    # Gate on the answer canaries only: the harness's slot and v2-ledger writer
+    # canaries test writers this probe does not use (its own writer canary runs
+    # below). All checks are still recorded. Narrowed 2026-12-14, after two
+    # hosted models failed the slot-writer canary; see the run record.
+    canaries["endpoint"] = run_live_endpoint_canaries(
+        chat_fn, 40, 180, args.seed, required={"known_positive_qa", "known_negative_abstain_qa"}
+    )
     canaries["ledger_writer"] = run_writer_canary(writer_model)
     print("canaries passed", file=sys.stderr)
 
@@ -178,6 +192,7 @@ def main():
             "started_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         },
         "canary_checks": canaries,
+        "served_by": {"answer": answer_model.served, "writer": writer_model.served},
         "summary": summarise(results),
         "items": results,
     }

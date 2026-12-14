@@ -73,6 +73,7 @@ def main():
         "renders": [n for n, _, _ in RENDERS],
         "started_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
+    meta["served_by"] = answer.served
     Path(args.out).write_text(json.dumps({"meta": meta, "items": items}, indent=1, ensure_ascii=False))
 
 
