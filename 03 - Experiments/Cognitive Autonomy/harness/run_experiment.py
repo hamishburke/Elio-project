@@ -72,6 +72,11 @@ def make_http_chat_fn(
             "reasoning_budget": 0,
             "chat_template_kwargs": {"enable_thinking": False},
         }
+        # Opt-in, for hosted endpoints: ELIO_EXTRA_BODY is a JSON object merged
+        # into the body (e.g. {"reasoning": {"enabled": false}}). Unset = unchanged.
+        _extra = os.environ.get("ELIO_EXTRA_BODY", "").strip()
+        if _extra:
+            payload.update(json.loads(_extra))
         if want_logprobs:
             payload["logprobs"] = True
             payload["top_logprobs"] = 5

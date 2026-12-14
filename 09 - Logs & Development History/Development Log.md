@@ -2,7 +2,7 @@
 title: Development Log
 type: log
 status: active
-updated: 2026-12-08
+updated: 2026-12-14
 ---
 
 # Development Log
@@ -90,3 +90,10 @@ Until 2026-12-06 research sessions were logged separately in a Research Log. Its
 - Backfilled the `## Claim verification` tables that #17 requires for the 30 literature notes added on 2026-12-10. Every row passes the mechanical source gate against downloaded primary text, and an independent blind judge, shown only each claim and its passage, re-checked every row over two or three rounds. Remaining disagreements are recorded in each note; the affected rows are `unresolved` and their findings are marked `unverified`.
   - Corrections found: Greenblatt et al.'s 78% applies only to the prompted helpful-only setting; Self-Refine's oracle-feedback math gains are +0.7 to +4.8 (Table 9), not "over 5%"; a Vending-Bench claim about when models stopped selling was wrong; Echterhoff et al.'s dataset is 13,465 prompts, not the preprint's 16,800; a Chen et al. figure came from a superseded preprint version; Mazeika et al.'s model counts were corrected. The affected syntheses were updated.
   - Tooling issue found, not fixed here: `scripts/verify_literature_claims.py` does not match a figure followed by a full stop (for example "0.39."), so several passages stop just before one.
+
+## 2026-12-14
+
+- Ran the slice 1 ledger probe against real models for the first time, at the user's request, through OpenRouter (key saved as a proxy-injected secret on a new personal `Elio-project` cloud environment, not in the vault). Hosted `qwen/qwen3.8-27b` passed all canaries and ran the 10-item subset; `thedrummer/cydonia-24b-v4.1` failed the live slot-writer canary and was voided. Cost US$0.03. Results, deviations and interpretation are in the [[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence#Run 2026-12-14 — Slice 1 ledger probe via OpenRouter (exploratory)|run record]] ([[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence]]).
+  - Found: OpenRouter's Qwen 3.8 ignores `chat_template_kwargs.enable_thinking` and needs `reasoning.enabled = false`; added opt-in `ELIO_EXTRA_BODY` to the spike client and the v2 harness (unset leaves requests unchanged).
+  - Found: the 600-token writer cap truncated 2/40 writes; made it `--writer-max-tokens` (default 1200). Added `spikes/ledger-core-v0/analyze_probe.py` for the ADR-0006 estimands.
+

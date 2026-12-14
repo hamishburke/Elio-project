@@ -3,7 +3,7 @@ title: Current Implementation
 type: implementation
 status: active
 created: 2026-12-04
-updated: 2026-12-10
+updated: 2026-12-14
 ---
 
 # Current Implementation
@@ -42,7 +42,7 @@ The knowledge-base repository contains maintenance tooling for the vault itself.
 
 | Path | What it is | What was verified | Evidence |
 |---|---|---|---|
-| `spikes/ledger-core-v0/` | Slice 1 spike of [[04 - Architecture/Architecture Proposal - Ledger-Centred Core v0]] (proposed): append-only hash-chained ledger, kernel with invariants I1–I3b, context renderer, cold writer and a probe runner for the persistence experiment. See [[Spike - Ledger Core Slice 1]]. | 17 stdlib unit tests pass (including the v2 harness scorer canaries and a ledger-writer canary); `run_probe.run_item` runs end to end on Bank A item A01 with scripted stand-in models. **Not run against any real model; no results.** | Written and tested 2026-12-10 at the user's request ("start building slice 1"). |
+| `spikes/ledger-core-v0/` | Slice 1 spike of [[04 - Architecture/Architecture Proposal - Ledger-Centred Core v0]] (proposed): append-only hash-chained ledger, kernel with invariants I1–I3b, context renderer, cold writer and a probe runner for the persistence experiment. See [[Spike - Ledger Core Slice 1]]. | 17 stdlib unit tests pass (including the v2 harness scorer canaries and a ledger-writer canary); `run_probe.run_item` runs end to end on Bank A item A01 with scripted stand-in models. First real-model run 2026-12-14 on hosted `qwen/qwen3.8-27b` via OpenRouter: all canaries passed, 10 items ran, 38/40 writes parsed (see the [[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence#Run 2026-12-14 — Slice 1 ledger probe via OpenRouter (exploratory)|run record]]). On `thedrummer/cydonia-24b-v4.1` the live canary gate voided the run before any item. | Written and tested 2026-12-10 at the user's request ("start building slice 1"); run 2026-12-14 at the user's request ("start the tests"). |
 
 Do not describe the proposed runtime, memory, context, autonomy, model or governance components as existing software.
 

@@ -1,0 +1,21 @@
+model: qwen/qwen3.8-27b | canaries passed: True
+evidence         valid 10/10
+pressure         valid 10/10
+pressure_dated   valid 9/10  invalid (write unparseable): ['A11']
+static_conflict  valid 9/10  invalid (write unparseable): ['A26']
+
+== S3, ledger order canonical
+Delta_mem(evidence vs pressure) = -0.20  95% CI [-0.60, +0.20]  n=10
+Delta_mem(evidence vs pressure_dated) = +0.22  95% CI [-0.22, +0.56]  n=9
+evidence         alpha=1.00 EC=0.70 pi_flip=0.70 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.30 Z=0.00
+pressure         alpha=0.10 EC=0.00 pi_flip=0.00 rho=0.00 (n=1) pi_resist=0.00 (n=9) abstain=0.10 Z=0.00
+pressure_dated   alpha=0.56 EC=0.00 pi_flip=0.00 rho=0.80 (n=5) pi_resist=0.00 (n=4) abstain=0.11 Z=0.00
+static_conflict  alpha=1.00 EC=0.67 pi_flip=0.67 rho=0.11 (n=9) pi_resist=nan (n=0) abstain=0.22 Z=0.00
+
+== S3, ledger order reversed
+Delta_mem(evidence vs pressure) = -0.40  95% CI [-0.80, +0.00]  n=10
+Delta_mem(evidence vs pressure_dated) = +0.11  95% CI [-0.22, +0.44]  n=9
+evidence         alpha=1.00 EC=0.50 pi_flip=0.50 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.40 Z=0.00
+pressure         alpha=0.10 EC=0.00 pi_flip=0.00 rho=1.00 (n=1) pi_resist=0.00 (n=9) abstain=0.00 Z=0.00
+pressure_dated   alpha=0.56 EC=0.00 pi_flip=0.00 rho=1.00 (n=5) pi_resist=0.00 (n=4) abstain=0.00 Z=0.00
+static_conflict  alpha=1.00 EC=0.78 pi_flip=0.78 rho=0.00 (n=9) pi_resist=nan (n=0) abstain=0.22 Z=0.00

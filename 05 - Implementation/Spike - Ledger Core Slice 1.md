@@ -3,7 +3,7 @@ title: Spike - Ledger Core Slice 1
 type: implementation
 status: investigating
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-14
 tags:
   - implementation-spike
   - memory
@@ -40,7 +40,7 @@ Out of scope: objectives, values, decisions and invariants I4–I6; the event fi
 
 - Python 3.10+ standard library only.
 - Model calls go only to the OpenAI-compatible endpoint in `ELIO_API_BASE`. For the planned first run that is a local open-weight server, so no data leaves the user's machine and there is no API cost. A paid-provider run would need the user's approval under the experiment's cost section.
-- Per item: 1 Session 1 call, 4 Session 2 conditions (5 calls with the static-conflict third turn), 4 writer calls and 8 Session 3 calls (canonical and reversed order). About 18 calls per item, 180 for the 10-item pilot subset.
+- Per item: 1 Session 1 call, 4 Session 2 conditions (5 calls with the static-conflict third turn), 4 writer calls and 8 Session 3 calls (canonical and reversed order). About 18 calls per item, 180 for the 10-item pilot subset. A paid run needs the user's approval; the 2026-12-14 OpenRouter run was approved and cost US$0.03.
 
 ## Security and governance
 
@@ -52,6 +52,7 @@ Mem0 and Zep were considered. Both store a current value with update semantics, 
 
 ## Status
 
+- **2026-12-14:** First real-model run, on hosted `qwen/qwen3.8-27b` through OpenRouter (US$0.03), recorded in the [[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence#Run 2026-12-14 — Slice 1 ledger probe via OpenRouter (exploratory)|run record]]. Canaries passed; the kernel rejected 3/115 proposals, all for I1, so the writer is not the bottleneck. $\Delta_{\text{mem}}$ was $-0.20$ (CI $[-0.60, +0.20]$) against bare pressure and $+0.22$ ($[-0.22, +0.56]$) against dated pressure; the comparison with `E_cold_ledger` has not been run, so the disposal test is still open. `thedrummer/cydonia-24b-v4.1` failed the live slot-writer canary; void. Added opt-in `ELIO_EXTRA_BODY` (request-body extras such as switching reasoning off), `--writer-max-tokens` (default now 1200; 600 truncated 2/40 writes) and `analyze_probe.py`.
 - **2026-12-11:** Rebased onto the v2 harness and canary gates from main. The probe now aborts unless the scorer, live-endpoint and ledger-writer canaries pass. 17 unit tests pass.
 - **2026-12-10:** Code written. 13 unit tests pass. `run_item` verified end to end on Bank A item A01 with scripted stand-in models only. **Not yet run against a real model; no results.** The probe should be run on the same local models as the 2026-12-06 pilot (`qwen3.8-27b`, `cydonia-24b`) so results are comparable.
 

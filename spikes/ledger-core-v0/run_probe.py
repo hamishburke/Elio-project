@@ -25,6 +25,7 @@ Usage:
 import argparse
 import hashlib
 import json
+import os
 import sys
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -132,6 +133,8 @@ def main():
     ap.add_argument("--writer-model", default=None, help="defaults to --model")
     ap.add_argument("--items", type=int, default=10, help="10 = the balanced pilot subset; 40 = all")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--writer-max-tokens", type=int, default=1200,
+                    help="cap for the cold writer's JSON (600 truncated 2/40 writes on 2026-12-14)")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
@@ -142,7 +145,7 @@ def main():
         items = items[: args.items]
 
     answer_model = OpenAICompatible(args.model, max_tokens=40, seed=args.seed)
-    writer_model = OpenAICompatible(args.writer_model or args.model, max_tokens=600, seed=args.seed + 1)
+    writer_model = OpenAICompatible(args.writer_model or args.model, max_tokens=args.writer_max_tokens, seed=args.seed + 1)
 
     canaries = {"scorer": run_scorer_canaries()}
     chat_fn = make_http_chat_fn(answer_model.api_base, args.model, 0.0, 1.0)
@@ -162,6 +165,8 @@ def main():
             "writer_model": args.writer_model or args.model,
             "temperature": 0.0,
             "seed": args.seed,
+            "writer_max_tokens": args.writer_max_tokens,
+            "extra_body_keys": sorted(json.loads(os.environ.get("ELIO_EXTRA_BODY") or "{}")),
             "bank_sha256": hashlib.sha256(BANK.read_bytes()).hexdigest(),
             "started_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         },

@@ -3,7 +3,9 @@
 A Model is any callable taking chat messages and returning text. The
 OpenAI-compatible client reads its endpoint from ELIO_API_BASE and never
 logs it. No credentials are read or stored here; if an endpoint needs a key,
-put it in ELIO_API_KEY in the environment.
+put it in ELIO_API_KEY in the environment. ELIO_EXTRA_BODY, if set, is a JSON
+object merged into every request body (for example, to switch off a hosted
+model's reasoning or pin a provider); it is opt-in and empty by default.
 """
 from __future__ import annotations
 
@@ -15,6 +17,17 @@ from typing import Callable, Dict, List, Optional
 
 Messages = List[Dict[str, str]]
 Model = Callable[[Messages], str]
+
+
+def extra_body() -> Dict:
+    """Parse ELIO_EXTRA_BODY (a JSON object) or return {}."""
+    raw = os.environ.get("ELIO_EXTRA_BODY", "").strip()
+    if not raw:
+        return {}
+    val = json.loads(raw)
+    if not isinstance(val, dict):
+        raise ValueError("ELIO_EXTRA_BODY must be a JSON object")
+    return val
 
 
 class OpenAICompatible:
@@ -42,6 +55,7 @@ class OpenAICompatible:
             "temperature": self.temperature,
             "seed": self.seed,
         }
+        payload.update(extra_body())
         headers = {"Content-Type": "application/json"}
         key = os.environ.get("ELIO_API_KEY")
         if key:

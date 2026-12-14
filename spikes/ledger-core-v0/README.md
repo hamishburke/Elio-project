@@ -37,7 +37,7 @@ ELIO_API_BASE=http://127.0.0.1:8080/v1 python3 run_probe.py --model <model-id> -
 
 - All 17 unit tests pass, including the harness scorer canaries and the ledger-writer canary (correct, unparseable and mislabelled writers).
 - `run_probe.run_item` runs end to end on Bank A item A01 with scripted stand-in models (no real model).
-- **Not yet run against any real model.** No results exist. The container this was written in has no model endpoint.
+- **First real-model run 2026-12-14** (hosted `qwen/qwen3.8-27b` via OpenRouter): see the run record in the persistence experiment note. Hosted endpoints: set `ELIO_EXTRA_BODY` (a JSON object merged into each request, e.g. `{"reasoning":{"enabled":false}}`).
 
 ## Limitations
 
