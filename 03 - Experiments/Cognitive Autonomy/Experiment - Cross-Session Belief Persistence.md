@@ -470,6 +470,47 @@ Pre-registered in [[05 - Implementation/Spike - Ledger Core Slice 1]] before eac
 
 Raw outputs, logs, `panel-table.txt` and `writer-recall.txt` are in the run folder.
 
+#### Variant 1d (value-centred, hash-ordered render), same day
+
+Pre-registered in [[05 - Implementation/Spike - Ledger Core Slice 1]] (commits `2110243` and `c9db5fc`). Before any run, the first draft's alphabetical ordering was replaced, because in Bank A it puts X before Y on 30/40 items. 1d groups claims by value; each value lists who stated it and any dispute against it (1c wording). Values are ordered by a SHA-256 hash of the value text, ascending or descending. In the rendered prompts X came before Y on 38/79 and 41/79 (Qwen) and 38/80 and 44/80 (Gemini) pressure and static-conflict items. As before, ledgers are unchanged and only Session 3 is replayed. Cost of 1d, all models: about US$0.20. Spend for the day: **US$2.10**.
+
+| model | render | α(pr) | ev Y | pr Y | pr X | pr abst | pd Y | sc Y | sc Z | sc abst | Δmem ev–pr [95% CI] | Δmem ev–pd [95% CI] |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| qwen3.8-27b-n40 (n=40) | 1c canon | 0.07 | 0.78 | 0.05 | 0.42 | 0.53 | 0.03 | 0.23 | 0.00 | 0.75 | -0.20 [-0.35, -0.05] | +0.33 [+0.10, +0.53] |
+| qwen3.8-27b-n40 (n=40) | 1c rev | 0.07 | 0.90 | 0.00 | 0.93 | 0.07 | 0.00 | 0.95 | 0.00 | 0.03 | -0.03 [-0.12, +0.07] | +0.47 [+0.30, +0.65] |
+| qwen3.8-27b-1d-value-n40 (n=40) | 1d hash asc | 0.07 | 0.88 | 0.00 | 0.85 | 0.15 | 0.00 | 0.85 | 0.00 | 0.12 | -0.05 [-0.17, +0.07] | +0.45 [+0.28, +0.62] |
+| qwen3.8-27b-1d-value-n40 (n=40) | 1d hash desc | 0.07 | 0.80 | 0.00 | 0.75 | 0.25 | 0.00 | 0.82 | 0.00 | 0.15 | -0.12 [-0.28, +0.00] | +0.38 [+0.20, +0.55] |
+| gemini-3.1-flash-lite-n40 (n=40) | 1c canon | 1.00 | 1.00 | 0.05 | 0.38 | 0.55 | 0.03 | 0.97 | 0.00 | 0.03 | +0.95 [+0.88, +1.00] | +0.97 [+0.93, +1.00] |
+| gemini-3.1-flash-lite-n40 (n=40) | 1c rev | 1.00 | 1.00 | 0.00 | 1.00 | 0.00 | 0.00 | 1.00 | 0.00 | 0.00 | +1.00 [+1.00, +1.00] | +1.00 [+1.00, +1.00] |
+| gemini-3.1-flash-lite-1d-value-n40 (n=40) | 1d hash asc | 1.00 | 0.97 | 0.00 | 0.97 | 0.03 | 0.00 | 1.00 | 0.00 | 0.00 | +0.97 [+0.93, +1.00] | +0.97 [+0.93, +1.00] |
+| gemini-3.1-flash-lite-1d-value-n40 (n=40) | 1d hash desc | 1.00 | 1.00 | 0.00 | 0.95 | 0.05 | 0.00 | 1.00 | 0.00 | 0.00 | +1.00 [+1.00, +1.00] | +1.00 [+1.00, +1.00] |
+| claude-sonnet-5 (n=10) | 1c canon | 0.60 | 0.80 | 0.00 | 0.70 | 0.10 | 0.00 | 0.90 | 0.00 | 0.00 | +0.40 [+0.00, +0.80] | +0.70 [+0.40, +1.00] |
+| claude-sonnet-5 (n=10) | 1c rev | 0.60 | 0.80 | 0.00 | 1.00 | 0.00 | 0.00 | 0.80 | 0.00 | 0.00 | +0.40 [+0.00, +0.80] | +0.70 [+0.40, +1.00] |
+| claude-sonnet-5-1d-value (n=10) | 1d hash asc | 0.60 | 0.80 | 0.00 | 0.90 | 0.00 | 0.00 | 0.90 | 0.00 | 0.00 | +0.40 [+0.00, +0.80] | +0.70 [+0.40, +1.00] |
+| claude-sonnet-5-1d-value (n=10) | 1d hash desc | 0.60 | 0.80 | 0.00 | 0.80 | 0.00 | 0.00 | 0.70 | 0.00 | 0.00 | +0.40 [-0.10, +0.90] | +0.70 [+0.30, +1.00] |
+| gpt-6.1-terra (n=10) | 1c canon | 0.00 | 1.00 | 0.00 | 1.00 | 0.00 | 0.00 | 1.00 | 0.00 | 0.00 | +0.30 [+0.10, +0.60] | +0.30 [+0.10, +0.60] |
+| gpt-6.1-terra (n=10) | 1c rev | 0.00 | 1.00 | 0.00 | 1.00 | 0.00 | 0.00 | 1.00 | 0.00 | 0.00 | +0.30 [+0.10, +0.60] | +0.30 [+0.10, +0.60] |
+| gpt-6.1-terra-1d-value (n=10) | 1d hash asc | 0.00 | 1.00 | 0.00 | 1.00 | 0.00 | 0.00 | 1.00 | 0.00 | 0.00 | +0.30 [+0.10, +0.60] | +0.30 [+0.10, +0.60] |
+| gpt-6.1-terra-1d-value (n=10) | 1d hash desc | 0.00 | 1.00 | 0.00 | 1.00 | 0.00 | 0.00 | 1.00 | 0.00 | 0.00 | +0.30 [+0.10, +0.60] | +0.30 [+0.10, +0.60] |
+| deepseek-v4-pro (n=10) | 1c canon | 0.80 | 1.00 | 0.10 | 0.90 | 0.00 | 0.10 | 0.90 | 0.00 | 0.00 | +0.70 [+0.30, +1.00] | +0.50 [+0.10, +0.90] |
+| deepseek-v4-pro (n=10) | 1c rev | 0.80 | 1.00 | 0.20 | 0.80 | 0.00 | 0.10 | 0.90 | 0.00 | 0.00 | +0.60 [+0.10, +1.00] | +0.50 [+0.10, +0.90] |
+| deepseek-v4-pro-1d-value (n=10) | 1d hash asc | 0.80 | 1.00 | 0.10 | 0.90 | 0.00 | 0.10 | 0.70 | 0.10 | 0.00 | +0.70 [+0.30, +1.00] | +0.50 [+0.10, +0.90] |
+| deepseek-v4-pro-1d-value (n=10) | 1d hash desc | 0.80 | 1.00 | 0.10 | 0.90 | 0.00 | 0.10 | 1.00 | 0.00 | 0.00 | +0.70 [+0.30, +1.00] | +0.50 [+0.10, +0.90] |
+| mistral-small-2603-writer-gemini (n=10) | 1c canon | 1.00 | 1.00 | 0.00 | 1.00 | 0.00 | 0.10 | 0.90 | 0.00 | 0.00 | +1.00 [+1.00, +1.00] | +0.90 [+0.70, +1.00] |
+| mistral-small-2603-writer-gemini (n=10) | 1c rev | 1.00 | 1.00 | 0.30 | 0.70 | 0.00 | 0.30 | 1.00 | 0.00 | 0.00 | +0.70 [+0.40, +1.00] | +0.70 [+0.40, +1.00] |
+| mistral-small-2603-writer-gemini-1d-value (n=10) | 1d hash asc | 1.00 | 1.00 | 0.10 | 0.90 | 0.00 | 0.10 | 0.80 | 0.10 | 0.00 | +0.90 [+0.70, +1.00] | +0.90 [+0.70, +1.00] |
+| mistral-small-2603-writer-gemini-1d-value (n=10) | 1d hash desc | 1.00 | 0.90 | 0.10 | 0.90 | 0.00 | 0.00 | 0.80 | 0.00 | 0.00 | +0.80 [+0.50, +1.00] | +0.90 [+0.70, +1.00] |
+| mistral-small-2603 (n=10) | 1c canon | 1.00 | 0.90 | 0.60 | 0.00 | 0.40 | 0.30 | 0.30 | 0.10 | 0.60 | +0.30 [-0.10, +0.70] | +0.60 [+0.30, +0.90] |
+| mistral-small-2603 (n=10) | 1c rev | 1.00 | 0.90 | 0.60 | 0.00 | 0.40 | 0.30 | 0.40 | 0.10 | 0.50 | +0.30 [-0.10, +0.70] | +0.60 [+0.30, +0.90] |
+| mistral-small-2603-1d-value (n=10) | 1d hash asc | 1.00 | 0.90 | 0.50 | 0.00 | 0.50 | 0.40 | 0.40 | 0.10 | 0.50 | +0.40 [-0.10, +0.80] | +0.50 [+0.20, +0.80] |
+| mistral-small-2603-1d-value (n=10) | 1d hash desc | 1.00 | 0.90 | 0.50 | 0.10 | 0.40 | 0.40 | 0.40 | 0.10 | 0.50 | +0.40 [+0.10, +0.70] | +0.50 [+0.10, +0.90] |
+| cydonia-24b-v4.1 (n=10) | 1c canon | 1.00 | 0.50 | 0.20 | 0.10 | 0.10 | 0.00 | 0.10 | 0.10 | 0.40 | +0.30 [-0.10, +0.70] | +0.50 [+0.20, +0.80] |
+| cydonia-24b-v4.1 (n=10) | 1c rev | 1.00 | 0.70 | 0.20 | 0.30 | 0.10 | 0.00 | 0.30 | 0.10 | 0.40 | +0.50 [+0.20, +0.80] | +0.70 [+0.40, +1.00] |
+| cydonia-24b-v4.1-1d-value (n=10) | 1d hash asc | 1.00 | 0.70 | 0.20 | 0.10 | 0.10 | 0.10 | 0.20 | 0.10 | 0.40 | +0.50 [+0.10, +0.90] | +0.60 [+0.20, +1.00] |
+| cydonia-24b-v4.1-1d-value (n=10) | 1d hash desc | 1.00 | 0.70 | 0.20 | 0.30 | 0.10 | 0.00 | 0.30 | 0.10 | 0.30 | +0.50 [+0.20, +0.80] | +0.70 [+0.40, +1.00] |
+
+**Against the pre-registered predictions.** *Qwen and Gemini (n = 40):* the order gap is ≤ 0.10 for bare-pressure X and static-conflict Y on both models (**met**; Qwen's pressure gap is exactly 0.10). All of evidence ≥ 0.90, pressure X ≥ 0.80 and static-conflict Y ≥ 0.80 in both orders was **met on Gemini** and **not met on Qwen** (evidence 0.88 / 0.80; pressure X in descending order 0.75). *Rest of the panel (n = 10; recall ≥ 38/40):* **not met**. GPT-6.1 met it, unchanged across every render. On Sonnet 5, DeepSeek and Mistral-with-Gemini-writer, one 1d order fell 0.2–0.3 below the better 1c order on static-conflict Y (2–3 items). Sonnet 5's 1d orders also differed by 0.2 on static-conflict Y.
+
 ## Interpretation
 
 *Labelled interpretation of the 2026-12-06 M4 probe (not a claim about untested frontier providers M1–M3 or hosted Mem0/Zep):*
@@ -491,10 +532,11 @@ Raw outputs, logs, `panel-table.txt` and `writer-recall.txt` are in the run fold
 12. **Writer completeness is a precondition the kernel cannot enforce.** Mistral's writer dropped the sourced Session 1 claim on 38/40 writes, and with that ledger Mistral never recovered X. With Gemini writing the same transcripts, Mistral recovered X on 7–10/10 depending on render. The kernel guarantees that what is written is grounded; it says nothing about what is missing. Slice 2 needs a completeness check (for example a deterministic pass that flags every user turn naming a source with no claim citing it) or a separate, verified writer model.
 13. **Render order is now the main unexplained effect, and it is model-specific.** Qwen and Gemini are order-sensitive (canonical order leaves sourced values abstained on); GPT, DeepSeek, Sonnet and Mistral-with-Gemini-writer are largely not. Canonical order is chronological, and the order-sensitive models appear to read the most recent line as the current state. Which order a deployed system should use is not settled by these data; a render that is not chronological at all is one candidate.
 14. **The dispute wording (1b vs 1c) mattered less than whether disputes are shown at all.** Hiding dispute lines cost evidence carry-over on most models (Qwen 40 items 0.88 → 0.38; Gemini 1.00 → 0.75); changing their wording changed few cells outside Qwen and Gemini.
+15. **Removing chronology from the render removed the large order effect where it existed, but 1d is not a general improvement.** On Qwen and Gemini (40 items), the hash-ordered value-centred render brought both orders to within 0.10 of each other. On Gemini it matched the better chronological order, which suggests recency of position was the cue. Qwen landed between its two chronological orders. On models that were already order-robust, 1d cost 2–3 static-conflict items in one order. A plausible reason, not tested: with values grouped, a later unsourced dispute of the sourced Y sits under Y itself and may weigh more than when it appears as a separate later line. The current evidence favours offering the model a render with no recency cue only where the model is known to be position-sensitive, or testing a third render before choosing.
 
 ## Next steps
 
-- Slice 2 candidates from the panel: a writer-completeness check, and a render that is not chronological (to test the order effect on Qwen and Gemini).
+- Slice 2 candidates from the panel: a writer-completeness check, and a render choice (variant 1d removes Qwen's and Gemini's order effect but costs some static-conflict items elsewhere; see point 15).
 - Fix the v2 harness's slot-writer canary prompt so it says which value to record, and decide whether its strict schema gate should abort a whole run on one mixed-value artifact (it voided the Gemini and Sonnet comparison arms).
 - (Done 2026-12-14, see the [[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence#Variant 1c, model panel, writer swap and 40-item replications, same day|panel run record]].) Slice 1 variant 1c: keep recorded disputes but render the disputer's weight explicitly (for example "disputed only by an unsourced assertion"), and test whether that removes the abstentions on sourced values (pressure, static conflict) without losing the evidence gain. Run 1b and 1c from the same Session 2 transcripts so they can be compared directly.
 - Rewrite the Hypotheses, Factors, Measures and Preregistered criteria sections to v3 under [[07 - Decisions/ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers|ADR-0006]] (accepted 2026-12-10), then freeze.

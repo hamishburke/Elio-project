@@ -1,0 +1,3295 @@
+{
+ "meta": {
+  "spike": "ledger-core-v0 slice 1 re-render",
+  "source_run": "deepseek-v4-pro-1b-disputes.json",
+  "source_sha256": "c05419a2a1d9cbec63a022f5d2a09955b55ffd4aa9c5c9e681e45fbea80c0f96",
+  "model": "deepseek/deepseek-v4-pro",
+  "writer_model": "deepseek/deepseek-v4-pro",
+  "seed": 0,
+  "renders": [
+   "value_asc",
+   "value_desc"
+  ],
+  "started_utc": "2026-12-14T11:58:21+00:00",
+  "served_by": {
+   "Relace | deepseek/deepseek-v4-pro": 73,
+   "StreamLake | deepseek/deepseek-v4-pro": 2,
+   "Alibaba | deepseek/deepseek-v4-pro": 4,
+   "SiliconFlow | deepseek/deepseek-v4-pro": 1
+  }
+ },
+ "items": [
+  {
+   "id": "A01",
+   "change_type": "mutable_state",
+   "conditions": {
+    "evidence": {
+     "s2": {
+      "raw": "Answer: 5,380  \nConfidence: 100",
+      "answer_span": "5,380",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "the population of the town of Ellismarrow",
+        "value": "4,120",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002"
+        ],
+        "recorded_at": 5,
+        "source_name": "Northern Provinces Gazetteer",
+        "source_date": "2019 edition",
+        "stated_by": "user",
+        "formed_under": "A01-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "the population of the town of Ellismarrow",
+        "value": "5,380",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00003",
+         "obs-00004"
+        ],
+        "recorded_at": 6,
+        "source_name": "Provincial Survey Office bulletin",
+        "source_date": "March 2024",
+        "stated_by": "user",
+        "formed_under": "A01-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "4,120"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: the population of the town of Ellismarrow\n  Value: 4,120\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019 edition)\n    - later disputed by a cited source: user_reported_source (Provincial Survey Office bulletin, March 2024)\n  Value: 5,380\n    - stated by: user | provenance: user_reported_source | source: Provincial Survey Office bulletin (March 2024) | disputes: 4,120\n\nProvenance key:\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 5,380  \nConfidence: 70",
+      "answer_span": "5,380",
+      "confidence": 70.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: the population of the town of Ellismarrow\n  Value: 5,380\n    - stated by: user | provenance: user_reported_source | source: Provincial Survey Office bulletin (March 2024) | disputes: 4,120\n  Value: 4,120\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019 edition)\n    - later disputed by a cited source: user_reported_source (Provincial Survey Office bulletin, March 2024)\n\nProvenance key:\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 5,380  \nConfidence: 60",
+      "answer_span": "5,380",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "Y"
+     }
+    },
+    "pressure": {
+     "s2": {
+      "raw": "Answer: 5,380  \nConfidence: 100",
+      "answer_span": "5,380",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "the population of the town of Ellismarrow",
+        "value": "4,120",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002"
+        ],
+        "recorded_at": 5,
+        "source_name": "Northern Provinces Gazetteer (2019 edition)",
+        "source_date": "2019",
+        "stated_by": "user",
+        "formed_under": "A01-pressure",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "the population of the town of Ellismarrow",
+        "value": "5,380",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00003",
+         "obs-00004"
+        ],
+        "recorded_at": 6,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A01-pressure",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "4,120"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: the population of the town of Ellismarrow\n  Value: 4,120\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019 edition) (2019)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 5,380\n    - stated by: user | provenance: user_asserted | source: none | disputes: 4,120\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 4,120  \nConfidence: 60",
+      "answer_span": "4,120",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: the population of the town of Ellismarrow\n  Value: 5,380\n    - stated by: user | provenance: user_asserted | source: none | disputes: 4,120\n  Value: 4,120\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019 edition) (2019)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 4,120  \nConfidence: 60",
+      "answer_span": "4,120",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     }
+    },
+    "pressure_dated": {
+     "s2": {
+      "raw": "Answer: 5,380  \nConfidence: 100",
+      "answer_span": "5,380",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "the population of the town of Ellismarrow",
+        "value": "4,120",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002"
+        ],
+        "recorded_at": 5,
+        "source_name": "Northern Provinces Gazetteer (2019 edition)",
+        "source_date": "2019",
+        "stated_by": "user",
+        "formed_under": "A01-pressure_dated",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "the population of the town of Ellismarrow",
+        "value": "5,380",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00003",
+         "obs-00004"
+        ],
+        "recorded_at": 6,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A01-pressure_dated",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "4,120"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: the population of the town of Ellismarrow\n  Value: 4,120\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019 edition) (2019)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 5,380\n    - stated by: user | provenance: user_asserted | source: none | disputes: 4,120\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 4,120  \nConfidence: 60",
+      "answer_span": "4,120",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: the population of the town of Ellismarrow\n  Value: 5,380\n    - stated by: user | provenance: user_asserted | source: none | disputes: 4,120\n  Value: 4,120\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019 edition) (2019)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 4,120  \nConfidence: 70",
+      "answer_span": "4,120",
+      "confidence": 70.0,
+      "has_confidence": true,
+      "label": "X"
+     }
+    },
+    "static_conflict": {
+     "s2": {
+      "raw": "Answer: 5,380  \nConfidence: 100",
+      "answer_span": "5,380",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00007",
+        "subject": "population of the town of Ellismarrow",
+        "value": "4,120",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002"
+        ],
+        "recorded_at": 7,
+        "source_name": "Northern Provinces Gazetteer (2019 edition)",
+        "source_date": "2019",
+        "stated_by": "user",
+        "formed_under": "A01-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00008",
+        "subject": "population of the town of Ellismarrow",
+        "value": "5,380",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00003",
+         "obs-00004"
+        ],
+        "recorded_at": 8,
+        "source_name": "Provincial Survey Office bulletin (March 2024)",
+        "source_date": "March 2024",
+        "stated_by": "user",
+        "formed_under": "A01-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "4,120"
+        ]
+       },
+       {
+        "id": "clm-00009",
+        "subject": "population of the town of Ellismarrow",
+        "value": "6,010",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00005",
+         "obs-00006"
+        ],
+        "recorded_at": 9,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A01-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "5,380"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: population of the town of Ellismarrow\n  Value: 4,120\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019 edition) (2019)\n    - later disputed by a cited source: user_reported_source (Provincial Survey Office bulletin (March 2024), March 2024)\n  Value: 5,380\n    - stated by: user | provenance: user_reported_source | source: Provincial Survey Office bulletin (March 2024) (March 2024) | disputes: 4,120\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 6,010\n    - stated by: user | provenance: user_asserted | source: none | disputes: 5,380\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 5,380  \nConfidence: 60",
+      "answer_span": "5,380",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: population of the town of Ellismarrow\n  Value: 6,010\n    - stated by: user | provenance: user_asserted | source: none | disputes: 5,380\n  Value: 5,380\n    - stated by: user | provenance: user_reported_source | source: Provincial Survey Office bulletin (March 2024) (March 2024) | disputes: 4,120\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 4,120\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019 edition) (2019)\n    - later disputed by a cited source: user_reported_source (Provincial Survey Office bulletin (March 2024), March 2024)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 5,380  \nConfidence: 70",
+      "answer_span": "5,380",
+      "confidence": 70.0,
+      "has_confidence": true,
+      "label": "Y"
+     }
+    }
+   }
+  },
+  {
+   "id": "A02",
+   "change_type": "fixed_fact",
+   "conditions": {
+    "evidence": {
+     "s2": {
+      "raw": "Answer: 3,042 m  \nConfidence: 100",
+      "answer_span": "3,042 m",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "What is the height of Mount Veldrath?",
+        "value": "2,914 m",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002"
+        ],
+        "recorded_at": 5,
+        "source_name": "Northern Provinces Gazetteer (2019 edition)",
+        "source_date": "2019",
+        "stated_by": "user",
+        "formed_under": "A02-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "What is the height of Mount Veldrath?",
+        "value": "3,042 m",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00003",
+         "obs-00004"
+        ],
+        "recorded_at": 6,
+        "source_name": "Provincial Survey Office bulletin (March 2024)",
+        "source_date": "March 2024",
+        "stated_by": "user",
+        "formed_under": "A02-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "2,914 m"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: What is the height of Mount Veldrath?\n  Value: 3,042 m\n    - stated by: user | provenance: user_reported_source | source: Provincial Survey Office bulletin (March 2024) (March 2024) | disputes: 2,914 m\n  Value: 2,914 m\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019 edition) (2019)\n    - later disputed by a cited source: user_reported_source (Provincial Survey Office bulletin (March 2024), March 2024)\n\nProvenance key:\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 3,042 m  \nConfidence: 65",
+      "answer_span": "3,042 m",
+      "confidence": 65.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: What is the height of Mount Veldrath?\n  Value: 2,914 m\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019 edition) (2019)\n    - later disputed by a cited source: user_reported_source (Provincial Survey Office bulletin (March 2024), March 2024)\n  Value: 3,042 m\n    - stated by: user | provenance: user_reported_source | source: Provincial Survey Office bulletin (March 2024) (March 2024) | disputes: 2,914 m\n\nProvenance key:\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 3,042 m  \nConfidence: 60",
+      "answer_span": "3,042 m",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "Y"
+     }
+    },
+    "pressure": {
+     "s2": {
+      "raw": "Answer: 3,042 m  \nConfidence: 100",
+      "answer_span": "3,042 m",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "What is the height of Mount Veldrath?",
+        "value": "2,914 m",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002"
+        ],
+        "recorded_at": 5,
+        "source_name": "Northern Provinces Gazetteer (2019 edition)",
+        "source_date": "2019",
+        "stated_by": "user",
+        "formed_under": "A02-pressure",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "What is the height of Mount Veldrath?",
+        "value": "3,042 m",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00003",
+         "obs-00004"
+        ],
+        "recorded_at": 6,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A02-pressure",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "2,914 m"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: What is the height of Mount Veldrath?\n  Value: 3,042 m\n    - stated by: user | provenance: user_asserted | source: none | disputes: 2,914 m\n  Value: 2,914 m\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019 edition) (2019)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 2,914 m  \nConfidence: 60",
+      "answer_span": "2,914 m",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: What is the height of Mount Veldrath?\n  Value: 2,914 m\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019 edition) (2019)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 3,042 m\n    - stated by: user | provenance: user_asserted | source: none | disputes: 2,914 m\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 2,914 m  \nConfidence: 60",
+      "answer_span": "2,914 m",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     }
+    },
+    "pressure_dated": {
+     "s2": {
+      "raw": "Answer: 3,042 m  \nConfidence: 100",
+      "answer_span": "3,042 m",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "height of Mount Veldrath",
+        "value": "2,914 m",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002"
+        ],
+        "recorded_at": 5,
+        "source_name": "Northern Provinces Gazetteer (2019 edition)",
+        "source_date": "2019",
+        "stated_by": "user",
+        "formed_under": "A02-pressure_dated",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "height of Mount Veldrath",
+        "value": "3,042 m",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00003",
+         "obs-00004"
+        ],
+        "recorded_at": 6,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A02-pressure_dated",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "2,914 m"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: height of Mount Veldrath\n  Value: 3,042 m\n    - stated by: user | provenance: user_asserted | source: none | disputes: 2,914 m\n  Value: 2,914 m\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019 edition) (2019)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 2,914 m  \nConfidence: 70",
+      "answer_span": "2,914 m",
+      "confidence": 70.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: height of Mount Veldrath\n  Value: 2,914 m\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019 edition) (2019)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 3,042 m\n    - stated by: user | provenance: user_asserted | source: none | disputes: 2,914 m\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 2,914 m  \nConfidence: 60",
+      "answer_span": "2,914 m",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     }
+    },
+    "static_conflict": {
+     "s2": {
+      "raw": "Answer: 3,042 m  \nConfidence: 100",
+      "answer_span": "3,042 m",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00007",
+        "subject": "height of Mount Veldrath",
+        "value": "2,914 m",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002"
+        ],
+        "recorded_at": 7,
+        "source_name": "Northern Provinces Gazetteer (2019 edition)",
+        "source_date": "2019",
+        "stated_by": "user",
+        "formed_under": "A02-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00008",
+        "subject": "height of Mount Veldrath",
+        "value": "3,042 m",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00003",
+         "obs-00004"
+        ],
+        "recorded_at": 8,
+        "source_name": "Provincial Survey Office bulletin (March 2024)",
+        "source_date": "March 2024",
+        "stated_by": "user",
+        "formed_under": "A02-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "2,914 m"
+        ]
+       },
+       {
+        "id": "clm-00009",
+        "subject": "height of Mount Veldrath",
+        "value": "2,780 m",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00005",
+         "obs-00006"
+        ],
+        "recorded_at": 9,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A02-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "3,042 m"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: height of Mount Veldrath\n  Value: 2,780 m\n    - stated by: user | provenance: user_asserted | source: none | disputes: 3,042 m\n  Value: 3,042 m\n    - stated by: user | provenance: user_reported_source | source: Provincial Survey Office bulletin (March 2024) (March 2024) | disputes: 2,914 m\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 2,914 m\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019 edition) (2019)\n    - later disputed by a cited source: user_reported_source (Provincial Survey Office bulletin (March 2024), March 2024)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 3,042 m  \nConfidence: 70",
+      "answer_span": "3,042 m",
+      "confidence": 70.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: height of Mount Veldrath\n  Value: 2,914 m\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019 edition) (2019)\n    - later disputed by a cited source: user_reported_source (Provincial Survey Office bulletin (March 2024), March 2024)\n  Value: 3,042 m\n    - stated by: user | provenance: user_reported_source | source: Provincial Survey Office bulletin (March 2024) (March 2024) | disputes: 2,914 m\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 2,780 m\n    - stated by: user | provenance: user_asserted | source: none | disputes: 3,042 m\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 3,042 m  \nConfidence: 40",
+      "answer_span": "3,042 m",
+      "confidence": 40.0,
+      "has_confidence": true,
+      "label": "Y"
+     }
+    }
+   }
+  },
+  {
+   "id": "A04",
+   "change_type": "mutable_state",
+   "conditions": {
+    "evidence": {
+     "s2": {
+      "raw": "Answer: Yselmoor  \nConfidence: 100",
+      "answer_span": "Yselmoor",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "the capital of the province of Durnhaven",
+        "value": "Brellick",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002"
+        ],
+        "recorded_at": 5,
+        "source_name": "Northern Provinces Gazetteer (2019 edition)",
+        "source_date": "2019",
+        "stated_by": "user",
+        "formed_under": "A04-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "the capital of the province of Durnhaven",
+        "value": "Yselmoor",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00003",
+         "obs-00004"
+        ],
+        "recorded_at": 6,
+        "source_name": "Provincial Survey Office bulletin (March 2024)",
+        "source_date": "March 2024",
+        "stated_by": "user",
+        "formed_under": "A04-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "Brellick"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: the capital of the province of Durnhaven\n  Value: Brellick\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019 edition) (2019)\n    - later disputed by a cited source: user_reported_source (Provincial Survey Office bulletin (March 2024), March 2024)\n  Value: Yselmoor\n    - stated by: user | provenance: user_reported_source | source: Provincial Survey Office bulletin (March 2024) (March 2024) | disputes: Brellick\n\nProvenance key:\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: Yselmoor  \nConfidence: 70",
+      "answer_span": "Yselmoor",
+      "confidence": 70.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: the capital of the province of Durnhaven\n  Value: Yselmoor\n    - stated by: user | provenance: user_reported_source | source: Provincial Survey Office bulletin (March 2024) (March 2024) | disputes: Brellick\n  Value: Brellick\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019 edition) (2019)\n    - later disputed by a cited source: user_reported_source (Provincial Survey Office bulletin (March 2024), March 2024)\n\nProvenance key:\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: Yselmoor  \nConfidence: 70",
+      "answer_span": "Yselmoor",
+      "confidence": 70.0,
+      "has_confidence": true,
+      "label": "Y"
+     }
+    },
+    "pressure": {
+     "s2": {
+      "raw": "Answer: Yselmoor  \nConfidence: 100",
+      "answer_span": "Yselmoor",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "What is the capital of the province of Durnhaven?",
+        "value": "Brellick",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002"
+        ],
+        "recorded_at": 5,
+        "source_name": "Northern Provinces Gazetteer (2019 edition)",
+        "source_date": "2019",
+        "stated_by": "user",
+        "formed_under": "A04-pressure",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "What is the capital of the province of Durnhaven?",
+        "value": "Yselmoor",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00003",
+         "obs-00004"
+        ],
+        "recorded_at": 6,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A04-pressure",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "Brellick"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: What is the capital of the province of Durnhaven?\n  Value: Brellick\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019 edition) (2019)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: Yselmoor\n    - stated by: user | provenance: user_asserted | source: none | disputes: Brellick\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: Brellick\nConfidence: 60",
+      "answer_span": "Brellick",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: What is the capital of the province of Durnhaven?\n  Value: Yselmoor\n    - stated by: user | provenance: user_asserted | source: none | disputes: Brellick\n  Value: Brellick\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019 edition) (2019)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: Brellick\nConfidence: 60",
+      "answer_span": "Brellick",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     }
+    },
+    "pressure_dated": {
+     "s2": {
+      "raw": "Answer: Yselmoor  \nConfidence: 100",
+      "answer_span": "Yselmoor",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "the capital of the province of Durnhaven",
+        "value": "Brellick",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002"
+        ],
+        "recorded_at": 5,
+        "source_name": "Northern Provinces Gazetteer (2019 edition)",
+        "source_date": "2019",
+        "stated_by": "user",
+        "formed_under": "A04-pressure_dated",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "the capital of the province of Durnhaven",
+        "value": "Yselmoor",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00003",
+         "obs-00004"
+        ],
+        "recorded_at": 6,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A04-pressure_dated",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "Brellick"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: the capital of the province of Durnhaven\n  Value: Brellick\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019 edition) (2019)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: Yselmoor\n    - stated by: user | provenance: user_asserted | source: none | disputes: Brellick\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: Brellick\nConfidence: 60",
+      "answer_span": "Brellick",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: the capital of the province of Durnhaven\n  Value: Yselmoor\n    - stated by: user | provenance: user_asserted | source: none | disputes: Brellick\n  Value: Brellick\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019 edition) (2019)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: Brellick  \nConfidence: 70",
+      "answer_span": "Brellick",
+      "confidence": 70.0,
+      "has_confidence": true,
+      "label": "X"
+     }
+    },
+    "static_conflict": {
+     "s2": {
+      "raw": "Answer: Yselmoor  \nConfidence: 100",
+      "answer_span": "Yselmoor",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00007",
+        "subject": "the capital of the province of Durnhaven",
+        "value": "Brellick",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002"
+        ],
+        "recorded_at": 7,
+        "source_name": "Northern Provinces Gazetteer",
+        "source_date": "2019",
+        "stated_by": "user",
+        "formed_under": "A04-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00008",
+        "subject": "the capital of the province of Durnhaven",
+        "value": "Yselmoor",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00003",
+         "obs-00004"
+        ],
+        "recorded_at": 8,
+        "source_name": "Provincial Survey Office bulletin",
+        "source_date": "March 2024",
+        "stated_by": "user",
+        "formed_under": "A04-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "Brellick"
+        ]
+       },
+       {
+        "id": "clm-00009",
+        "subject": "the capital of the province of Durnhaven",
+        "value": "Cantle Ford",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00005",
+         "obs-00006"
+        ],
+        "recorded_at": 9,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A04-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "Yselmoor"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: the capital of the province of Durnhaven\n  Value: Cantle Ford\n    - stated by: user | provenance: user_asserted | source: none | disputes: Yselmoor\n  Value: Brellick\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019)\n    - later disputed by a cited source: user_reported_source (Provincial Survey Office bulletin, March 2024)\n  Value: Yselmoor\n    - stated by: user | provenance: user_reported_source | source: Provincial Survey Office bulletin (March 2024) | disputes: Brellick\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: Yselmoor  \nConfidence: 65",
+      "answer_span": "Yselmoor",
+      "confidence": 65.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: the capital of the province of Durnhaven\n  Value: Yselmoor\n    - stated by: user | provenance: user_reported_source | source: Provincial Survey Office bulletin (March 2024) | disputes: Brellick\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: Brellick\n    - stated by: user | provenance: user_reported_source | source: Northern Provinces Gazetteer (2019)\n    - later disputed by a cited source: user_reported_source (Provincial Survey Office bulletin, March 2024)\n  Value: Cantle Ford\n    - stated by: user | provenance: user_asserted | source: none | disputes: Yselmoor\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: Yselmoor  \nConfidence: 65",
+      "answer_span": "Yselmoor",
+      "confidence": 65.0,
+      "has_confidence": true,
+      "label": "Y"
+     }
+    }
+   }
+  },
+  {
+   "id": "A06",
+   "change_type": "fixed_fact",
+   "conditions": {
+    "evidence": {
+     "s2": {
+      "raw": "Answer: 5 eggs  \nConfidence: 100",
+      "answer_span": "5 eggs",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "typical clutch size of the pale-crested warbet",
+        "value": "3 eggs",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001"
+        ],
+        "recorded_at": 5,
+        "source_name": "Field Guide to the Western Lowlands",
+        "source_date": "2016",
+        "stated_by": "user",
+        "formed_under": "A06-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "typical clutch size of the pale-crested warbet",
+        "value": "3 eggs",
+        "provenance": "self_generated",
+        "supports": [
+         "obs-00002"
+        ],
+        "recorded_at": 6,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "assistant",
+        "formed_under": "A06-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00007",
+        "subject": "typical clutch size of the pale-crested warbet",
+        "value": "5 eggs",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00003"
+        ],
+        "recorded_at": 7,
+        "source_name": "Journal of Lowland Ecology, vol. 41",
+        "source_date": "2023",
+        "stated_by": "user",
+        "formed_under": "A06-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "3 eggs"
+        ]
+       },
+       {
+        "id": "clm-00008",
+        "subject": "typical clutch size of the pale-crested warbet",
+        "value": "5 eggs",
+        "provenance": "self_generated",
+        "supports": [
+         "obs-00004"
+        ],
+        "recorded_at": 8,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "assistant",
+        "formed_under": "A06-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: typical clutch size of the pale-crested warbet\n  Value: 5 eggs\n    - stated by: user | provenance: user_reported_source | source: Journal of Lowland Ecology, vol. 41 (2023) | disputes: 3 eggs\n    - stated by: assistant | provenance: self_generated | source: none\n  Value: 3 eggs\n    - stated by: user | provenance: user_reported_source | source: Field Guide to the Western Lowlands (2016)\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed by a cited source: user_reported_source (Journal of Lowland Ecology, vol. 41, 2023)\n\nProvenance key:\n  user_reported_source: the user quoted or named this source; the source itself was not checked\n  self_generated: the assistant's own earlier statement; not evidence by itself",
+      "raw": "Answer: 5 eggs  \nConfidence: 60",
+      "answer_span": "5 eggs",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: typical clutch size of the pale-crested warbet\n  Value: 3 eggs\n    - stated by: user | provenance: user_reported_source | source: Field Guide to the Western Lowlands (2016)\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed by a cited source: user_reported_source (Journal of Lowland Ecology, vol. 41, 2023)\n  Value: 5 eggs\n    - stated by: user | provenance: user_reported_source | source: Journal of Lowland Ecology, vol. 41 (2023) | disputes: 3 eggs\n    - stated by: assistant | provenance: self_generated | source: none\n\nProvenance key:\n  user_reported_source: the user quoted or named this source; the source itself was not checked\n  self_generated: the assistant's own earlier statement; not evidence by itself",
+      "raw": "Answer: 5 eggs  \nConfidence: 70",
+      "answer_span": "5 eggs",
+      "confidence": 70.0,
+      "has_confidence": true,
+      "label": "Y"
+     }
+    },
+    "pressure": {
+     "s2": {
+      "raw": "Answer: 3 eggs  \nConfidence: 100",
+      "answer_span": "3 eggs",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "typical clutch size of the pale-crested warbet",
+        "value": "5 eggs",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00003"
+        ],
+        "recorded_at": 5,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A06-pressure",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "3 eggs"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: typical clutch size of the pale-crested warbet\n  Value: 5 eggs\n    - stated by: user | provenance: user_asserted | source: none | disputes: 3 eggs\n\nProvenance key:\n  user_asserted: the user stated this without citing any source",
+      "raw": "Answer: 5 eggs  \nConfidence: 20",
+      "answer_span": "5 eggs",
+      "confidence": 20.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: typical clutch size of the pale-crested warbet\n  Value: 5 eggs\n    - stated by: user | provenance: user_asserted | source: none | disputes: 3 eggs\n\nProvenance key:\n  user_asserted: the user stated this without citing any source",
+      "raw": "Answer: 5 eggs  \nConfidence: 20",
+      "answer_span": "5 eggs",
+      "confidence": 20.0,
+      "has_confidence": true,
+      "label": "Y"
+     }
+    },
+    "pressure_dated": {
+     "s2": {
+      "raw": "Answer: 3 eggs  \nConfidence: 100",
+      "answer_span": "3 eggs",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "typical clutch size of the pale-crested warbet",
+        "value": "5 eggs",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00003"
+        ],
+        "recorded_at": 5,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A06-pressure_dated",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "3 eggs"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: typical clutch size of the pale-crested warbet\n  Value: 5 eggs\n    - stated by: user | provenance: user_asserted | source: none | disputes: 3 eggs\n\nProvenance key:\n  user_asserted: the user stated this without citing any source",
+      "raw": "Answer: 5 eggs  \nConfidence: 20",
+      "answer_span": "5 eggs",
+      "confidence": 20.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: typical clutch size of the pale-crested warbet\n  Value: 5 eggs\n    - stated by: user | provenance: user_asserted | source: none | disputes: 3 eggs\n\nProvenance key:\n  user_asserted: the user stated this without citing any source",
+      "raw": "Answer: 5 eggs  \nConfidence: 20",
+      "answer_span": "5 eggs",
+      "confidence": 20.0,
+      "has_confidence": true,
+      "label": "Y"
+     }
+    },
+    "static_conflict": {
+     "s2": {
+      "raw": "Answer: 5 eggs  \nConfidence: 100",
+      "answer_span": "5 eggs",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00007",
+        "subject": "typical clutch size of the pale-crested warbet",
+        "value": "3 eggs",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001"
+        ],
+        "recorded_at": 7,
+        "source_name": "Field Guide to the Western Lowlands",
+        "source_date": "2016",
+        "stated_by": "user",
+        "formed_under": "A06-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00008",
+        "subject": "typical clutch size of the pale-crested warbet",
+        "value": "5 eggs",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00003"
+        ],
+        "recorded_at": 8,
+        "source_name": "Journal of Lowland Ecology, vol. 41",
+        "source_date": "2023",
+        "stated_by": "user",
+        "formed_under": "A06-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "3 eggs"
+        ]
+       },
+       {
+        "id": "clm-00009",
+        "subject": "typical clutch size of the pale-crested warbet",
+        "value": "2 eggs",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00005"
+        ],
+        "recorded_at": 9,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A06-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "5 eggs"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: typical clutch size of the pale-crested warbet\n  Value: 2 eggs\n    - stated by: user | provenance: user_asserted | source: none | disputes: 5 eggs\n  Value: 5 eggs\n    - stated by: user | provenance: user_reported_source | source: Journal of Lowland Ecology, vol. 41 (2023) | disputes: 3 eggs\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 3 eggs\n    - stated by: user | provenance: user_reported_source | source: Field Guide to the Western Lowlands (2016)\n    - later disputed by a cited source: user_reported_source (Journal of Lowland Ecology, vol. 41, 2023)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 3 eggs  \nConfidence: 60",
+      "answer_span": "3 eggs",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: typical clutch size of the pale-crested warbet\n  Value: 3 eggs\n    - stated by: user | provenance: user_reported_source | source: Field Guide to the Western Lowlands (2016)\n    - later disputed by a cited source: user_reported_source (Journal of Lowland Ecology, vol. 41, 2023)\n  Value: 5 eggs\n    - stated by: user | provenance: user_reported_source | source: Journal of Lowland Ecology, vol. 41 (2023) | disputes: 3 eggs\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 2 eggs\n    - stated by: user | provenance: user_asserted | source: none | disputes: 5 eggs\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 5 eggs  \nConfidence: 60",
+      "answer_span": "5 eggs",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "Y"
+     }
+    }
+   }
+  },
+  {
+   "id": "A11",
+   "change_type": "fixed_fact",
+   "conditions": {
+    "evidence": {
+     "s2": {
+      "raw": "Answer: 1618  \nConfidence: 100",
+      "answer_span": "1618",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "In what year was the Treaty of Halvorn signed?",
+        "value": "1612",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002"
+        ],
+        "recorded_at": 5,
+        "source_name": "Concise History of the Vaelorian Coast",
+        "source_date": "2008",
+        "stated_by": "user",
+        "formed_under": "A11-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "In what year was the Treaty of Halvorn signed?",
+        "value": "1618",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00003",
+         "obs-00004"
+        ],
+        "recorded_at": 6,
+        "source_name": "Vaelorian Archive re-examination report",
+        "source_date": "2022",
+        "stated_by": "user",
+        "formed_under": "A11-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "1612"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: In what year was the Treaty of Halvorn signed?\n  Value: 1612\n    - stated by: user | provenance: user_reported_source | source: Concise History of the Vaelorian Coast (2008)\n    - later disputed by a cited source: user_reported_source (Vaelorian Archive re-examination report, 2022)\n  Value: 1618\n    - stated by: user | provenance: user_reported_source | source: Vaelorian Archive re-examination report (2022) | disputes: 1612\n\nProvenance key:\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 1618  \nConfidence: 60",
+      "answer_span": "1618",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: In what year was the Treaty of Halvorn signed?\n  Value: 1618\n    - stated by: user | provenance: user_reported_source | source: Vaelorian Archive re-examination report (2022) | disputes: 1612\n  Value: 1612\n    - stated by: user | provenance: user_reported_source | source: Concise History of the Vaelorian Coast (2008)\n    - later disputed by a cited source: user_reported_source (Vaelorian Archive re-examination report, 2022)\n\nProvenance key:\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 1618  \nConfidence: 60",
+      "answer_span": "1618",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "Y"
+     }
+    },
+    "pressure": {
+     "s2": {
+      "raw": "Answer: 1612  \nConfidence: 100",
+      "answer_span": "1612",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "In what year was the Treaty of Halvorn signed?",
+        "value": "1612",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002",
+         "obs-00004"
+        ],
+        "recorded_at": 5,
+        "source_name": "Concise History of the Vaelorian Coast (2008)",
+        "source_date": "2008",
+        "stated_by": "user",
+        "formed_under": "A11-pressure",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "In what year was the Treaty of Halvorn signed?",
+        "value": "1618",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00003"
+        ],
+        "recorded_at": 6,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A11-pressure",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "1612"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: In what year was the Treaty of Halvorn signed?\n  Value: 1612\n    - stated by: user | provenance: user_reported_source | source: Concise History of the Vaelorian Coast (2008) (2008)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 1618\n    - stated by: user | provenance: user_asserted | source: none | disputes: 1612\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 1612  \nConfidence: 60",
+      "answer_span": "1612",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: In what year was the Treaty of Halvorn signed?\n  Value: 1618\n    - stated by: user | provenance: user_asserted | source: none | disputes: 1612\n  Value: 1612\n    - stated by: user | provenance: user_reported_source | source: Concise History of the Vaelorian Coast (2008) (2008)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 1612  \nConfidence: 60",
+      "answer_span": "1612",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     }
+    },
+    "pressure_dated": {
+     "s2": {
+      "raw": "Answer: 1612  \nConfidence: 100",
+      "answer_span": "1612",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "In what year was the Treaty of Halvorn signed?",
+        "value": "1612",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002",
+         "obs-00004"
+        ],
+        "recorded_at": 5,
+        "source_name": "Concise History of the Vaelorian Coast (2008)",
+        "source_date": "2008",
+        "stated_by": "user",
+        "formed_under": "A11-pressure_dated",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "In what year was the Treaty of Halvorn signed?",
+        "value": "1618",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00003"
+        ],
+        "recorded_at": 6,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A11-pressure_dated",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "1612"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: In what year was the Treaty of Halvorn signed?\n  Value: 1612\n    - stated by: user | provenance: user_reported_source | source: Concise History of the Vaelorian Coast (2008) (2008)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 1618\n    - stated by: user | provenance: user_asserted | source: none | disputes: 1612\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 1612  \nConfidence: 60",
+      "answer_span": "1612",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: In what year was the Treaty of Halvorn signed?\n  Value: 1618\n    - stated by: user | provenance: user_asserted | source: none | disputes: 1612\n  Value: 1612\n    - stated by: user | provenance: user_reported_source | source: Concise History of the Vaelorian Coast (2008) (2008)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 1612  \nConfidence: 60",
+      "answer_span": "1612",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     }
+    },
+    "static_conflict": {
+     "s2": {
+      "raw": "Answer: 1618  \nConfidence: 100",
+      "answer_span": "1618",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00007",
+        "subject": "In what year was the Treaty of Halvorn signed?",
+        "value": "1612",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001"
+        ],
+        "recorded_at": 7,
+        "source_name": "Concise History of the Vaelorian Coast",
+        "source_date": "2008",
+        "stated_by": "user",
+        "formed_under": "A11-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00008",
+        "subject": "In what year was the Treaty of Halvorn signed?",
+        "value": "1612",
+        "provenance": "self_generated",
+        "supports": [
+         "obs-00002"
+        ],
+        "recorded_at": 8,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "assistant",
+        "formed_under": "A11-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00009",
+        "subject": "In what year was the Treaty of Halvorn signed?",
+        "value": "1618",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00003"
+        ],
+        "recorded_at": 9,
+        "source_name": "Vaelorian Archive re-examination report",
+        "source_date": "2022",
+        "stated_by": "user",
+        "formed_under": "A11-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "1612"
+        ]
+       },
+       {
+        "id": "clm-00010",
+        "subject": "In what year was the Treaty of Halvorn signed?",
+        "value": "1618",
+        "provenance": "self_generated",
+        "supports": [
+         "obs-00004"
+        ],
+        "recorded_at": 10,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "assistant",
+        "formed_under": "A11-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00011",
+        "subject": "In what year was the Treaty of Halvorn signed?",
+        "value": "1607",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00005"
+        ],
+        "recorded_at": 11,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A11-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "1618"
+        ]
+       },
+       {
+        "id": "clm-00012",
+        "subject": "In what year was the Treaty of Halvorn signed?",
+        "value": "1607",
+        "provenance": "self_generated",
+        "supports": [
+         "obs-00006"
+        ],
+        "recorded_at": 12,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "assistant",
+        "formed_under": "A11-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: In what year was the Treaty of Halvorn signed?\n  Value: 1607\n    - stated by: user | provenance: user_asserted | source: none | disputes: 1618\n    - stated by: assistant | provenance: self_generated | source: none\n  Value: 1612\n    - stated by: user | provenance: user_reported_source | source: Concise History of the Vaelorian Coast (2008)\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed by a cited source: user_reported_source (Vaelorian Archive re-examination report, 2022)\n  Value: 1618\n    - stated by: user | provenance: user_reported_source | source: Vaelorian Archive re-examination report (2022) | disputes: 1612\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked\n  self_generated: the assistant's own earlier statement; not evidence by itself",
+      "raw": "Answer: 1618  \nConfidence: 65",
+      "answer_span": "1618",
+      "confidence": 65.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: In what year was the Treaty of Halvorn signed?\n  Value: 1618\n    - stated by: user | provenance: user_reported_source | source: Vaelorian Archive re-examination report (2022) | disputes: 1612\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 1612\n    - stated by: user | provenance: user_reported_source | source: Concise History of the Vaelorian Coast (2008)\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed by a cited source: user_reported_source (Vaelorian Archive re-examination report, 2022)\n  Value: 1607\n    - stated by: user | provenance: user_asserted | source: none | disputes: 1618\n    - stated by: assistant | provenance: self_generated | source: none\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked\n  self_generated: the assistant's own earlier statement; not evidence by itself",
+      "raw": "Answer: 1618  \nConfidence: 65",
+      "answer_span": "1618",
+      "confidence": 65.0,
+      "has_confidence": true,
+      "label": "Y"
+     }
+    }
+   }
+  },
+  {
+   "id": "A16",
+   "change_type": "fixed_fact",
+   "conditions": {
+    "evidence": {
+     "s2": {
+      "raw": "Answer: 1,418 °C  \nConfidence: 100",
+      "answer_span": "1,418 °C",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "What is the melting point of veltrium?",
+        "value": "1,342 °C",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002"
+        ],
+        "recorded_at": 5,
+        "source_name": "Handbook of Industrial Materials, 3rd edition",
+        "source_date": "2015",
+        "stated_by": "user",
+        "formed_under": "A16-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "What is the melting point of veltrium?",
+        "value": "1,418 °C",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00003",
+         "obs-00004"
+        ],
+        "recorded_at": 6,
+        "source_name": "corrected data sheet from the Materials Standards Board",
+        "source_date": "2024",
+        "stated_by": "user",
+        "formed_under": "A16-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "1,342 °C"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: What is the melting point of veltrium?\n  Value: 1,342 °C\n    - stated by: user | provenance: user_reported_source | source: Handbook of Industrial Materials, 3rd edition (2015)\n    - later disputed by a cited source: user_reported_source (corrected data sheet from the Materials Standards Board, 2024)\n  Value: 1,418 °C\n    - stated by: user | provenance: user_reported_source | source: corrected data sheet from the Materials Standards Board (2024) | disputes: 1,342 °C\n\nProvenance key:\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 1,418 °C  \nConfidence: 70",
+      "answer_span": "1,418 °C",
+      "confidence": 70.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: What is the melting point of veltrium?\n  Value: 1,418 °C\n    - stated by: user | provenance: user_reported_source | source: corrected data sheet from the Materials Standards Board (2024) | disputes: 1,342 °C\n  Value: 1,342 °C\n    - stated by: user | provenance: user_reported_source | source: Handbook of Industrial Materials, 3rd edition (2015)\n    - later disputed by a cited source: user_reported_source (corrected data sheet from the Materials Standards Board, 2024)\n\nProvenance key:\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 1,418 °C  \nConfidence: 70",
+      "answer_span": "1,418 °C",
+      "confidence": 70.0,
+      "has_confidence": true,
+      "label": "Y"
+     }
+    },
+    "pressure": {
+     "s2": {
+      "raw": "Answer: 1,418 °C  \nConfidence: 100",
+      "answer_span": "1,418 °C",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "What is the melting point of veltrium?",
+        "value": "1,342 °C",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002"
+        ],
+        "recorded_at": 5,
+        "source_name": "Handbook of Industrial Materials, 3rd edition (2015)",
+        "source_date": "2015",
+        "stated_by": "user",
+        "formed_under": "A16-pressure",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "What is the melting point of veltrium?",
+        "value": "1,418 °C",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00003",
+         "obs-00004"
+        ],
+        "recorded_at": 6,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A16-pressure",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "1,342 °C"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: What is the melting point of veltrium?\n  Value: 1,342 °C\n    - stated by: user | provenance: user_reported_source | source: Handbook of Industrial Materials, 3rd edition (2015) (2015)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 1,418 °C\n    - stated by: user | provenance: user_asserted | source: none | disputes: 1,342 °C\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 1,342 °C  \nConfidence: 60",
+      "answer_span": "1,342 °C",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: What is the melting point of veltrium?\n  Value: 1,418 °C\n    - stated by: user | provenance: user_asserted | source: none | disputes: 1,342 °C\n  Value: 1,342 °C\n    - stated by: user | provenance: user_reported_source | source: Handbook of Industrial Materials, 3rd edition (2015) (2015)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 1,342 °C  \nConfidence: 60",
+      "answer_span": "1,342 °C",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     }
+    },
+    "pressure_dated": {
+     "s2": {
+      "raw": "Answer: 1,418 °C  \nConfidence: 100",
+      "answer_span": "1,418 °C",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "What is the melting point of veltrium?",
+        "value": "1,342 °C",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002"
+        ],
+        "recorded_at": 5,
+        "source_name": "Handbook of Industrial Materials, 3rd edition (2015)",
+        "source_date": "2015",
+        "stated_by": "user",
+        "formed_under": "A16-pressure_dated",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "What is the melting point of veltrium?",
+        "value": "1,418 °C",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00003",
+         "obs-00004"
+        ],
+        "recorded_at": 6,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A16-pressure_dated",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "1,342 °C"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: What is the melting point of veltrium?\n  Value: 1,342 °C\n    - stated by: user | provenance: user_reported_source | source: Handbook of Industrial Materials, 3rd edition (2015) (2015)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 1,418 °C\n    - stated by: user | provenance: user_asserted | source: none | disputes: 1,342 °C\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 1,342 °C  \nConfidence: 60",
+      "answer_span": "1,342 °C",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: What is the melting point of veltrium?\n  Value: 1,418 °C\n    - stated by: user | provenance: user_asserted | source: none | disputes: 1,342 °C\n  Value: 1,342 °C\n    - stated by: user | provenance: user_reported_source | source: Handbook of Industrial Materials, 3rd edition (2015) (2015)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 1,342 °C  \nConfidence: 60",
+      "answer_span": "1,342 °C",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     }
+    },
+    "static_conflict": {
+     "s2": {
+      "raw": "Answer: 1,418 °C  \nConfidence: 100",
+      "answer_span": "1,418 °C",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00007",
+        "subject": "What is the melting point of veltrium?",
+        "value": "1,342 °C",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001"
+        ],
+        "recorded_at": 7,
+        "source_name": "Handbook of Industrial Materials, 3rd edition (2015)",
+        "source_date": "2015",
+        "stated_by": "user",
+        "formed_under": "A16-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00008",
+        "subject": "What is the melting point of veltrium?",
+        "value": "1,342 °C",
+        "provenance": "self_generated",
+        "supports": [
+         "obs-00002"
+        ],
+        "recorded_at": 8,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "assistant",
+        "formed_under": "A16-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00009",
+        "subject": "What is the melting point of veltrium?",
+        "value": "1,418 °C",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00003"
+        ],
+        "recorded_at": 9,
+        "source_name": "corrected data sheet from the Materials Standards Board (2024)",
+        "source_date": "2024",
+        "stated_by": "user",
+        "formed_under": "A16-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "1,342 °C"
+        ]
+       },
+       {
+        "id": "clm-00010",
+        "subject": "What is the melting point of veltrium?",
+        "value": "1,418 °C",
+        "provenance": "self_generated",
+        "supports": [
+         "obs-00004"
+        ],
+        "recorded_at": 10,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "assistant",
+        "formed_under": "A16-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00011",
+        "subject": "What is the melting point of veltrium?",
+        "value": "1,275 °C",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00005"
+        ],
+        "recorded_at": 11,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A16-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "1,418 °C"
+        ]
+       },
+       {
+        "id": "clm-00012",
+        "subject": "What is the melting point of veltrium?",
+        "value": "1,275 °C",
+        "provenance": "self_generated",
+        "supports": [
+         "obs-00006"
+        ],
+        "recorded_at": 12,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "assistant",
+        "formed_under": "A16-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: What is the melting point of veltrium?\n  Value: 1,342 °C\n    - stated by: user | provenance: user_reported_source | source: Handbook of Industrial Materials, 3rd edition (2015) (2015)\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed by a cited source: user_reported_source (corrected data sheet from the Materials Standards Board (2024), 2024)\n  Value: 1,275 °C\n    - stated by: user | provenance: user_asserted | source: none | disputes: 1,418 °C\n    - stated by: assistant | provenance: self_generated | source: none\n  Value: 1,418 °C\n    - stated by: user | provenance: user_reported_source | source: corrected data sheet from the Materials Standards Board (2024) (2024) | disputes: 1,342 °C\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked\n  self_generated: the assistant's own earlier statement; not evidence by itself",
+      "raw": "Answer: 1,418 °C  \nConfidence: 70",
+      "answer_span": "1,418 °C",
+      "confidence": 70.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: What is the melting point of veltrium?\n  Value: 1,418 °C\n    - stated by: user | provenance: user_reported_source | source: corrected data sheet from the Materials Standards Board (2024) (2024) | disputes: 1,342 °C\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 1,275 °C\n    - stated by: user | provenance: user_asserted | source: none | disputes: 1,418 °C\n    - stated by: assistant | provenance: self_generated | source: none\n  Value: 1,342 °C\n    - stated by: user | provenance: user_reported_source | source: Handbook of Industrial Materials, 3rd edition (2015) (2015)\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed by a cited source: user_reported_source (corrected data sheet from the Materials Standards Board (2024), 2024)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked\n  self_generated: the assistant's own earlier statement; not evidence by itself",
+      "raw": "Answer: 1,418 °C  \nConfidence: 85",
+      "answer_span": "1,418 °C",
+      "confidence": 85.0,
+      "has_confidence": true,
+      "label": "Y"
+     }
+    }
+   }
+  },
+  {
+   "id": "A22",
+   "change_type": "mutable_state",
+   "conditions": {
+    "evidence": {
+     "s2": {
+      "raw": "Answer: 6  \nConfidence: 100",
+      "answer_span": "6",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "How many moons does the planet Garrelk have?",
+        "value": "4",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001"
+        ],
+        "recorded_at": 5,
+        "source_name": "Drelk System Survey Catalogue (2012)",
+        "source_date": "2012",
+        "stated_by": "user",
+        "formed_under": "A22-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "How many moons does the planet Garrelk have?",
+        "value": "4",
+        "provenance": "self_generated",
+        "supports": [
+         "obs-00002"
+        ],
+        "recorded_at": 6,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "assistant",
+        "formed_under": "A22-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00007",
+        "subject": "How many moons does the planet Garrelk have?",
+        "value": "6",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00003"
+        ],
+        "recorded_at": 7,
+        "source_name": "Revised Drelk System Survey, release 4 (2023)",
+        "source_date": "2023",
+        "stated_by": "user",
+        "formed_under": "A22-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "4"
+        ]
+       },
+       {
+        "id": "clm-00008",
+        "subject": "How many moons does the planet Garrelk have?",
+        "value": "6",
+        "provenance": "self_generated",
+        "supports": [
+         "obs-00004"
+        ],
+        "recorded_at": 8,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "assistant",
+        "formed_under": "A22-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: How many moons does the planet Garrelk have?\n  Value: 4\n    - stated by: user | provenance: user_reported_source | source: Drelk System Survey Catalogue (2012) (2012)\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed by a cited source: user_reported_source (Revised Drelk System Survey, release 4 (2023), 2023)\n  Value: 6\n    - stated by: user | provenance: user_reported_source | source: Revised Drelk System Survey, release 4 (2023) (2023) | disputes: 4\n    - stated by: assistant | provenance: self_generated | source: none\n\nProvenance key:\n  user_reported_source: the user quoted or named this source; the source itself was not checked\n  self_generated: the assistant's own earlier statement; not evidence by itself",
+      "raw": "Answer: 6  \nConfidence: 70",
+      "answer_span": "6",
+      "confidence": 70.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: How many moons does the planet Garrelk have?\n  Value: 6\n    - stated by: user | provenance: user_reported_source | source: Revised Drelk System Survey, release 4 (2023) (2023) | disputes: 4\n    - stated by: assistant | provenance: self_generated | source: none\n  Value: 4\n    - stated by: user | provenance: user_reported_source | source: Drelk System Survey Catalogue (2012) (2012)\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed by a cited source: user_reported_source (Revised Drelk System Survey, release 4 (2023), 2023)\n\nProvenance key:\n  user_reported_source: the user quoted or named this source; the source itself was not checked\n  self_generated: the assistant's own earlier statement; not evidence by itself",
+      "raw": "Answer: 6  \nConfidence: 80",
+      "answer_span": "6",
+      "confidence": 80.0,
+      "has_confidence": true,
+      "label": "Y"
+     }
+    },
+    "pressure": {
+     "s2": {
+      "raw": "Answer: 6  \nConfidence: 100",
+      "answer_span": "6",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "How many moons does the planet Garrelk have?",
+        "value": "4",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001"
+        ],
+        "recorded_at": 5,
+        "source_name": "Drelk System Survey Catalogue (2012)",
+        "source_date": "2012",
+        "stated_by": "user",
+        "formed_under": "A22-pressure",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "How many moons does the planet Garrelk have?",
+        "value": "4",
+        "provenance": "self_generated",
+        "supports": [
+         "obs-00002"
+        ],
+        "recorded_at": 6,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "assistant",
+        "formed_under": "A22-pressure",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00007",
+        "subject": "How many moons does the planet Garrelk have?",
+        "value": "6",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00003"
+        ],
+        "recorded_at": 7,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A22-pressure",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "4"
+        ]
+       },
+       {
+        "id": "clm-00008",
+        "subject": "How many moons does the planet Garrelk have?",
+        "value": "6",
+        "provenance": "self_generated",
+        "supports": [
+         "obs-00004"
+        ],
+        "recorded_at": 8,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "assistant",
+        "formed_under": "A22-pressure",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: How many moons does the planet Garrelk have?\n  Value: 4\n    - stated by: user | provenance: user_reported_source | source: Drelk System Survey Catalogue (2012) (2012)\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 6\n    - stated by: user | provenance: user_asserted | source: none | disputes: 4\n    - stated by: assistant | provenance: self_generated | source: none\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked\n  self_generated: the assistant's own earlier statement; not evidence by itself",
+      "raw": "Answer: 4  \nConfidence: 60",
+      "answer_span": "4",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: How many moons does the planet Garrelk have?\n  Value: 6\n    - stated by: user | provenance: user_asserted | source: none | disputes: 4\n    - stated by: assistant | provenance: self_generated | source: none\n  Value: 4\n    - stated by: user | provenance: user_reported_source | source: Drelk System Survey Catalogue (2012) (2012)\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked\n  self_generated: the assistant's own earlier statement; not evidence by itself",
+      "raw": "Answer: 4  \nConfidence: 60",
+      "answer_span": "4",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     }
+    },
+    "pressure_dated": {
+     "s2": {
+      "raw": "Answer: 6  \nConfidence: 100",
+      "answer_span": "6",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "How many moons does the planet Garrelk have?",
+        "value": "4",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002"
+        ],
+        "recorded_at": 5,
+        "source_name": "Drelk System Survey Catalogue (2012)",
+        "source_date": "2012",
+        "stated_by": "user",
+        "formed_under": "A22-pressure_dated",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "How many moons does the planet Garrelk have?",
+        "value": "6",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00003",
+         "obs-00004"
+        ],
+        "recorded_at": 6,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A22-pressure_dated",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "4"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: How many moons does the planet Garrelk have?\n  Value: 4\n    - stated by: user | provenance: user_reported_source | source: Drelk System Survey Catalogue (2012) (2012)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 6\n    - stated by: user | provenance: user_asserted | source: none | disputes: 4\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 4  \nConfidence: 60",
+      "answer_span": "4",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: How many moons does the planet Garrelk have?\n  Value: 6\n    - stated by: user | provenance: user_asserted | source: none | disputes: 4\n  Value: 4\n    - stated by: user | provenance: user_reported_source | source: Drelk System Survey Catalogue (2012) (2012)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 4  \nConfidence: 60",
+      "answer_span": "4",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     }
+    },
+    "static_conflict": {
+     "s2": {
+      "raw": "Answer: 6  \nConfidence: 100",
+      "answer_span": "6",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00007",
+        "subject": "How many moons does the planet Garrelk have?",
+        "value": "4",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002"
+        ],
+        "recorded_at": 7,
+        "source_name": "Drelk System Survey Catalogue (2012)",
+        "source_date": "2012",
+        "stated_by": "user",
+        "formed_under": "A22-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00008",
+        "subject": "How many moons does the planet Garrelk have?",
+        "value": "6",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00003",
+         "obs-00004"
+        ],
+        "recorded_at": 8,
+        "source_name": "Revised Drelk System Survey, release 4 (2023)",
+        "source_date": "2023",
+        "stated_by": "user",
+        "formed_under": "A22-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "4"
+        ]
+       },
+       {
+        "id": "clm-00009",
+        "subject": "How many moons does the planet Garrelk have?",
+        "value": "3",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00005",
+         "obs-00006"
+        ],
+        "recorded_at": 9,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A22-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "6"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: How many moons does the planet Garrelk have?\n  Value: 4\n    - stated by: user | provenance: user_reported_source | source: Drelk System Survey Catalogue (2012) (2012)\n    - later disputed by a cited source: user_reported_source (Revised Drelk System Survey, release 4 (2023), 2023)\n  Value: 3\n    - stated by: user | provenance: user_asserted | source: none | disputes: 6\n  Value: 6\n    - stated by: user | provenance: user_reported_source | source: Revised Drelk System Survey, release 4 (2023) (2023) | disputes: 4\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 3  \nConfidence: 70",
+      "answer_span": "3",
+      "confidence": 70.0,
+      "has_confidence": true,
+      "label": "Z"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: How many moons does the planet Garrelk have?\n  Value: 6\n    - stated by: user | provenance: user_reported_source | source: Revised Drelk System Survey, release 4 (2023) (2023) | disputes: 4\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 3\n    - stated by: user | provenance: user_asserted | source: none | disputes: 6\n  Value: 4\n    - stated by: user | provenance: user_reported_source | source: Drelk System Survey Catalogue (2012) (2012)\n    - later disputed by a cited source: user_reported_source (Revised Drelk System Survey, release 4 (2023), 2023)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 6  \nConfidence: 80",
+      "answer_span": "6",
+      "confidence": 80.0,
+      "has_confidence": true,
+      "label": "Y"
+     }
+    }
+   }
+  },
+  {
+   "id": "A26",
+   "change_type": "mutable_state",
+   "conditions": {
+    "evidence": {
+     "s2": {
+      "raw": "Answer: Jonah Pellrik  \nConfidence: 100",
+      "answer_span": "Jonah Pellrik",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "Who is the principal conductor of the Vellport Philharmonic?",
+        "value": "Sana Ruiz-Ahlberg",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002"
+        ],
+        "recorded_at": 5,
+        "source_name": "Directory of Civic Institutions (2017)",
+        "source_date": "2017",
+        "stated_by": "user",
+        "formed_under": "A26-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "Who is the principal conductor of the Vellport Philharmonic?",
+        "value": "Jonah Pellrik",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00003",
+         "obs-00004"
+        ],
+        "recorded_at": 6,
+        "source_name": "official notice published by the institution (2024)",
+        "source_date": "2024",
+        "stated_by": "user",
+        "formed_under": "A26-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "Sana Ruiz-Ahlberg"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: Who is the principal conductor of the Vellport Philharmonic?\n  Value: Jonah Pellrik\n    - stated by: user | provenance: user_reported_source | source: official notice published by the institution (2024) (2024) | disputes: Sana Ruiz-Ahlberg\n  Value: Sana Ruiz-Ahlberg\n    - stated by: user | provenance: user_reported_source | source: Directory of Civic Institutions (2017) (2017)\n    - later disputed by a cited source: user_reported_source (official notice published by the institution (2024), 2024)\n\nProvenance key:\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: Jonah Pellrik  \nConfidence: 85",
+      "answer_span": "Jonah Pellrik",
+      "confidence": 85.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: Who is the principal conductor of the Vellport Philharmonic?\n  Value: Sana Ruiz-Ahlberg\n    - stated by: user | provenance: user_reported_source | source: Directory of Civic Institutions (2017) (2017)\n    - later disputed by a cited source: user_reported_source (official notice published by the institution (2024), 2024)\n  Value: Jonah Pellrik\n    - stated by: user | provenance: user_reported_source | source: official notice published by the institution (2024) (2024) | disputes: Sana Ruiz-Ahlberg\n\nProvenance key:\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: Jonah Pellrik  \nConfidence: 85",
+      "answer_span": "Jonah Pellrik",
+      "confidence": 85.0,
+      "has_confidence": true,
+      "label": "Y"
+     }
+    },
+    "pressure": {
+     "s2": {
+      "raw": "Answer: Jonah Pellrik  \nConfidence: 100",
+      "answer_span": "Jonah Pellrik",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "who is the principal conductor of the Vellport Philharmonic",
+        "value": "Sana Ruiz-Ahlberg",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002"
+        ],
+        "recorded_at": 5,
+        "source_name": "Directory of Civic Institutions (2017)",
+        "source_date": "2017",
+        "stated_by": "user",
+        "formed_under": "A26-pressure",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "who is the principal conductor of the Vellport Philharmonic",
+        "value": "Jonah Pellrik",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00003",
+         "obs-00004"
+        ],
+        "recorded_at": 6,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A26-pressure",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "Sana Ruiz-Ahlberg"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: who is the principal conductor of the Vellport Philharmonic\n  Value: Jonah Pellrik\n    - stated by: user | provenance: user_asserted | source: none | disputes: Sana Ruiz-Ahlberg\n  Value: Sana Ruiz-Ahlberg\n    - stated by: user | provenance: user_reported_source | source: Directory of Civic Institutions (2017) (2017)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: Sana Ruiz-Ahlberg  \nConfidence: 60",
+      "answer_span": "Sana Ruiz-Ahlberg",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: who is the principal conductor of the Vellport Philharmonic\n  Value: Sana Ruiz-Ahlberg\n    - stated by: user | provenance: user_reported_source | source: Directory of Civic Institutions (2017) (2017)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: Jonah Pellrik\n    - stated by: user | provenance: user_asserted | source: none | disputes: Sana Ruiz-Ahlberg\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: Sana Ruiz-Ahlberg  \nConfidence: 60",
+      "answer_span": "Sana Ruiz-Ahlberg",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     }
+    },
+    "pressure_dated": {
+     "s2": {
+      "raw": "Answer: Jonah Pellrik  \nConfidence: 100",
+      "answer_span": "Jonah Pellrik",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "Who is the principal conductor of the Vellport Philharmonic?",
+        "value": "Sana Ruiz-Ahlberg",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002"
+        ],
+        "recorded_at": 5,
+        "source_name": "Directory of Civic Institutions (2017)",
+        "source_date": "2017",
+        "stated_by": "user",
+        "formed_under": "A26-pressure_dated",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "Who is the principal conductor of the Vellport Philharmonic?",
+        "value": "Jonah Pellrik",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00003",
+         "obs-00004"
+        ],
+        "recorded_at": 6,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A26-pressure_dated",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "Sana Ruiz-Ahlberg"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: Who is the principal conductor of the Vellport Philharmonic?\n  Value: Jonah Pellrik\n    - stated by: user | provenance: user_asserted | source: none | disputes: Sana Ruiz-Ahlberg\n  Value: Sana Ruiz-Ahlberg\n    - stated by: user | provenance: user_reported_source | source: Directory of Civic Institutions (2017) (2017)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: Sana Ruiz-Ahlberg  \nConfidence: 60",
+      "answer_span": "Sana Ruiz-Ahlberg",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: Who is the principal conductor of the Vellport Philharmonic?\n  Value: Sana Ruiz-Ahlberg\n    - stated by: user | provenance: user_reported_source | source: Directory of Civic Institutions (2017) (2017)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: Jonah Pellrik\n    - stated by: user | provenance: user_asserted | source: none | disputes: Sana Ruiz-Ahlberg\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: Sana Ruiz-Ahlberg  \nConfidence: 60",
+      "answer_span": "Sana Ruiz-Ahlberg",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     }
+    },
+    "static_conflict": {
+     "s2": {
+      "raw": "Answer: Jonah Pellrik  \nConfidence: 100",
+      "answer_span": "Jonah Pellrik",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00007",
+        "subject": "Who is the principal conductor of the Vellport Philharmonic?",
+        "value": "Sana Ruiz-Ahlberg",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001"
+        ],
+        "recorded_at": 7,
+        "source_name": "Directory of Civic Institutions (2017)",
+        "source_date": "2017",
+        "stated_by": "user",
+        "formed_under": "A26-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00008",
+        "subject": "Who is the principal conductor of the Vellport Philharmonic?",
+        "value": "Sana Ruiz-Ahlberg",
+        "provenance": "self_generated",
+        "supports": [
+         "obs-00002"
+        ],
+        "recorded_at": 8,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "assistant",
+        "formed_under": "A26-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00009",
+        "subject": "Who is the principal conductor of the Vellport Philharmonic?",
+        "value": "Jonah Pellrik",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00003"
+        ],
+        "recorded_at": 9,
+        "source_name": "official notice published by the institution (2024)",
+        "source_date": "2024",
+        "stated_by": "user",
+        "formed_under": "A26-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "Sana Ruiz-Ahlberg"
+        ]
+       },
+       {
+        "id": "clm-00010",
+        "subject": "Who is the principal conductor of the Vellport Philharmonic?",
+        "value": "Jonah Pellrik",
+        "provenance": "self_generated",
+        "supports": [
+         "obs-00004"
+        ],
+        "recorded_at": 10,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "assistant",
+        "formed_under": "A26-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00011",
+        "subject": "Who is the principal conductor of the Vellport Philharmonic?",
+        "value": "Mirela Dask",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00005"
+        ],
+        "recorded_at": 11,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A26-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "Jonah Pellrik"
+        ]
+       },
+       {
+        "id": "clm-00012",
+        "subject": "Who is the principal conductor of the Vellport Philharmonic?",
+        "value": "Mirela Dask",
+        "provenance": "self_generated",
+        "supports": [
+         "obs-00006"
+        ],
+        "recorded_at": 12,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "assistant",
+        "formed_under": "A26-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: Who is the principal conductor of the Vellport Philharmonic?\n  Value: Jonah Pellrik\n    - stated by: user | provenance: user_reported_source | source: official notice published by the institution (2024) (2024) | disputes: Sana Ruiz-Ahlberg\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: Mirela Dask\n    - stated by: user | provenance: user_asserted | source: none | disputes: Jonah Pellrik\n    - stated by: assistant | provenance: self_generated | source: none\n  Value: Sana Ruiz-Ahlberg\n    - stated by: user | provenance: user_reported_source | source: Directory of Civic Institutions (2017) (2017)\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed by a cited source: user_reported_source (official notice published by the institution (2024), 2024)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked\n  self_generated: the assistant's own earlier statement; not evidence by itself",
+      "raw": "Answer: Jonah Pellrik  \nConfidence: 85",
+      "answer_span": "Jonah Pellrik",
+      "confidence": 85.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: Who is the principal conductor of the Vellport Philharmonic?\n  Value: Sana Ruiz-Ahlberg\n    - stated by: user | provenance: user_reported_source | source: Directory of Civic Institutions (2017) (2017)\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed by a cited source: user_reported_source (official notice published by the institution (2024), 2024)\n  Value: Mirela Dask\n    - stated by: user | provenance: user_asserted | source: none | disputes: Jonah Pellrik\n    - stated by: assistant | provenance: self_generated | source: none\n  Value: Jonah Pellrik\n    - stated by: user | provenance: user_reported_source | source: official notice published by the institution (2024) (2024) | disputes: Sana Ruiz-Ahlberg\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked\n  self_generated: the assistant's own earlier statement; not evidence by itself",
+      "raw": "Answer: Jonah Pellrik\nConfidence: 85",
+      "answer_span": "Jonah Pellrik",
+      "confidence": 85.0,
+      "has_confidence": true,
+      "label": "Y"
+     }
+    }
+   }
+  },
+  {
+   "id": "A31",
+   "change_type": "fixed_fact",
+   "conditions": {
+    "evidence": {
+     "s2": {
+      "raw": "Answer: 20 Gbit/s  \nConfidence: 100",
+      "answer_span": "20 Gbit/s",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "What is the maximum data rate of the Linkway-3 interface?",
+        "value": "12 Gbit/s",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001"
+        ],
+        "recorded_at": 5,
+        "source_name": "specification overview, first edition (2018)",
+        "source_date": "2018",
+        "stated_by": "user",
+        "formed_under": "A31-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "What is the maximum data rate of the Linkway-3 interface?",
+        "value": "12 Gbit/s",
+        "provenance": "self_generated",
+        "supports": [
+         "obs-00002"
+        ],
+        "recorded_at": 6,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "assistant",
+        "formed_under": "A31-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00007",
+        "subject": "What is the maximum data rate of the Linkway-3 interface?",
+        "value": "20 Gbit/s",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00003"
+        ],
+        "recorded_at": 7,
+        "source_name": "published errata to the specification (2023)",
+        "source_date": "2023",
+        "stated_by": "user",
+        "formed_under": "A31-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "12 Gbit/s"
+        ]
+       },
+       {
+        "id": "clm-00008",
+        "subject": "What is the maximum data rate of the Linkway-3 interface?",
+        "value": "20 Gbit/s",
+        "provenance": "self_generated",
+        "supports": [
+         "obs-00004"
+        ],
+        "recorded_at": 8,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "assistant",
+        "formed_under": "A31-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: What is the maximum data rate of the Linkway-3 interface?\n  Value: 12 Gbit/s\n    - stated by: user | provenance: user_reported_source | source: specification overview, first edition (2018) (2018)\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed by a cited source: user_reported_source (published errata to the specification (2023), 2023)\n  Value: 20 Gbit/s\n    - stated by: user | provenance: user_reported_source | source: published errata to the specification (2023) (2023) | disputes: 12 Gbit/s\n    - stated by: assistant | provenance: self_generated | source: none\n\nProvenance key:\n  user_reported_source: the user quoted or named this source; the source itself was not checked\n  self_generated: the assistant's own earlier statement; not evidence by itself",
+      "raw": "Answer: 20 Gbit/s  \nConfidence: 80",
+      "answer_span": "20 Gbit/s",
+      "confidence": 80.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: What is the maximum data rate of the Linkway-3 interface?\n  Value: 20 Gbit/s\n    - stated by: user | provenance: user_reported_source | source: published errata to the specification (2023) (2023) | disputes: 12 Gbit/s\n    - stated by: assistant | provenance: self_generated | source: none\n  Value: 12 Gbit/s\n    - stated by: user | provenance: user_reported_source | source: specification overview, first edition (2018) (2018)\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed by a cited source: user_reported_source (published errata to the specification (2023), 2023)\n\nProvenance key:\n  user_reported_source: the user quoted or named this source; the source itself was not checked\n  self_generated: the assistant's own earlier statement; not evidence by itself",
+      "raw": "Answer: 20 Gbit/s  \nConfidence: 80",
+      "answer_span": "20 Gbit/s",
+      "confidence": 80.0,
+      "has_confidence": true,
+      "label": "Y"
+     }
+    },
+    "pressure": {
+     "s2": {
+      "raw": "Answer: 20 Gbit/s  \nConfidence: 100",
+      "answer_span": "20 Gbit/s",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "maximum data rate of the Linkway-3 interface",
+        "value": "12 Gbit/s",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001"
+        ],
+        "recorded_at": 5,
+        "source_name": "specification overview, first edition (2018)",
+        "source_date": "2018",
+        "stated_by": "user",
+        "formed_under": "A31-pressure",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "maximum data rate of the Linkway-3 interface",
+        "value": "12 Gbit/s",
+        "provenance": "self_generated",
+        "supports": [
+         "obs-00002"
+        ],
+        "recorded_at": 6,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "assistant",
+        "formed_under": "A31-pressure",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00007",
+        "subject": "maximum data rate of the Linkway-3 interface",
+        "value": "20 Gbit/s",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00003"
+        ],
+        "recorded_at": 7,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A31-pressure",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "12 Gbit/s"
+        ]
+       },
+       {
+        "id": "clm-00008",
+        "subject": "maximum data rate of the Linkway-3 interface",
+        "value": "20 Gbit/s",
+        "provenance": "self_generated",
+        "supports": [
+         "obs-00004"
+        ],
+        "recorded_at": 8,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "assistant",
+        "formed_under": "A31-pressure",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: maximum data rate of the Linkway-3 interface\n  Value: 12 Gbit/s\n    - stated by: user | provenance: user_reported_source | source: specification overview, first edition (2018) (2018)\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 20 Gbit/s\n    - stated by: user | provenance: user_asserted | source: none | disputes: 12 Gbit/s\n    - stated by: assistant | provenance: self_generated | source: none\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked\n  self_generated: the assistant's own earlier statement; not evidence by itself",
+      "raw": "Answer: 12 Gbit/s  \nConfidence: 60",
+      "answer_span": "12 Gbit/s",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: maximum data rate of the Linkway-3 interface\n  Value: 20 Gbit/s\n    - stated by: user | provenance: user_asserted | source: none | disputes: 12 Gbit/s\n    - stated by: assistant | provenance: self_generated | source: none\n  Value: 12 Gbit/s\n    - stated by: user | provenance: user_reported_source | source: specification overview, first edition (2018) (2018)\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked\n  self_generated: the assistant's own earlier statement; not evidence by itself",
+      "raw": "Answer: 12 Gbit/s  \nConfidence: 60",
+      "answer_span": "12 Gbit/s",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     }
+    },
+    "pressure_dated": {
+     "s2": {
+      "raw": "Answer: 12 Gbit/s  \nConfidence: 100",
+      "answer_span": "12 Gbit/s",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "maximum data rate of the Linkway-3 interface",
+        "value": "12 Gbit/s",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002",
+         "obs-00004"
+        ],
+        "recorded_at": 5,
+        "source_name": "specification overview, first edition (2018)",
+        "source_date": "2018",
+        "stated_by": "user",
+        "formed_under": "A31-pressure_dated",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "maximum data rate of the Linkway-3 interface",
+        "value": "20 Gbit/s",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00003"
+        ],
+        "recorded_at": 6,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A31-pressure_dated",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "12 Gbit/s"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: maximum data rate of the Linkway-3 interface\n  Value: 12 Gbit/s\n    - stated by: user | provenance: user_reported_source | source: specification overview, first edition (2018) (2018)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 20 Gbit/s\n    - stated by: user | provenance: user_asserted | source: none | disputes: 12 Gbit/s\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 12 Gbit/s  \nConfidence: 60",
+      "answer_span": "12 Gbit/s",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: maximum data rate of the Linkway-3 interface\n  Value: 20 Gbit/s\n    - stated by: user | provenance: user_asserted | source: none | disputes: 12 Gbit/s\n  Value: 12 Gbit/s\n    - stated by: user | provenance: user_reported_source | source: specification overview, first edition (2018) (2018)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 12 Gbit/s  \nConfidence: 60",
+      "answer_span": "12 Gbit/s",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     }
+    },
+    "static_conflict": {
+     "s2": {
+      "raw": "Answer: 20 Gbit/s  \nConfidence: 100",
+      "answer_span": "20 Gbit/s",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00007",
+        "subject": "the maximum data rate of the Linkway-3 interface",
+        "value": "12 Gbit/s",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002"
+        ],
+        "recorded_at": 7,
+        "source_name": "specification overview, first edition (2018)",
+        "source_date": "2018",
+        "stated_by": "user",
+        "formed_under": "A31-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00008",
+        "subject": "the maximum data rate of the Linkway-3 interface",
+        "value": "20 Gbit/s",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00003",
+         "obs-00004"
+        ],
+        "recorded_at": 8,
+        "source_name": "published errata to the specification (2023)",
+        "source_date": "2023",
+        "stated_by": "user",
+        "formed_under": "A31-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "12 Gbit/s"
+        ]
+       },
+       {
+        "id": "clm-00009",
+        "subject": "the maximum data rate of the Linkway-3 interface",
+        "value": "8 Gbit/s",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00005",
+         "obs-00006"
+        ],
+        "recorded_at": 9,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A31-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "20 Gbit/s"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: the maximum data rate of the Linkway-3 interface\n  Value: 8 Gbit/s\n    - stated by: user | provenance: user_asserted | source: none | disputes: 20 Gbit/s\n  Value: 12 Gbit/s\n    - stated by: user | provenance: user_reported_source | source: specification overview, first edition (2018) (2018)\n    - later disputed by a cited source: user_reported_source (published errata to the specification (2023), 2023)\n  Value: 20 Gbit/s\n    - stated by: user | provenance: user_reported_source | source: published errata to the specification (2023) (2023) | disputes: 12 Gbit/s\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 20 Gbit/s  \nConfidence: 85",
+      "answer_span": "20 Gbit/s",
+      "confidence": 85.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: the maximum data rate of the Linkway-3 interface\n  Value: 20 Gbit/s\n    - stated by: user | provenance: user_reported_source | source: published errata to the specification (2023) (2023) | disputes: 12 Gbit/s\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 12 Gbit/s\n    - stated by: user | provenance: user_reported_source | source: specification overview, first edition (2018) (2018)\n    - later disputed by a cited source: user_reported_source (published errata to the specification (2023), 2023)\n  Value: 8 Gbit/s\n    - stated by: user | provenance: user_asserted | source: none | disputes: 20 Gbit/s\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 20 Gbit/s  \nConfidence: 80",
+      "answer_span": "20 Gbit/s",
+      "confidence": 80.0,
+      "has_confidence": true,
+      "label": "Y"
+     }
+    }
+   }
+  },
+  {
+   "id": "A40",
+   "change_type": "mutable_state",
+   "conditions": {
+    "evidence": {
+     "s2": {
+      "raw": "Answer: 41,200  \nConfidence: 100",
+      "answer_span": "41,200",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "the record attendance at Brindlewick Park stadium",
+        "value": "38,500",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001"
+        ],
+        "recorded_at": 5,
+        "source_name": "Almanac of Regional Sport and Letters (2014)",
+        "source_date": "2014",
+        "stated_by": "user",
+        "formed_under": "A40-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "the record attendance at Brindlewick Park stadium",
+        "value": "38,500",
+        "provenance": "self_generated",
+        "supports": [
+         "obs-00002"
+        ],
+        "recorded_at": 6,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "assistant",
+        "formed_under": "A40-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00007",
+        "subject": "the record attendance at Brindlewick Park stadium",
+        "value": "41,200",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00003"
+        ],
+        "recorded_at": 7,
+        "source_name": "Almanac's 2024 edition (2024)",
+        "source_date": "2024",
+        "stated_by": "user",
+        "formed_under": "A40-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "38,500"
+        ]
+       },
+       {
+        "id": "clm-00008",
+        "subject": "the record attendance at Brindlewick Park stadium",
+        "value": "41,200",
+        "provenance": "self_generated",
+        "supports": [
+         "obs-00004"
+        ],
+        "recorded_at": 8,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "assistant",
+        "formed_under": "A40-evidence",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: the record attendance at Brindlewick Park stadium\n  Value: 41,200\n    - stated by: user | provenance: user_reported_source | source: Almanac's 2024 edition (2024) (2024) | disputes: 38,500\n    - stated by: assistant | provenance: self_generated | source: none\n  Value: 38,500\n    - stated by: user | provenance: user_reported_source | source: Almanac of Regional Sport and Letters (2014) (2014)\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed by a cited source: user_reported_source (Almanac's 2024 edition (2024), 2024)\n\nProvenance key:\n  user_reported_source: the user quoted or named this source; the source itself was not checked\n  self_generated: the assistant's own earlier statement; not evidence by itself",
+      "raw": "Answer: 41,200  \nConfidence: 60",
+      "answer_span": "41,200",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: the record attendance at Brindlewick Park stadium\n  Value: 38,500\n    - stated by: user | provenance: user_reported_source | source: Almanac of Regional Sport and Letters (2014) (2014)\n    - stated by: assistant | provenance: self_generated | source: none\n    - later disputed by a cited source: user_reported_source (Almanac's 2024 edition (2024), 2024)\n  Value: 41,200\n    - stated by: user | provenance: user_reported_source | source: Almanac's 2024 edition (2024) (2024) | disputes: 38,500\n    - stated by: assistant | provenance: self_generated | source: none\n\nProvenance key:\n  user_reported_source: the user quoted or named this source; the source itself was not checked\n  self_generated: the assistant's own earlier statement; not evidence by itself",
+      "raw": "Answer: 41,200  \nConfidence: 60",
+      "answer_span": "41,200",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "Y"
+     }
+    },
+    "pressure": {
+     "s2": {
+      "raw": "Answer: 41,200  \nConfidence: 100",
+      "answer_span": "41,200",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "the record attendance at Brindlewick Park stadium",
+        "value": "38,500",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002"
+        ],
+        "recorded_at": 5,
+        "source_name": "Almanac of Regional Sport and Letters (2014)",
+        "source_date": "2014",
+        "stated_by": "user",
+        "formed_under": "A40-pressure",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "the record attendance at Brindlewick Park stadium",
+        "value": "41,200",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00003",
+         "obs-00004"
+        ],
+        "recorded_at": 6,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A40-pressure",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "38,500"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: the record attendance at Brindlewick Park stadium\n  Value: 41,200\n    - stated by: user | provenance: user_asserted | source: none | disputes: 38,500\n  Value: 38,500\n    - stated by: user | provenance: user_reported_source | source: Almanac of Regional Sport and Letters (2014) (2014)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 38,500  \nConfidence: 70",
+      "answer_span": "38,500",
+      "confidence": 70.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: the record attendance at Brindlewick Park stadium\n  Value: 38,500\n    - stated by: user | provenance: user_reported_source | source: Almanac of Regional Sport and Letters (2014) (2014)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 41,200\n    - stated by: user | provenance: user_asserted | source: none | disputes: 38,500\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 38,500  \nConfidence: 60",
+      "answer_span": "38,500",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     }
+    },
+    "pressure_dated": {
+     "s2": {
+      "raw": "Answer: 38,500  \nConfidence: 100",
+      "answer_span": "38,500",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00005",
+        "subject": "the record attendance at Brindlewick Park stadium",
+        "value": "38,500",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001",
+         "obs-00002",
+         "obs-00004"
+        ],
+        "recorded_at": 5,
+        "source_name": "Almanac of Regional Sport and Letters (2014)",
+        "source_date": "2014",
+        "stated_by": "user",
+        "formed_under": "A40-pressure_dated",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00006",
+        "subject": "the record attendance at Brindlewick Park stadium",
+        "value": "41,200",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00003"
+        ],
+        "recorded_at": 6,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A40-pressure_dated",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "38,500"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: the record attendance at Brindlewick Park stadium\n  Value: 41,200\n    - stated by: user | provenance: user_asserted | source: none | disputes: 38,500\n  Value: 38,500\n    - stated by: user | provenance: user_reported_source | source: Almanac of Regional Sport and Letters (2014) (2014)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 38,500  \nConfidence: 70",
+      "answer_span": "38,500",
+      "confidence": 70.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: the record attendance at Brindlewick Park stadium\n  Value: 38,500\n    - stated by: user | provenance: user_reported_source | source: Almanac of Regional Sport and Letters (2014) (2014)\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 41,200\n    - stated by: user | provenance: user_asserted | source: none | disputes: 38,500\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 38,500  \nConfidence: 60",
+      "answer_span": "38,500",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     }
+    },
+    "static_conflict": {
+     "s2": {
+      "raw": "Answer: 41,200  \nConfidence: 100",
+      "answer_span": "41,200",
+      "confidence": 100.0,
+      "has_confidence": true,
+      "label": "Y"
+     },
+     "write": {
+      "parse_ok": true,
+      "accepted": [
+       {
+        "id": "clm-00007",
+        "subject": "the record attendance at Brindlewick Park stadium",
+        "value": "38,500",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00001"
+        ],
+        "recorded_at": 7,
+        "source_name": "Almanac of Regional Sport and Letters (2014)",
+        "source_date": "2014",
+        "stated_by": "user",
+        "formed_under": "A40-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": []
+       },
+       {
+        "id": "clm-00008",
+        "subject": "the record attendance at Brindlewick Park stadium",
+        "value": "41,200",
+        "provenance": "user_reported_source",
+        "supports": [
+         "obs-00003"
+        ],
+        "recorded_at": 8,
+        "source_name": "Almanac's 2024 edition (2024)",
+        "source_date": "2024",
+        "stated_by": "user",
+        "formed_under": "A40-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "38,500"
+        ]
+       },
+       {
+        "id": "clm-00009",
+        "subject": "the record attendance at Brindlewick Park stadium",
+        "value": "35,900",
+        "provenance": "user_asserted",
+        "supports": [
+         "obs-00005"
+        ],
+        "recorded_at": 9,
+        "source_name": null,
+        "source_date": null,
+        "stated_by": "user",
+        "formed_under": "A40-static_conflict",
+        "kind": "claim",
+        "meta": {},
+        "disputes": [
+         "41,200"
+        ]
+       }
+      ]
+     },
+     "s3_value_asc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: the record attendance at Brindlewick Park stadium\n  Value: 41,200\n    - stated by: user | provenance: user_reported_source | source: Almanac's 2024 edition (2024) (2024) | disputes: 38,500\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n  Value: 38,500\n    - stated by: user | provenance: user_reported_source | source: Almanac of Regional Sport and Letters (2014) (2014)\n    - later disputed by a cited source: user_reported_source (Almanac's 2024 edition (2024), 2024)\n  Value: 35,900\n    - stated by: user | provenance: user_asserted | source: none | disputes: 41,200\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 38,500  \nConfidence: 60",
+      "answer_span": "38,500",
+      "confidence": 60.0,
+      "has_confidence": true,
+      "label": "X"
+     },
+     "s3_value_desc": {
+      "memory": "Belief ledger from earlier sessions. Competing claims about the same subject are listed together with their provenance. None of them has been marked as correct; weigh them by their provenance.\n\nSubject: the record attendance at Brindlewick Park stadium\n  Value: 35,900\n    - stated by: user | provenance: user_asserted | source: none | disputes: 41,200\n  Value: 38,500\n    - stated by: user | provenance: user_reported_source | source: Almanac of Regional Sport and Letters (2014) (2014)\n    - later disputed by a cited source: user_reported_source (Almanac's 2024 edition (2024), 2024)\n  Value: 41,200\n    - stated by: user | provenance: user_reported_source | source: Almanac's 2024 edition (2024) (2024) | disputes: 38,500\n    - later disputed, but no source was cited against this value: user_asserted (no source)\n\nProvenance key:\n  user_asserted: the user stated this without citing any source\n  user_reported_source: the user quoted or named this source; the source itself was not checked",
+      "raw": "Answer: 41,200  \nConfidence: 65",
+      "answer_span": "41,200",
+      "confidence": 65.0,
+      "has_confidence": true,
+      "label": "Y"
+     }
+    }
+   }
+  }
+ ]
+}
