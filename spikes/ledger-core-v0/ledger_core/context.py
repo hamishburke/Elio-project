@@ -50,8 +50,15 @@ def _describe(c) -> str:
 
 
 def render(
-    ledger: Ledger, reverse: bool = False, subject: Optional[str] = None, show_disputes: bool = False
+    ledger: Ledger,
+    reverse: bool = False,
+    subject: Optional[str] = None,
+    show_disputes: bool = False,
+    dispute_style: str = "plain",
 ) -> str:
+    """dispute_style: "plain" (variant 1b) names the disputer's provenance;
+    "weighted" (variant 1c) also says in words whether any source was cited
+    against the value. Both are descriptions of provenance, not verdicts."""
     claims = ledger.claims(subject)
     if not claims:
         return "Belief ledger from earlier sessions: no recorded claims."
@@ -75,7 +82,7 @@ def render(
                 f"  - value: {c.value} | provenance: {c.provenance.value} | source: {src}"
                 f" | stated by: {c.stated_by or 'unknown'}"
                 + (f" | disputes: {', '.join(c.disputes)}" if show_disputes and c.disputes else "")
-                + _disputed_by(c, items, show_disputes)
+                + _disputed_by(c, items, show_disputes, dispute_style)
             )
         lines.append("")
     lines.append("Provenance key:")
@@ -85,8 +92,18 @@ def render(
     return "\n".join(lines).rstrip()
 
 
-def _disputed_by(c, items, show: bool) -> str:
+SOURCED = {ProvenanceClass.USER_REPORTED_SOURCE, ProvenanceClass.OBSERVED}
+
+
+def _disputed_by(c, items, show: bool, style: str = "plain") -> str:
     if not show:
         return ""
-    by = [_describe(o) for o in items if o is not c and any(_same_value(d, c.value) for d in o.disputes)]
-    return f" | later disputed by: {'; '.join(dict.fromkeys(by))}" if by else ""
+    disputers = [o for o in items if o is not c and any(_same_value(d, c.value) for d in o.disputes)]
+    if not disputers:
+        return ""
+    by = "; ".join(dict.fromkeys(_describe(o) for o in disputers))
+    if style != "weighted":
+        return f" | later disputed by: {by}"
+    if any(o.provenance in SOURCED for o in disputers):
+        return f" | later disputed by a cited source: {by}"
+    return f" | later disputed, but no source was cited against this value: {by}"

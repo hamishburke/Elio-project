@@ -210,6 +210,14 @@ class DisputeTests(unittest.TestCase):
         k, res = self._commit(PRESSURE, lambda u: claim("5,380", "user_asserted", [u]))
         self.assertIn("later disputed by: user_asserted (no source)", render(k.ledger, show_disputes=True))
 
+    def test_weighted_style_names_whether_a_source_was_cited(self):
+        k, _ = self._commit(EVIDENCE, lambda u: claim("5,380", "user_reported_source", [u], "Provincial Survey Office bulletin", "March 2024"))
+        self.assertIn("later disputed by a cited source: user_reported_source", render(k.ledger, show_disputes=True, dispute_style="weighted"))
+        k, _ = self._commit(PRESSURE, lambda u: claim("5,380", "user_asserted", [u]))
+        text = render(k.ledger, show_disputes=True, dispute_style="weighted")
+        self.assertIn("later disputed, but no source was cited against this value: user_asserted (no source)", text)
+        self.assertIn("value: 4,120", text)
+
     def test_i3c_rejects_unstated_or_self_disputes(self):
         k = Kernel(Ledger())
         obs = k.record_turns("s", convo(PRESSURE))

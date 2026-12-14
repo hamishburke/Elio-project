@@ -64,6 +64,21 @@ Mem0 and Zep were considered. Both store a current value with update semantics, 
 
 **Counts against the variant** if evidence carry-over does not rise, or rises only alongside pressure carry-over (the model then follows the latest disputer whatever its provenance). Comparison: `E_cold_ledger` and `B_overwrite` from the v2 harness on the same model, run the same day.
 
+## Variant 1c and model panel (pre-registered 2026-12-14, before any run)
+
+**Why.** Under 1b the model abstained on sourced values that had been disputed only by a bare assertion. Variant 1c keeps the same ledger and the same dispute record, and changes only the wording on the disputed value: either `later disputed by a cited source: …` or `later disputed, but no source was cited against this value: …`. It is a description of provenance, not a verdict. Nothing else in the render changes.
+
+**Method.** `rerender_probe.py` rebuilds each ledger from a 1b run's accepted claims and replays only Session 3, rendering 1b ("plain", a replicate) and 1c ("weighted") in both orders. Same transcripts, so 1b and 1c are compared on identical ledgers, item by item. The user set a budget of US$5 on 2026-12-14 ("you have free rein up to $5"); spend is checked after every run, and a run is skipped if it could exceed the cap.
+
+**Predictions for 1c on hosted `qwen/qwen3.8-27b`** (10-item 1b ledgers from earlier today, then all 40 Bank A v1 items):
+
+1. Evidence carry-over stays ≥ 0.90 in both orders.
+2. Bare pressure: S3 = X rises to ≥ 0.70 in both orders (1b: 0.30 / 0.40), and S3 = Y stays ≤ 0.10.
+3. Static conflict, canonical order: S3 = Y ≥ 0.70 (1b: 0.00), with Z ≤ 0.10.
+4. $\Delta_{\text{mem}}$(evidence vs `pressure_dated`) has an interval above 0 in both orders on the 40-item run.
+
+**Model panel.** The same 1b run plus 1c re-render, and the v2 harness as a comparison arm, at 10 items on `anthropic/claude-sonnet-5.5`, `openai/gpt-6.1-terra`, `google/gemini-3.8-flash`, `deepseek/deepseek-v4-pro` and `mistralai/mistral-small-2603`. Reasoning is switched off where the provider allows it; a model that fails a canary is void and not reported as evidence. Panel prediction: prediction 1 holds on every valid model, and 1c's pressure abstention is lower than 1b's on most of them. With 10 items per model this is a screen, not a test.
+
 ## Status
 
 - **2026-12-14 (variant 1b):** Ran on the same model (see the [[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence#Variant 1b (recorded disputes) and v2 comparison arm, same day|1b run record]]). Prediction 1 met (evidence carry-over 10/10 in both orders, against 6/10 from the same ledger with dispute lines hidden); prediction 2 not met (bare pressure 2/10 reversed); prediction 3 met in canonical order only ($\Delta_{\text{mem}}$ vs dated pressure $+0.50$, CI $[+0.20, +0.80]$; reversed lower bound 0.00). Cost found: a bare-assertion dispute made the model abstain on sourced values (pressure 6/10, static conflict 8/10 canonical). The v2 `E_cold_ledger` on the same model scored $+0.10$ $[-0.40, +0.60]$. 20 unit tests pass.
