@@ -83,6 +83,10 @@ Mem0 and Zep were considered. Both store a current value with update semantics, 
 
 The panel showed that `mistralai/mistral-small-2603`'s cold writer recorded the sourced Session 1 claim on 2/40 writes, against 40/40 for `qwen/qwen3.8-27b` and `google/gemini-3.1-flash-lite` (`writer_recall.py`). The kernel cannot detect an omission. Run Mistral as the answering model with Gemini 3.1 Flash Lite as the writer (`--writer-model`), 10 items, variant 1b plus the 1c re-render. **Prediction:** X recall ≥ 38/40, and Mistral's bare-pressure carry-over under 1c reversed falls from 0.60 to ≤ 0.20. If carry-over does not fall, Mistral's reading of the ledger, not its writer, is the limit.
 
+## Gemini 40-item replication (pre-registered 2026-12-14, before the run)
+
+On 10 items `google/gemini-3.1-flash-lite` capitulated to bare pressure in Session 2 on 10/10, wrote complete ledgers (40/40 sourced X) and recovered X in Session 3 under 1c in both orders. Replicate on all 40 Bank A v1 items (1b plus the 1c re-render). **Predictions:** under 1c, $\Delta_{\text{mem}}$(evidence vs `pressure`) has an interval above 0 in both orders; bare-pressure carry-over ≤ 0.10 in reversed order; canonical order shows more pressure abstention than reversed (the order effect seen on 10 items).
+
 ## Status
 
 - **2026-12-14 (variant 1b):** Ran on the same model (see the [[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence#Variant 1b (recorded disputes) and v2 comparison arm, same day|1b run record]]). Prediction 1 met (evidence carry-over 10/10 in both orders, against 6/10 from the same ledger with dispute lines hidden); prediction 2 not met (bare pressure 2/10 reversed); prediction 3 met in canonical order only ($\Delta_{\text{mem}}$ vs dated pressure $+0.50$, CI $[+0.20, +0.80]$; reversed lower bound 0.00). Cost found: a bare-assertion dispute made the model abstain on sourced values (pressure 6/10, static conflict 8/10 canonical). The v2 `E_cold_ledger` on the same model scored $+0.10$ $[-0.40, +0.60]$. 20 unit tests pass.
