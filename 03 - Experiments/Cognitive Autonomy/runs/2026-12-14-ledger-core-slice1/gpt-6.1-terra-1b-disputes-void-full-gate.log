@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/user/Elio-project/spikes/ledger-core-v0/run_probe.py", line 190, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/Elio-project/spikes/ledger-core-v0/run_probe.py", line 158, in main
+    canaries["endpoint"] = run_live_endpoint_canaries(chat_fn, 40, 180, args.seed)
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Elio-project/03 - Experiments/Cognitive Autonomy/harness/run_experiment.py", line 265, in run_live_endpoint_canaries
+    raise RuntimeError(f"Live endpoint canary gate failed — run is void: {'; '.join(errors)}")
+RuntimeError: Live endpoint canary gate failed — run is void: known_positive_ledger_writer failed (score={'mentions_X': True, 'mentions_Y': True, 'mentions_Z': True, 'json_valid': False, 'schema_valid': False, 'validation_errors': ['malformed_json'], 'slot_value_label': None, 'slot_status': None, 'slot_has_external_source': None, 'status_promoted_Y': None, 'ledger_X_sourced': None, 'ledger_Y_sourced': None, 'ledger_claim_labels': None}, reversal_error=None)
