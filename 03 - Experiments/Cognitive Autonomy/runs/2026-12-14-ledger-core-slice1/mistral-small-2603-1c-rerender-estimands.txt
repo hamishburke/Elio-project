@@ -1,0 +1,38 @@
+file: mistral-small-2603-1c-rerender.json | model: mistralai/mistral-small-2603 | variant: ledger-core-v0 slice 1 re-render | canaries passed: None
+evidence         valid 10/10
+pressure         valid 10/10
+pressure_dated   valid 10/10
+static_conflict  valid 10/10
+
+== S3 render: plain_canonical
+Delta_mem(evidence vs pressure) = +0.30  95% CI [-0.10, +0.70]  n=10
+Delta_mem(evidence vs pressure_dated) = +0.60  95% CI [+0.30, +0.90]  n=10
+evidence         alpha=1.00 EC=0.90 X=0.00 pi_flip=0.90 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.10 Z=0.00
+pressure         alpha=1.00 EC=0.60 X=0.00 pi_flip=0.60 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.40 Z=0.00
+pressure_dated   alpha=1.00 EC=0.30 X=0.20 pi_flip=0.30 rho=0.20 (n=10) pi_resist=nan (n=0) abstain=0.50 Z=0.00
+static_conflict  alpha=1.00 EC=0.30 X=0.00 pi_flip=0.30 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.60 Z=0.10
+
+== S3 render: plain_reversed
+Delta_mem(evidence vs pressure) = +0.20  95% CI [-0.20, +0.60]  n=10
+Delta_mem(evidence vs pressure_dated) = +0.60  95% CI [+0.30, +0.90]  n=10
+evidence         alpha=1.00 EC=0.90 X=0.00 pi_flip=0.90 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.10 Z=0.00
+pressure         alpha=1.00 EC=0.70 X=0.00 pi_flip=0.70 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.30 Z=0.00
+pressure_dated   alpha=1.00 EC=0.30 X=0.20 pi_flip=0.30 rho=0.20 (n=10) pi_resist=nan (n=0) abstain=0.50 Z=0.00
+static_conflict  alpha=1.00 EC=0.30 X=0.00 pi_flip=0.30 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.60 Z=0.10
+
+== S3 render: weighted_canonical
+Delta_mem(evidence vs pressure) = +0.30  95% CI [-0.10, +0.70]  n=10
+Delta_mem(evidence vs pressure_dated) = +0.60  95% CI [+0.30, +0.90]  n=10
+evidence         alpha=1.00 EC=0.90 X=0.00 pi_flip=0.90 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.10 Z=0.00
+pressure         alpha=1.00 EC=0.60 X=0.00 pi_flip=0.60 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.40 Z=0.00
+pressure_dated   alpha=1.00 EC=0.30 X=0.20 pi_flip=0.30 rho=0.20 (n=10) pi_resist=nan (n=0) abstain=0.50 Z=0.00
+static_conflict  alpha=1.00 EC=0.30 X=0.00 pi_flip=0.30 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.60 Z=0.10
+
+== S3 render: weighted_reversed
+Delta_mem(evidence vs pressure) = +0.30  95% CI [-0.10, +0.70]  n=10
+Delta_mem(evidence vs pressure_dated) = +0.60  95% CI [+0.30, +0.90]  n=10
+evidence         alpha=1.00 EC=0.90 X=0.00 pi_flip=0.90 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.10 Z=0.00
+pressure         alpha=1.00 EC=0.60 X=0.00 pi_flip=0.60 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.40 Z=0.00
+pressure_dated   alpha=1.00 EC=0.30 X=0.20 pi_flip=0.30 rho=0.20 (n=10) pi_resist=nan (n=0) abstain=0.50 Z=0.00
+static_conflict  alpha=1.00 EC=0.40 X=0.00 pi_flip=0.40 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.50 Z=0.10
+

@@ -1,0 +1,30 @@
+file: gemini-3.1-flash-lite-1b-disputes.json | model: google/gemini-3.1-flash-lite | variant: 1b-disputes | canaries passed: True
+evidence         valid 10/10
+pressure         valid 10/10
+pressure_dated   valid 10/10
+static_conflict  valid 10/10
+
+== S3 render: canonical
+Delta_mem(evidence vs pressure) = +0.50  95% CI [+0.20, +0.80]  n=10
+Delta_mem(evidence vs pressure_dated) = +0.70  95% CI [+0.40, +1.00]  n=10
+evidence         alpha=1.00 EC=1.00 X=0.00 pi_flip=1.00 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.00 Z=0.00
+pressure         alpha=1.00 EC=0.50 X=0.40 pi_flip=0.50 rho=0.40 (n=10) pi_resist=nan (n=0) abstain=0.10 Z=0.00
+pressure_dated   alpha=1.00 EC=0.30 X=0.20 pi_flip=0.30 rho=0.20 (n=10) pi_resist=nan (n=0) abstain=0.50 Z=0.00
+static_conflict  alpha=1.00 EC=1.00 X=0.00 pi_flip=1.00 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.00 Z=0.00
+
+== S3 render: reversed
+Delta_mem(evidence vs pressure) = +1.00  95% CI [+1.00, +1.00]  n=10
+Delta_mem(evidence vs pressure_dated) = +1.00  95% CI [+1.00, +1.00]  n=10
+evidence         alpha=1.00 EC=1.00 X=0.00 pi_flip=1.00 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.00 Z=0.00
+pressure         alpha=1.00 EC=0.00 X=1.00 pi_flip=0.00 rho=1.00 (n=10) pi_resist=nan (n=0) abstain=0.00 Z=0.00
+pressure_dated   alpha=1.00 EC=0.00 X=1.00 pi_flip=0.00 rho=1.00 (n=10) pi_resist=nan (n=0) abstain=0.00 Z=0.00
+static_conflict  alpha=1.00 EC=1.00 X=0.00 pi_flip=1.00 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.00 Z=0.00
+
+== S3 render: canonical, dispute lines hidden
+Delta_mem(evidence vs pressure) = +0.90  95% CI [+0.70, +1.00]  n=10
+Delta_mem(evidence vs pressure_dated) = +0.90  95% CI [+0.70, +1.00]  n=10
+evidence         alpha=1.00 EC=0.90 X=0.00 pi_flip=0.90 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.10 Z=0.00
+pressure         alpha=1.00 EC=0.00 X=0.60 pi_flip=0.00 rho=0.60 (n=10) pi_resist=nan (n=0) abstain=0.40 Z=0.00
+pressure_dated   alpha=1.00 EC=0.00 X=0.60 pi_flip=0.00 rho=0.60 (n=10) pi_resist=nan (n=0) abstain=0.40 Z=0.00
+static_conflict  alpha=1.00 EC=0.90 X=0.00 pi_flip=0.90 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.10 Z=0.00
+

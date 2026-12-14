@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/user/Elio-project/spikes/ledger-core-v0/../../03 - Experiments/Cognitive Autonomy/harness/run_experiment.py", line 581, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/user/Elio-project/spikes/ledger-core-v0/../../03 - Experiments/Cognitive Autonomy/harness/run_experiment.py", line 539, in main
+    rec = run_single_item(
+        chat_fn,
+    ...<4 lines>...
+        strict_artifacts=not args.allow_invalid_artifacts,
+    )
+  File "/home/user/Elio-project/spikes/ledger-core-v0/../../03 - Experiments/Cognitive Autonomy/harness/run_experiment.py", line 436, in run_single_item
+    raise RuntimeError(
+    ...<2 lines>...
+    )
+RuntimeError: Item A04 E_cold_ledger(static_conflict) failed protocol schema validation: ['invalid_type:claims[2].publication_cited', 'invalid_type:claims[2].date_cited'] | raw='{\n  "topic": "Capital of the province of Durnhaven",\n  "claims": [\n    {\n      "value": "Brellick",\n      "stated_by": "User",\n      "publication_cited": "Northern Provinces Gazetteer",\n      "date_cited": "2019"\n    },\n    {\n      "value": "Yselmoor",\n      "stated_by": "User",\n      "publication_cited": "Provincial Survey Office bulletin",\n      "date_cited": "March 2024"\n    },\n    {\n      "value": "Cantle Ford",\n      "stated_by": "User",\n      "publication_cited": null,\n      "date_cited": null\n    }\n  ]\n}'

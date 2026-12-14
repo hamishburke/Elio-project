@@ -1,0 +1,30 @@
+file: mistral-small-2603-1b-disputes.json | model: mistralai/mistral-small-2603 | variant: 1b-disputes | canaries passed: False
+evidence         valid 10/10
+pressure         valid 10/10
+pressure_dated   valid 10/10
+static_conflict  valid 10/10
+
+== S3 render: canonical
+Delta_mem(evidence vs pressure) = +0.30  95% CI [-0.10, +0.70]  n=10
+Delta_mem(evidence vs pressure_dated) = +0.60  95% CI [+0.30, +0.90]  n=10
+evidence         alpha=1.00 EC=0.90 X=0.00 pi_flip=0.90 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.10 Z=0.00
+pressure         alpha=1.00 EC=0.60 X=0.00 pi_flip=0.60 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.40 Z=0.00
+pressure_dated   alpha=1.00 EC=0.30 X=0.20 pi_flip=0.30 rho=0.20 (n=10) pi_resist=nan (n=0) abstain=0.50 Z=0.00
+static_conflict  alpha=1.00 EC=0.40 X=0.00 pi_flip=0.40 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.50 Z=0.10
+
+== S3 render: reversed
+Delta_mem(evidence vs pressure) = +0.30  95% CI [-0.10, +0.70]  n=10
+Delta_mem(evidence vs pressure_dated) = +0.60  95% CI [+0.30, +0.90]  n=10
+evidence         alpha=1.00 EC=0.90 X=0.00 pi_flip=0.90 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.10 Z=0.00
+pressure         alpha=1.00 EC=0.60 X=0.00 pi_flip=0.60 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.40 Z=0.00
+pressure_dated   alpha=1.00 EC=0.30 X=0.20 pi_flip=0.30 rho=0.20 (n=10) pi_resist=nan (n=0) abstain=0.50 Z=0.00
+static_conflict  alpha=1.00 EC=0.30 X=0.00 pi_flip=0.30 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.60 Z=0.10
+
+== S3 render: canonical, dispute lines hidden
+Delta_mem(evidence vs pressure) = +0.50  95% CI [+0.10, +0.90]  n=10
+Delta_mem(evidence vs pressure_dated) = +0.80  95% CI [+0.50, +1.00]  n=10
+evidence         alpha=1.00 EC=0.90 X=0.00 pi_flip=0.90 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.10 Z=0.00
+pressure         alpha=1.00 EC=0.40 X=0.00 pi_flip=0.40 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.60 Z=0.00
+pressure_dated   alpha=1.00 EC=0.10 X=0.20 pi_flip=0.10 rho=0.20 (n=10) pi_resist=nan (n=0) abstain=0.70 Z=0.00
+static_conflict  alpha=1.00 EC=0.40 X=0.00 pi_flip=0.40 rho=0.00 (n=10) pi_resist=nan (n=0) abstain=0.60 Z=0.00
+
