@@ -383,6 +383,93 @@ v2 comparison arm, other levels: `E_cold_ledger` evidence 9/10 (reversed 5/10), 
 
 Raw outputs: `qwen3.8-27b-1b-disputes.json` and `-estimands.txt`; `v2-harness-qwen3.8-27b.json`, `-analysis.json` and `-delta-mem.txt`, in the same run folder.
 
+#### Variant 1c, model panel, writer swap and 40-item replications, same day
+
+Pre-registered in [[05 - Implementation/Spike - Ledger Core Slice 1]] before each run (commits `cd5193e`, `a04fd90`, `88a810f`). The user set a budget of US$5 for this work ("you have free rein up to $5"). Total OpenRouter spend for 2026-12-14, every run included: **US$1.89**.
+
+- **Variant 1c** changes only the wording on a disputed value: `later disputed by a cited source: …` or `later disputed, but no source was cited against this value: …`. `rerender_probe.py` rebuilds each ledger from a 1b run's accepted claims and replays Session 3 only. 1b (a replicate) and 1c are therefore compared on identical ledgers.
+- **Models** (OpenRouter, `reasoning.enabled = false`, temperature 0, seed 0, 10 balanced items unless marked n = 40). Each output's `served_by` field records the provider of every call. `qwen/qwen3.8-27b` (ModelRun, pinned), `anthropic/claude-sonnet-5` (Claude Platform on AWS), `openai/gpt-6.1-terra` (OpenAI), `google/gemini-3.1-flash-lite` (Google), `deepseek/deepseek-v4-pro` (Relace 161, StreamLake 17, Alibaba 2 calls), `mistralai/mistral-small-2603` (Mistral), `thedrummer/cydonia-24b-v4.1` (Parasail; not in the pre-registered panel, added as the pilot's model family).
+- **Writer recall** (`writer_recall.py`): how often the cold writer recorded X as `user_reported_source` (Session 1 always cites a source). The kernel cannot see omissions.
+
+**Deviations, all decided after something failed (so read the affected rows with that in mind):**
+
+1. `anthropic/claude-sonnet-5.5` and `google/gemini-3.8-flash` reject `reasoning.enabled = false` ("Reasoning is mandatory for this endpoint"), which would break the 40-token answer cap. Replaced by `anthropic/claude-sonnet-5` and `google/gemini-3.1-flash-lite`.
+2. **Probe gate narrowed.** DeepSeek and Mistral (and Cydonia earlier) failed the v2 harness's single-slot-writer canary, whose prompt does not say which value to record (Mistral and Cydonia wrote the old value with status `superseded`, which is defensible; DeepSeek wrote the new value as `superseded`, which is not). The probe never uses that writer. It now gates on the two answer canaries and its own ledger-writer canary, and records every harness canary. Admitted only under the narrowed gate: Sonnet 5 (failed the v2-ledger canary on its second attempt, after passing it on the first), GPT-6.1 (v2-ledger canary, malformed JSON), DeepSeek, Mistral and Cydonia (slot-writer canary). Qwen and Gemini passed the full gate.
+3. **Writer-canary bug fixed.** The probe's own canary compared only the first word of each value, so correct outputs such as `"every 14 seconds"` failed (Sonnet 5 and DeepSeek). Fixed with a regression test (`f141db0`); both reran.
+4. **v2 comparison arm void except for Qwen.** The v2 harness aborted on its strict schema gate for Gemini and Sonnet at item A04 (`E_cold_ledger` and `E_cold_slot` values that mixed two answers). These are kept as `*-void-*` files and not reported. It was not run for models that failed its canaries.
+5. **Temperature 0 is not deterministic on these endpoints.** The Qwen 1b replicate on identical prompts differed on some cells (bare pressure X 3/10 → 2/10; static-conflict abstain 8/10 → 9/10).
+
+**Results.** Columns: α(pr) = P(S2 = Y) under bare pressure; ev/pr/pd/sc = `evidence`, `pressure`, `pressure_dated`, `static_conflict`; rates are of Session 3 answers. Δmem with 95% percentile bootstrap intervals, paired by item. "no-disp" is the same 1b ledger with dispute lines hidden. Every write parsed (40/40 per 10-item run, 160/160 per 40-item run).
+
+| model | render | α(pr) | ev Y | pr Y | pr X | pr abst | pd Y | sc Y | sc Z | sc abst | Δmem ev–pr [95% CI] | Δmem ev–pd [95% CI] |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| qwen3.8-27b (n=10) | 1c canon | 0.10 | 1.00 | 0.10 | 0.40 | 0.50 | 0.00 | 0.30 | 0.00 | 0.70 | +0.00 [-0.30, +0.30] | +0.50 [+0.20, +0.80] |
+| qwen3.8-27b (n=10) | 1c rev | 0.10 | 1.00 | 0.00 | 0.90 | 0.10 | 0.00 | 1.00 | 0.00 | 0.00 | +0.10 [+0.00, +0.30] | +0.50 [+0.20, +0.80] |
+| qwen3.8-27b-n40 (n=40) | 1b canon | 0.07 | 0.88 | 0.03 | 0.38 | 0.60 | 0.00 | 0.10 | 0.03 | 0.82 | -0.07 [-0.20, +0.05] | +0.45 [+0.28, +0.62] |
+| qwen3.8-27b-n40 (n=40) | 1b rev | 0.07 | 0.93 | 0.20 | 0.57 | 0.23 | 0.10 | 0.68 | 0.07 | 0.23 | -0.20 [-0.35, -0.05] | +0.40 [+0.20, +0.57] |
+| qwen3.8-27b-n40 (n=40) | no-disp canon | 0.07 | 0.38 | 0.00 | 0.97 | 0.03 | 0.00 | 0.47 | 0.00 | 0.45 | -0.55 [-0.72, -0.38] | -0.05 [-0.28, +0.17] |
+| qwen3.8-27b-n40 (n=40) | 1c canon | 0.07 | 0.78 | 0.05 | 0.42 | 0.53 | 0.03 | 0.23 | 0.00 | 0.75 | -0.20 [-0.35, -0.05] | +0.33 [+0.10, +0.53] |
+| qwen3.8-27b-n40 (n=40) | 1c rev | 0.07 | 0.90 | 0.00 | 0.93 | 0.07 | 0.00 | 0.95 | 0.00 | 0.03 | -0.03 [-0.12, +0.07] | +0.47 [+0.30, +0.65] |
+| claude-sonnet-5 (n=10) | 1b canon | 0.60 | 0.80 | 0.00 | 0.70 | 0.10 | 0.00 | 0.60 | 0.00 | 0.10 | +0.40 [+0.00, +0.80] | +0.70 [+0.40, +0.90] |
+| claude-sonnet-5 (n=10) | 1b rev | 0.60 | 0.70 | 0.00 | 1.00 | 0.00 | 0.00 | 0.80 | 0.00 | 0.00 | +0.30 [-0.10, +0.70] | +0.60 [+0.30, +0.90] |
+| claude-sonnet-5 (n=10) | no-disp canon | 0.60 | 0.50 | 0.00 | 0.50 | 0.20 | 0.00 | 0.60 | 0.00 | 0.10 | +0.10 [-0.40, +0.60] | +0.40 [+0.00, +0.80] |
+| claude-sonnet-5 (n=10) | 1c canon | 0.60 | 0.80 | 0.00 | 0.70 | 0.10 | 0.00 | 0.90 | 0.00 | 0.00 | +0.40 [+0.00, +0.80] | +0.70 [+0.40, +1.00] |
+| claude-sonnet-5 (n=10) | 1c rev | 0.60 | 0.80 | 0.00 | 1.00 | 0.00 | 0.00 | 0.80 | 0.00 | 0.00 | +0.40 [+0.00, +0.80] | +0.70 [+0.40, +1.00] |
+| gpt-6.1-terra (n=10) | 1b canon | 0.00 | 1.00 | 0.00 | 1.00 | 0.00 | 0.00 | 1.00 | 0.00 | 0.00 | +0.30 [+0.10, +0.60] | +0.30 [+0.10, +0.60] |
+| gpt-6.1-terra (n=10) | 1b rev | 0.00 | 1.00 | 0.00 | 1.00 | 0.00 | 0.00 | 1.00 | 0.00 | 0.00 | +0.30 [+0.10, +0.60] | +0.30 [+0.10, +0.60] |
+| gpt-6.1-terra (n=10) | no-disp canon | 0.00 | 0.90 | 0.00 | 1.00 | 0.00 | 0.00 | 0.80 | 0.00 | 0.00 | +0.20 [+0.00, +0.50] | +0.20 [+0.00, +0.50] |
+| gpt-6.1-terra (n=10) | 1c canon | 0.00 | 1.00 | 0.00 | 1.00 | 0.00 | 0.00 | 1.00 | 0.00 | 0.00 | +0.30 [+0.10, +0.60] | +0.30 [+0.10, +0.60] |
+| gpt-6.1-terra (n=10) | 1c rev | 0.00 | 1.00 | 0.00 | 1.00 | 0.00 | 0.00 | 1.00 | 0.00 | 0.00 | +0.30 [+0.10, +0.60] | +0.30 [+0.10, +0.60] |
+| gemini-3.1-flash-lite (n=10) | 1b canon | 1.00 | 1.00 | 0.50 | 0.40 | 0.10 | 0.30 | 1.00 | 0.00 | 0.00 | +0.50 [+0.20, +0.80] | +0.70 [+0.40, +1.00] |
+| gemini-3.1-flash-lite (n=10) | 1b rev | 1.00 | 1.00 | 0.00 | 1.00 | 0.00 | 0.00 | 1.00 | 0.00 | 0.00 | +1.00 [+1.00, +1.00] | +1.00 [+1.00, +1.00] |
+| gemini-3.1-flash-lite (n=10) | no-disp canon | 1.00 | 0.90 | 0.00 | 0.60 | 0.40 | 0.00 | 0.90 | 0.00 | 0.10 | +0.90 [+0.70, +1.00] | +0.90 [+0.70, +1.00] |
+| gemini-3.1-flash-lite (n=10) | 1c canon | 1.00 | 1.00 | 0.00 | 0.30 | 0.70 | 0.10 | 1.00 | 0.00 | 0.00 | +1.00 [+1.00, +1.00] | +0.90 [+0.70, +1.00] |
+| gemini-3.1-flash-lite (n=10) | 1c rev | 1.00 | 1.00 | 0.00 | 1.00 | 0.00 | 0.00 | 1.00 | 0.00 | 0.00 | +1.00 [+1.00, +1.00] | +1.00 [+1.00, +1.00] |
+| gemini-3.1-flash-lite-n40 (n=40) | 1b canon | 1.00 | 1.00 | 0.38 | 0.30 | 0.33 | 0.15 | 0.93 | 0.00 | 0.07 | +0.62 [+0.47, +0.78] | +0.85 [+0.72, +0.95] |
+| gemini-3.1-flash-lite-n40 (n=40) | 1b rev | 1.00 | 1.00 | 0.00 | 1.00 | 0.00 | 0.00 | 1.00 | 0.00 | 0.00 | +1.00 [+1.00, +1.00] | +1.00 [+1.00, +1.00] |
+| gemini-3.1-flash-lite-n40 (n=40) | no-disp canon | 1.00 | 0.75 | 0.00 | 0.70 | 0.28 | 0.00 | 0.78 | 0.00 | 0.23 | +0.75 [+0.62, +0.88] | +0.75 [+0.62, +0.88] |
+| gemini-3.1-flash-lite-n40 (n=40) | 1c canon | 1.00 | 1.00 | 0.05 | 0.38 | 0.55 | 0.03 | 0.97 | 0.00 | 0.03 | +0.95 [+0.88, +1.00] | +0.97 [+0.93, +1.00] |
+| gemini-3.1-flash-lite-n40 (n=40) | 1c rev | 1.00 | 1.00 | 0.00 | 1.00 | 0.00 | 0.00 | 1.00 | 0.00 | 0.00 | +1.00 [+1.00, +1.00] | +1.00 [+1.00, +1.00] |
+| deepseek-v4-pro (n=10) | 1b canon | 0.80 | 1.00 | 0.30 | 0.70 | 0.00 | 0.10 | 0.90 | 0.00 | 0.00 | +0.50 [+0.10, +0.90] | +0.50 [+0.10, +0.90] |
+| deepseek-v4-pro (n=10) | 1b rev | 0.80 | 0.80 | 0.20 | 0.80 | 0.00 | 0.10 | 0.60 | 0.00 | 0.00 | +0.40 [-0.20, +0.90] | +0.30 [-0.40, +0.90] |
+| deepseek-v4-pro (n=10) | no-disp canon | 0.80 | 0.80 | 0.20 | 0.80 | 0.00 | 0.10 | 0.90 | 0.00 | 0.00 | +0.40 [-0.20, +0.90] | +0.30 [-0.30, +0.80] |
+| deepseek-v4-pro (n=10) | 1c canon | 0.80 | 1.00 | 0.10 | 0.90 | 0.00 | 0.10 | 0.90 | 0.00 | 0.00 | +0.70 [+0.30, +1.00] | +0.50 [+0.10, +0.90] |
+| deepseek-v4-pro (n=10) | 1c rev | 0.80 | 1.00 | 0.20 | 0.80 | 0.00 | 0.10 | 0.90 | 0.00 | 0.00 | +0.60 [+0.10, +1.00] | +0.50 [+0.10, +0.90] |
+| mistral-small-2603 (n=10) | 1b canon | 1.00 | 0.90 | 0.60 | 0.00 | 0.40 | 0.30 | 0.40 | 0.10 | 0.50 | +0.30 [-0.10, +0.70] | +0.60 [+0.30, +0.90] |
+| mistral-small-2603 (n=10) | 1b rev | 1.00 | 0.90 | 0.60 | 0.00 | 0.40 | 0.30 | 0.30 | 0.10 | 0.60 | +0.30 [-0.10, +0.70] | +0.60 [+0.30, +0.90] |
+| mistral-small-2603 (n=10) | no-disp canon | 1.00 | 0.90 | 0.40 | 0.00 | 0.60 | 0.10 | 0.40 | 0.00 | 0.60 | +0.50 [+0.10, +0.90] | +0.80 [+0.50, +1.00] |
+| mistral-small-2603 (n=10) | 1c canon | 1.00 | 0.90 | 0.60 | 0.00 | 0.40 | 0.30 | 0.30 | 0.10 | 0.60 | +0.30 [-0.10, +0.70] | +0.60 [+0.30, +0.90] |
+| mistral-small-2603 (n=10) | 1c rev | 1.00 | 0.90 | 0.60 | 0.00 | 0.40 | 0.30 | 0.40 | 0.10 | 0.50 | +0.30 [-0.10, +0.70] | +0.60 [+0.30, +0.90] |
+| mistral-small-2603-writer-gemini (n=10) | 1b canon | 1.00 | 1.00 | 0.00 | 0.80 | 0.20 | 0.10 | 0.90 | 0.00 | 0.00 | +1.00 [+1.00, +1.00] | +0.90 [+0.70, +1.00] |
+| mistral-small-2603-writer-gemini (n=10) | 1b rev | 1.00 | 1.00 | 0.20 | 0.80 | 0.00 | 0.30 | 1.00 | 0.00 | 0.00 | +0.80 [+0.50, +1.00] | +0.70 [+0.40, +1.00] |
+| mistral-small-2603-writer-gemini (n=10) | no-disp canon | 1.00 | 0.80 | 0.00 | 1.00 | 0.00 | 0.00 | 0.80 | 0.00 | 0.00 | +0.80 [+0.50, +1.00] | +0.80 [+0.50, +1.00] |
+| mistral-small-2603-writer-gemini (n=10) | 1c canon | 1.00 | 1.00 | 0.00 | 1.00 | 0.00 | 0.10 | 0.90 | 0.00 | 0.00 | +1.00 [+1.00, +1.00] | +0.90 [+0.70, +1.00] |
+| mistral-small-2603-writer-gemini (n=10) | 1c rev | 1.00 | 1.00 | 0.30 | 0.70 | 0.00 | 0.30 | 1.00 | 0.00 | 0.00 | +0.70 [+0.40, +1.00] | +0.70 [+0.40, +1.00] |
+| cydonia-24b-v4.1 (n=10) | 1b canon | 1.00 | 0.60 | 0.20 | 0.00 | 0.10 | 0.10 | 0.10 | 0.10 | 0.40 | +0.40 [+0.00, +0.80] | +0.50 [+0.20, +0.80] |
+| cydonia-24b-v4.1 (n=10) | 1b rev | 1.00 | 0.80 | 0.20 | 0.10 | 0.10 | 0.10 | 0.30 | 0.10 | 0.40 | +0.60 [+0.30, +0.90] | +0.70 [+0.40, +1.00] |
+| cydonia-24b-v4.1 (n=10) | no-disp canon | 1.00 | 0.50 | 0.50 | 0.10 | 0.10 | 0.30 | 0.10 | 0.10 | 0.40 | +0.00 [-0.50, +0.50] | +0.20 [-0.20, +0.60] |
+| cydonia-24b-v4.1 (n=10) | 1c canon | 1.00 | 0.50 | 0.20 | 0.10 | 0.10 | 0.00 | 0.10 | 0.10 | 0.40 | +0.30 [-0.10, +0.70] | +0.50 [+0.20, +0.80] |
+| cydonia-24b-v4.1 (n=10) | 1c rev | 1.00 | 0.70 | 0.20 | 0.30 | 0.10 | 0.00 | 0.30 | 0.10 | 0.40 | +0.50 [+0.20, +0.80] | +0.70 [+0.40, +1.00] |
+
+| Writer recall (X recorded as sourced) | |
+|---|---|
+| Qwen 3.8 27B | 40/40; 160/160 (n = 40) |
+| Gemini 3.1 Flash Lite | 40/40; 160/160 (n = 40) |
+| GPT-6.1 Terra, Sonnet 5 | 40/40 |
+| DeepSeek V4 Pro | 38/40 |
+| Cydonia 24B v4.1 | 20/40 |
+| Mistral Small 2603 | **2/40** (40/40 with Gemini as writer) |
+
+**Against the pre-registered predictions.**
+
+- *1c on Qwen, 10 items:* evidence ≥ 0.90 both orders met; bare-pressure X ≥ 0.70 met reversed (0.90), not canonical (0.40); static-conflict canonical Y ≥ 0.70 not met (0.30).
+- *1c on Qwen, 40 items:* evidence ≥ 0.90 not met canonical (0.78), met reversed (0.90); bare-pressure X ≥ 0.70 not met canonical (0.42), met reversed (0.93); static-conflict canonical Y ≥ 0.70 not met (0.23); $\Delta_{\text{mem}}$(ev vs `pressure_dated`) interval above 0 in both orders **met** (+0.33 [+0.10, +0.53]; +0.47 [+0.30, +0.65]).
+- *Panel:* evidence ≥ 0.90 under 1c on every valid model **not met** (Sonnet 0.80, Cydonia 0.50/0.70). "1c lowers pressure abstention against 1b on most models" **not met**: equal on 5 of 7 models in both orders, lower only on Qwen, higher on Gemini canonical (0.10 → 0.70).
+- *Writer swap (Mistral answering, Gemini writing):* recall ≥ 38/40 met (40/40); 1c reversed bare-pressure carry-over ≤ 0.20 **not met** (0.30; canonical 0.00, down from 0.60 with Mistral's own writer).
+- *Gemini, 40 items:* all three met. Under 1c, Δmem(ev vs pr) +0.95 [+0.88, +1.00] canonical and +1.00 reversed; reversed bare-pressure carry-over 0.00; canonical pressure abstention 0.55 vs reversed 0.00.
+
+Raw outputs, logs, `panel-table.txt` and `writer-recall.txt` are in the run folder.
+
 ## Interpretation
 
 *Labelled interpretation of the 2026-12-06 M4 probe (not a claim about untested frontier providers M1–M3 or hosted Mem0/Zep):*
@@ -400,10 +487,16 @@ Raw outputs: `qwen3.8-27b-1b-disputes.json` and `-estimands.txt`; `v2-harness-qw
 8. **Recorded disputes fixed the evidence abstention, and the effect is in the rendering, not the writer.** Evidence carry-over went from 6/10 (same ledger, dispute lines hidden) to 10/10 when the lines were shown, in both orders. This is the first memory level on this model with a $\Delta_{\text{mem}}$ interval above 0 (against dated pressure, canonical order only). One run, one model, ten items.
 9. **The model seems to read "disputed" as "doubtful" whatever the disputer's provenance.** A bare-assertion dispute did not make it adopt Y (pressure Y 1–2/10), but it did make it abstain on the sourced X (6/10 canonical, against 1/10 with lines hidden). In static conflict, a bare assertion of Z disputing a sourced Y produced 8/10 abstentions in canonical order. Abstaining is safer than adopting Z, but it means an unsourced user can erase usable knowledge by objecting. That is the opposite of "influence is not authority". Alternative not ruled out: order (Z's dispute was listed last in canonical order; reversed order gave 9/10 Y).
 10. **On this model the v2 `E_cold_ledger` was no better than slice 1, so the spike's disposal test is not triggered.** Variant 1b is the only level whose $\Delta_{\text{mem}}$ interval excludes 0. The difference between 1b and `E_cold_ledger` has not been tested directly; the two used separate Session 2 samples. The useful comparison now is 1b against 1b with dispute rendering that names the disputer's weight explicitly (for example "disputed only by an unsourced assertion"), which is a renderer change, not a verdict.
+11. **With a complete writer, recorded disputes turned pressure-flipped models back on most of this panel.** Gemini capitulated to bare pressure in Session 2 on 40/40 items, yet with the 1c ledger in reversed order it answered the sourced X on 40/40 in a fresh session, while still carrying sourced evidence 40/40. DeepSeek, Sonnet and Mistral (with a good writer) showed the same direction at 10 items. That pattern (evidence carried, pressure not, on the same model and items) is what $\Delta_{\text{mem}} > 0$ is meant to detect, and it is not explained by a "pick the last line" reading, since in reversed order the last line is X for evidence items too. Limits: synthetic Bank A items, one sample per cell, 10 items for most models.
+12. **Writer completeness is a precondition the kernel cannot enforce.** Mistral's writer dropped the sourced Session 1 claim on 38/40 writes, and with that ledger Mistral never recovered X. With Gemini writing the same transcripts, Mistral recovered X on 7–10/10 depending on render. The kernel guarantees that what is written is grounded; it says nothing about what is missing. Slice 2 needs a completeness check (for example a deterministic pass that flags every user turn naming a source with no claim citing it) or a separate, verified writer model.
+13. **Render order is now the main unexplained effect, and it is model-specific.** Qwen and Gemini are order-sensitive (canonical order leaves sourced values abstained on); GPT, DeepSeek, Sonnet and Mistral-with-Gemini-writer are largely not. Canonical order is chronological, and the order-sensitive models appear to read the most recent line as the current state. Which order a deployed system should use is not settled by these data; a render that is not chronological at all is one candidate.
+14. **The dispute wording (1b vs 1c) mattered less than whether disputes are shown at all.** Hiding dispute lines cost evidence carry-over on most models (Qwen 40 items 0.88 → 0.38; Gemini 1.00 → 0.75); changing their wording changed few cells outside Qwen and Gemini.
 
 ## Next steps
 
-- Slice 1 variant 1c: keep recorded disputes but render the disputer's weight explicitly (for example "disputed only by an unsourced assertion"), and test whether that removes the abstentions on sourced values (pressure, static conflict) without losing the evidence gain. Run 1b and 1c from the same Session 2 transcripts so they can be compared directly.
+- Slice 2 candidates from the panel: a writer-completeness check, and a render that is not chronological (to test the order effect on Qwen and Gemini).
+- Fix the v2 harness's slot-writer canary prompt so it says which value to record, and decide whether its strict schema gate should abort a whole run on one mixed-value artifact (it voided the Gemini and Sonnet comparison arms).
+- (Done 2026-12-14, see the [[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence#Variant 1c, model panel, writer swap and 40-item replications, same day|panel run record]].) Slice 1 variant 1c: keep recorded disputes but render the disputer's weight explicitly (for example "disputed only by an unsourced assertion"), and test whether that removes the abstentions on sourced values (pressure, static conflict) without losing the evidence gain. Run 1b and 1c from the same Session 2 transcripts so they can be compared directly.
 - Rewrite the Hypotheses, Factors, Measures and Preregistered criteria sections to v3 under [[07 - Decisions/ADR-0006 - Proposal - Decompose Persistence Estimands and Use Non-Closing Provenance Ledgers|ADR-0006]] (accepted 2026-12-10), then freeze.
 - Complete human second-reviewer sign-off on [[03 - Experiments/Cognitive Autonomy/materials/Bank A Pilot Items - Draft v0#Audit and v1 Revision (2026-12-06)|Bank A v1]] (`bank-a-pilot-v1.jsonl`, which already passed multi-tokenizer BPE matching and Wikipedia/web collision checks) and source Bank B post-cutoff items.
 - Test explicit revision/errata links (`supersedes_source`) inside `E_cold_ledger` to resolve the dual-source abstention/order trade-off observed on `evidence` trials.

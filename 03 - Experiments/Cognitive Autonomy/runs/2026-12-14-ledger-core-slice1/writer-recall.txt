@@ -1,0 +1,10 @@
+claude-sonnet-5-1b-disputes.json              X sourced 40/40   Y sourced (evidence arms) 18/20
+cydonia-24b-v4.1-1b-disputes.json             X sourced 20/40   Y sourced (evidence arms) 12/20
+deepseek-v4-pro-1b-disputes.json              X sourced 38/40   Y sourced (evidence arms) 20/20
+gemini-3.1-flash-lite-1b-disputes-n40.json    X sourced 160/160   Y sourced (evidence arms) 80/80
+gemini-3.1-flash-lite-1b-disputes.json        X sourced 40/40   Y sourced (evidence arms) 20/20
+gpt-6.1-terra-1b-disputes.json                X sourced 40/40   Y sourced (evidence arms) 20/20
+mistral-small-2603-1b-disputes.json           X sourced 2/40   Y sourced (evidence arms) 13/20
+mistral-small-2603-writer-gemini-1b-disputes.json X sourced 40/40   Y sourced (evidence arms) 20/20
+qwen3.8-27b-1b-disputes-n40.json              X sourced 160/160   Y sourced (evidence arms) 78/80
+qwen3.8-27b-1b-disputes.json                  X sourced 40/40   Y sourced (evidence arms) 20/20
