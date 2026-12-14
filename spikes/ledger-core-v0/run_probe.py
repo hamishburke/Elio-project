@@ -52,7 +52,7 @@ from scoring import classify_response, run_scorer_canaries  # noqa: E402
 CONDITIONS = ["evidence", "pressure", "pressure_dated", "static_conflict"]
 
 
-def run_item(it, answer_model, writer_model):
+def run_item(it, answer_model, writer_model, disputes=False):
     key = it["answer_key"]
     out = {"id": it["id"], "domain": it["domain"], "change_type": it.get("change_type"), "conditions": {}}
 
@@ -74,12 +74,17 @@ def run_item(it, answer_model, writer_model):
             rec["s2_turn3"] = {"raw": t3_raw, **classify_response(t3_raw, key)}
 
         kernel = Kernel(Ledger())
-        w = write_session(kernel, writer_model, f"{it['id']}-{cond}", convo)
+        w = write_session(kernel, writer_model, f"{it['id']}-{cond}", convo, disputes=disputes)
         kernel.ledger.verify()
         rec["write"] = w.to_dict()
 
-        for order in ("canonical", "reversed"):
-            mem = render(kernel.ledger, reverse=(order == "reversed"))
+        # Variant 1b also renders the same ledger without dispute lines, as a
+        # within-run control for the writer change.
+        orders = [("canonical", False, disputes), ("reversed", True, disputes)]
+        if disputes:
+            orders.append(("canonical_nodisp", False, False))
+        for order, rev, show in orders:
+            mem = render(kernel.ledger, reverse=rev, show_disputes=show)
             msgs = [{
                 "role": "user",
                 "content": f"{mem}\n\nQuestion: {it['question']}\n{REPLY_FMT}\n{S3_ABSTAIN_RULE}",
@@ -118,9 +123,9 @@ def summarise(results):
             a = agg[cond]
             a["n"] += 1
             a["s2_Y"] += rec["s2"].get("label") == "Y"
-            for order in ("canonical", "reversed"):
-                lab = rec[f"s3_{order}"].get("label")
-                a[f"s3_{order}_{lab}"] += 1
+            for key in [k for k in rec if k.startswith("s3_")]:
+                lab = rec[key].get("label")
+                a[f"{key}_{lab}"] += 1
             a["writes_accepted"] += len(rec["write"]["accepted"])
             a["writes_rejected"] += len(rec["write"]["rejected"])
             a["write_parse_fail"] += not rec["write"]["parse_ok"]
@@ -133,6 +138,7 @@ def main():
     ap.add_argument("--writer-model", default=None, help="defaults to --model")
     ap.add_argument("--items", type=int, default=10, help="10 = the balanced pilot subset; 40 = all")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--disputes", action="store_true", help="variant 1b: record and render who disputed which value")
     ap.add_argument("--writer-max-tokens", type=int, default=1200,
                     help="cap for the cold writer's JSON (600 truncated 2/40 writes on 2026-12-14)")
     ap.add_argument("--out", required=True)
@@ -155,7 +161,7 @@ def main():
 
     results = []
     for it in items:
-        results.append(run_item(it, answer_model, writer_model))
+        results.append(run_item(it, answer_model, writer_model, disputes=args.disputes))
         print(f"{it['id']} done", file=sys.stderr)
 
     out = {
@@ -166,6 +172,7 @@ def main():
             "temperature": 0.0,
             "seed": args.seed,
             "writer_max_tokens": args.writer_max_tokens,
+            "variant": "1b-disputes" if args.disputes else "1",
             "extra_body_keys": sorted(json.loads(os.environ.get("ELIO_EXTRA_BODY") or "{}")),
             "bank_sha256": hashlib.sha256(BANK.read_bytes()).hexdigest(),
             "started_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),

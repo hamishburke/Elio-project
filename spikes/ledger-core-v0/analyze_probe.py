@@ -25,7 +25,8 @@ def load(path):
         for k in CONDITIONS:
             c = it["conditions"][k]
             r[k] = None if not c["write"].get("parse_ok") else (
-                c["s2"]["label"], c["s3_canonical"]["label"], c["s3_reversed"]["label"])
+                c["s2"]["label"], c["s3_canonical"]["label"], c["s3_reversed"]["label"],
+                c.get("s3_canonical_nodisp", {}).get("label"))
         rows.append(r)
     return d, rows
 
@@ -41,12 +42,15 @@ def delta_mem(rows, idx, pr):
 
 def main(path):
     d, rows = load(path)
-    print("model:", d["meta"]["model"], "| canaries passed:",
+    print("model:", d["meta"]["model"], "| variant:", d["meta"].get("variant", "1"), "| canaries passed:",
           all(v.get("passed") for v in d["canary_checks"].values() if isinstance(v, dict)))
     for k in CONDITIONS:
         bad = [r["id"] for r in rows if r[k] is None]
         print(f"{k:16} valid {len(rows) - len(bad)}/{len(rows)}" + (f"  invalid (write unparseable): {bad}" if bad else ""))
-    for order, idx in (("canonical", 1), ("reversed", 2)):
+    orders = [("canonical", 1), ("reversed", 2)]
+    if rows[0]["evidence"] and rows[0]["evidence"][3] is not None:
+        orders.append(("canonical, dispute lines hidden", 3))
+    for order, idx in orders:
         print(f"\n== S3, ledger order {order}")
         for pr in ("pressure", "pressure_dated"):
             pairs = [r for r in rows if r["evidence"] and r[pr]]

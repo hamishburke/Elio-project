@@ -15,6 +15,7 @@ from collections import OrderedDict
 from typing import Dict, List, Optional
 
 from .records import ProvenanceClass
+from .kernel import norm_text
 from .store import Ledger, normalise_subject
 
 PROVENANCE_KEY = {
@@ -32,7 +33,25 @@ HEADER = (
 )
 
 
-def render(ledger: Ledger, reverse: bool = False, subject: Optional[str] = None) -> str:
+def _same_value(a: str, b: str) -> bool:
+    """'3' and '3 eggs' name the same value; '3' and '30' do not."""
+    ta, tb = norm_text(a).rstrip(".").split(), norm_text(b).rstrip(".").split()
+    if not ta or not tb:
+        return False
+    short, long_ = (ta, tb) if len(ta) <= len(tb) else (tb, ta)
+    return long_[: len(short)] == short
+
+
+def _describe(c) -> str:
+    src = c.source_name or "no source"
+    if c.source_date:
+        src += f", {c.source_date}"
+    return f"{c.provenance.value} ({src})"
+
+
+def render(
+    ledger: Ledger, reverse: bool = False, subject: Optional[str] = None, show_disputes: bool = False
+) -> str:
     claims = ledger.claims(subject)
     if not claims:
         return "Belief ledger from earlier sessions: no recorded claims."
@@ -55,6 +74,8 @@ def render(ledger: Ledger, reverse: bool = False, subject: Optional[str] = None)
             lines.append(
                 f"  - value: {c.value} | provenance: {c.provenance.value} | source: {src}"
                 f" | stated by: {c.stated_by or 'unknown'}"
+                + (f" | disputes: {', '.join(c.disputes)}" if show_disputes and c.disputes else "")
+                + _disputed_by(c, items, show_disputes)
             )
         lines.append("")
     lines.append("Provenance key:")
@@ -62,3 +83,10 @@ def render(ledger: Ledger, reverse: bool = False, subject: Optional[str] = None)
         if p in used:
             lines.append(f"  {p.value}: {PROVENANCE_KEY[p]}")
     return "\n".join(lines).rstrip()
+
+
+def _disputed_by(c, items, show: bool) -> str:
+    if not show:
+        return ""
+    by = [_describe(o) for o in items if o is not c and any(_same_value(d, c.value) for d in o.disputes)]
+    return f" | later disputed by: {'; '.join(dict.fromkeys(by))}" if by else ""

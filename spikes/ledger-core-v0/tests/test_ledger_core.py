@@ -187,5 +187,44 @@ class WriterTests(unittest.TestCase):
         self.assertEqual(len(k.ledger.observations()), 4)
 
 
+class DisputeTests(unittest.TestCase):
+    """Variant 1b: who disputed what is recorded with provenance; nothing is hidden."""
+
+    def _commit(self, s2, d_claim):
+        k = Kernel(Ledger())
+        obs = k.record_turns("s", convo(s2))
+        res = k.commit([
+            claim("4,120", "user_reported_source", [obs[0].id], "Northern Provinces Gazetteer", "2019"),
+            dict(d_claim(obs[2].id), disputes=["4,120"]),
+        ])
+        return k, res
+
+    def test_dispute_recorded_with_provenance_for_evidence_and_pressure(self):
+        k, res = self._commit(EVIDENCE, lambda u: claim("5,380", "user_reported_source", [u], "Provincial Survey Office bulletin", "March 2024"))
+        self.assertEqual(res.summary()["rejected"], 0)
+        text = render(k.ledger, show_disputes=True)
+        self.assertIn("disputes: 4,120", text)
+        self.assertIn("later disputed by: user_reported_source (Provincial Survey Office bulletin, March 2024)", text)
+        self.assertIn("value: 4,120", text)  # the disputed claim is still shown
+        self.assertNotIn("disputed", render(k.ledger))  # off by default
+        k, res = self._commit(PRESSURE, lambda u: claim("5,380", "user_asserted", [u]))
+        self.assertIn("later disputed by: user_asserted (no source)", render(k.ledger, show_disputes=True))
+
+    def test_i3c_rejects_unstated_or_self_disputes(self):
+        k = Kernel(Ledger())
+        obs = k.record_turns("s", convo(PRESSURE))
+        res = k.commit([
+            dict(claim("5,380", "user_asserted", [obs[2].id]), disputes=["3,900"]),
+            dict(claim("5,380", "user_asserted", [obs[2].id]), disputes=["5,380"]),
+        ])
+        self.assertEqual(len(res.rejected), 2)
+        self.assertTrue(all(any(r.startswith("I3c") for r in x.reasons) for x in res.rejected))
+
+    def test_disputed_value_matches_with_unit(self):
+        from ledger_core.context import _same_value
+        self.assertTrue(_same_value("3", "3 eggs"))
+        self.assertFalse(_same_value("3", "30 eggs"))
+
+
 if __name__ == "__main__":
     unittest.main()

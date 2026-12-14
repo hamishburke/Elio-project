@@ -75,6 +75,9 @@ class Claim:
     formed_under: Optional[str] = None  # the activity/session the claim was written in
     kind: str = "claim"
     meta: Dict[str, Any] = field(default_factory=dict)
+    # Values the cited turn explicitly rejects (variant 1b). A record of who
+    # disputed what, not a verdict: the disputed claim is kept and rendered.
+    disputes: List[str] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, Any]:
         d = asdict(self)

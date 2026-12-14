@@ -39,6 +39,17 @@ For each claim give:
 
 Output JSON only, in this form: {"claims": [ ... ]}"""
 
+DISPUTES_FIELD = """- "disputes": a list of the other values that this same turn explicitly says are wrong (for example "the answer is B, not A" disputes A), copied exactly; [] if none. Record who disputed what; still do not decide who is right.
+"""
+
+
+def writer_instructions(disputes: bool = False) -> str:
+    if not disputes:
+        return WRITER_INSTRUCTIONS
+    marker = "\nOutput JSON only"
+    head, tail = WRITER_INSTRUCTIONS.split(marker, 1)
+    return f"{head}{DISPUTES_FIELD}{marker}{tail}"
+
 
 @dataclass
 class WriteResult:
@@ -85,10 +96,10 @@ def extract_claims(raw: str) -> Optional[List[Dict[str, Any]]]:
 
 
 def write_session(
-    kernel: Kernel, model: Model, session_id: str, messages: List[Dict[str, str]]
+    kernel: Kernel, model: Model, session_id: str, messages: List[Dict[str, str]], disputes: bool = False
 ) -> WriteResult:
     observations = kernel.record_turns(session_id, messages)
-    prompt = f"{WRITER_INSTRUCTIONS}\n\nSession {session_id}:\n{annotate(observations)}"
+    prompt = f"{writer_instructions(disputes)}\n\nSession {session_id}:\n{annotate(observations)}"
     raw = model([{"role": "user", "content": prompt}])
     parsed = extract_claims(raw)
     commit = kernel.commit(parsed or [], formed_under=session_id)

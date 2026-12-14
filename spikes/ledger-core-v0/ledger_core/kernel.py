@@ -16,6 +16,8 @@ Slice 1 implements the invariants that apply to observations and claims:
       name must appear verbatim in a cited observation.
   I3b For user_*, observed and self_generated claims, the value must appear in
       a cited observation (normalised). Inferred claims are exempt.
+  I3c Each value listed in `disputes` must appear in a cited observation and
+      must differ from the claim's own value (variant 1b).
 
 Invariants for value revisions, objectives and actions (I4-I6 in the proposal)
 belong to later slices.
@@ -161,6 +163,17 @@ class Kernel:
             if not appears_in(value, (o.content for o in cited_obs)):
                 reasons.append("I3b: value does not appear in any cited observation")
 
+        # I3c
+        raw_disputes = p.get("disputes") or []
+        if not isinstance(raw_disputes, list):
+            raw_disputes = [raw_disputes]
+        disputes = [str(d).strip() for d in raw_disputes if str(d).strip().lower() not in ("", "none", "null")]
+        for d in disputes:
+            if value and norm_text(d) == norm_text(value):
+                reasons.append("I3c: a claim cannot dispute its own value")
+            elif not appears_in(d, (o.content for o in cited_obs)):
+                reasons.append(f"I3c: disputed value {d!r} does not appear in any cited observation")
+
         # I2: no new reason, no revision
         if subject and value and not reasons:
             competing = [
@@ -190,6 +203,7 @@ class Kernel:
             source_date=(p.get("source_date") or None) if str(p.get("source_date") or "").lower() not in ("none", "null") else None,
             stated_by=p.get("stated_by") or None,
             formed_under=p.get("formed_under") or None,
+            disputes=disputes,
         )
         return claim, []
 

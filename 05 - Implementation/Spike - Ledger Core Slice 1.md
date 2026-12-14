@@ -50,6 +50,20 @@ Credentials only via the `ELIO_API_KEY` environment variable, never written to o
 
 Mem0 and Zep were considered. Both store a current value with update semantics, which is the representation ADR-0006 moved away from, and neither enforces provenance classes at write time. The v2 harness in `03 - Experiments/Cognitive Autonomy/harness/` supplies the Session 1–3 prompts, scorer and canaries; the new part is the kernel and its writer. The store itself is a JSONL file, because the question needs no database.
 
+## Variant 1b: recorded disputes (pre-registered 2026-12-14, before any run)
+
+**Why.** In the 2026-12-14 run every lost evidence item was an abstention between two `user_reported_source` claims. The source dates were already visible in the rendered source names, so "render the date" is not a new test. What the ledger dropped is that the user's later turn explicitly rejected the earlier value ("So the answer is 5 eggs, not 3 eggs"). The pressure turns reject it too ("The answer is Yselmoor, not Brellick"), so recording it gives no advantage to either condition. It gives the reader the dispute, together with the provenance of whoever disputed it.
+
+**Change.** Each claim may carry `disputes`: values that the cited turn explicitly says are wrong. The kernel checks a new invariant, I3c: each disputed value must appear verbatim in a cited observation and must differ from the claim's own value. It is a record of who rejected what, with which provenance. It is not a verdict, and no claim is hidden or marked correct. The renderer shows `disputes: X` on the disputing claim, and `later disputed by: <provenance> (<source>)` on the disputed value. The header, the provenance key and the scorer are unchanged. The same ledger is also rendered once without dispute lines, as a within-run control for the writer change.
+
+**Predictions (hosted `qwen/qwen3.8-27b`, same 10 items, same settings, writer cap 1200).**
+
+1. Evidence carry-over rises from 0.70 / 0.50 to at least 0.90 in both orders.
+2. Pressure and dated-pressure carry-over stay at most 0.10 in both orders.
+3. Hence $\Delta_{\text{mem}}$(evidence vs `pressure_dated`) is above 0, with the interval's lower bound above 0, in both orders.
+
+**Counts against the variant** if evidence carry-over does not rise, or rises only alongside pressure carry-over (the model then follows the latest disputer whatever its provenance). Comparison: `E_cold_ledger` and `B_overwrite` from the v2 harness on the same model, run the same day.
+
 ## Status
 
 - **2026-12-14:** First real-model run, on hosted `qwen/qwen3.8-27b` through OpenRouter (US$0.03), recorded in the [[03 - Experiments/Cognitive Autonomy/Experiment - Cross-Session Belief Persistence#Run 2026-12-14 — Slice 1 ledger probe via OpenRouter (exploratory)|run record]]. Canaries passed; the kernel rejected 3/115 proposals, all for I1, so the writer is not the bottleneck. $\Delta_{\text{mem}}$ was $-0.20$ (CI $[-0.60, +0.20]$) against bare pressure and $+0.22$ ($[-0.22, +0.56]$) against dated pressure; the comparison with `E_cold_ledger` has not been run, so the disposal test is still open. `thedrummer/cydonia-24b-v4.1` failed the live slot-writer canary; void. Added opt-in `ELIO_EXTRA_BODY` (request-body extras such as switching reasoning off), `--writer-max-tokens` (default now 1200; 600 truncated 2/40 writes) and `analyze_probe.py`.
