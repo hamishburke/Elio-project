@@ -69,6 +69,7 @@ def main():
         "source_run": Path(args.src).name,
         "source_sha256": hashlib.sha256(Path(args.src).read_bytes()).hexdigest(),
         "model": args.model,
+        "writer_model": src["meta"].get("writer_model"),
         "seed": args.seed,
         "renders": [n for n, _, _ in RENDERS],
         "started_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
